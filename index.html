@@ -16,6 +16,10 @@
      back to "not recorded yet" honestly), so nothing breaks in that
      window -- audio simply becomes available a moment later. -->
 <script src="clips.js" defer></script>
+<!-- Slide & Say reuses the Word Builder lookups (tile -> sound, WRD_ word clips, SND_ sound clips); all three are small and only read when a tile or word is tapped -->
+<script src="tall-audio.js" defer></script>
+<script src="tall-word-audio.js" defer></script>
+<script src="tall-words-core.js" defer></script>
 <!-- Andika: used ONLY for Check 1 letter stimuli (see spec's font requirement --
      clear I vs l, single-story a/g). Nowhere else in the app changes fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1006,6 +1010,28 @@ html[data-mode="dark"] #instrGroups .clean-header,html[data-mode="dark"] #instrG
 html[data-mode="dark"] #dataMgmt .clean-header{background:color-mix(in srgb,var(--accent) 22%,var(--panel))}
 #dataMgmt .clean-card-body{padding:18px}
 #dataMgmt .clean-icon-row{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+/* ===== Slide & Say (TALL Foundations, green #298646 family for vowels; Quiet Square shapes) ===== */
+#slideSay .ss-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+#slideSay .ss-stage{margin:18px 0 8px;padding:26px 10px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;justify-content:center;align-items:flex-end;min-height:150px;overflow:hidden}
+#slideSay .ss-tiles{--ss-f:1;--ss-blend:#C27A00;display:flex;align-items:flex-end;justify-content:center;flex-wrap:nowrap;gap:calc(var(--ss-f) * min(48px,5vw))}
+#slideSay .ss-run{display:inline-flex;align-items:flex-end;gap:calc(var(--ss-f) * min(48px,5vw));border-bottom:6px solid var(--ss-blend);padding-bottom:7px}
+#slideSay .ss-tile{font:inherit;font-weight:700;font-size:clamp(1.7rem,7.2vw,3.6rem);line-height:1;padding:.28em .3em .3em;min-width:1.3em;border:2px solid var(--line);border-radius:10px;background:#EEF1F4;color:var(--ink);cursor:pointer;touch-action:manipulation;letter-spacing:.01em}
+#slideSay .ss-tile.ss-v{background:#E6F2EA;border-color:#298646;color:#1B6B36}
+#slideSay .ss-tiles > .ss-tile{margin-bottom:13px}
+#slideSay .ss-tiles.solid .ss-tile{border-radius:0;margin-left:-2px}
+#slideSay .ss-tiles.solid .ss-tile.ss-first{margin-left:0;border-radius:10px 0 0 10px}
+#slideSay .ss-tiles.solid .ss-tile.ss-last{border-radius:0 10px 10px 0}
+#slideSay .ss-prompt{font-size:1.6rem;font-weight:700;text-align:center;margin:10px 0 2px;min-height:2.2rem;color:var(--ink)}
+#slideSay .ss-note{font-size:1.15rem;text-align:center;margin:0 0 8px;min-height:1.6rem;color:var(--ink-soft)}
+#slideSay .ss-slidewrap{margin:8px 4px 14px}
+#slideSay .ss-slidewrap input[type=range]{width:100%;height:46px;accent-color:#298646;cursor:pointer;touch-action:pan-y}
+#slideSay .ss-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0}
+#slideSay .ss-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font:inherit;font-weight:700;font-size:16px;padding:13px 24px;cursor:pointer;touch-action:manipulation;min-height:48px;background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+#slideSay .ss-btn.ss-primary{background:var(--accent);color:#fff}
+#slideSay .ss-btn.ss-on{background:#E6F2EA;border-color:#298646;color:#1B6B36}
+html[data-mode="dark"] #slideSay .ss-tile{background:#26303d;color:#e8eef5;border-color:#3a4757}
+html[data-mode="dark"] #slideSay .ss-tile.ss-v{background:#173a24;color:#9be2b0;border-color:#298646}
+html[data-mode="dark"] #slideSay .ss-btn.ss-on{background:#173a24;color:#9be2b0}
 </style>
 </head>
 <body>
@@ -1083,6 +1109,7 @@ html[data-mode="dark"] #dataMgmt .clean-header{background:color-mix(in srgb,var(
             <button class="teach-tile cat-recordings" id="tile-word-studio" onclick="window.location.href='word-studio.html?teacher'" title="Record every Level 1 word one time (the clip every game and list reuses)"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Level 1 Words</span></button>
             <button class="teach-tile cat-recordings" id="tile-tall-studio" onclick="window.location.href='tall-studio.html?teacher'" title="Record the 45 TALL sounds and the Grade 1 passages read-aloud, then export ZIPs"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">TALL Recording Studio</span></button>
             <button class="teach-tile cat-recordings" id="tile-tall-words" onclick="window.location.href='tall-words.html?teacher'" title="Open the TALL Word Builder: Build, Read, Dictation and the word games, for any pattern"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Word Builder</span></button>
+            <button class="teach-tile cat-recordings" id="tile-slide-say" onclick="go('slideSay')" title="Slide &amp; Say: slide the tiles together and say the sounds without stopping (Check 4 Teach-Next Parts A-D)"><span class="teach-tile-icon"><span class="ear-ico ear-tile"></span></span><span class="teach-tile-label">Slide &amp; Say</span></button>
             <button class="teach-tile cat-recordings" id="tile-tall-organizers" onclick="window.location.href='tall-organizers.html'" title="Open the TALL Organizers: 5W+H matching and Put It in Order for passages 1.0 to 1.10"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Organizers</span></button>
             <button class="teach-tile cat-recordings" id="tile-video-studio" onclick="window.location.href='video-studio.html?teacher'" title="Record short mouth videos for each sound, then export a ZIP"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Mouth Video Studio</span></button>
           </div>
@@ -1163,6 +1190,7 @@ html[data-mode="dark"] #dataMgmt .clean-header{background:color-mix(in srgb,var(
       <button class="btn primary block" id="sm-flu-btn" style="margin-top:10px" onclick="smFluTap()">Fluency<span class="sub">Read a passage, then tell what you read</span></button>
       <p class="mini-note" id="sm-flu-lock-msg" style="display:none;color:#d5382e"></p>
       <button class="btn primary block" style="margin-top:10px" onclick="smTap(function(){go('s-groups');})">Word Practice<span class="sub">Hear it, slide, read, record</span></button>
+      <button class="btn primary block" id="sm-slidesay-btn" style="margin-top:10px" onclick="smTap(function(){go('slideSay');})">Slide &amp; Say<span class="sub">Slide the sounds together, then say the word</span></button>
       <button class="btn block locked" style="margin-top:10px" disabled>Reading Comprehension<span class="sub">Coming soon</span></button>
       <div class="nav-row" style="margin-top:14px">
         <button class="btn" onclick="go('s-roster')">&#8592; Back</button>
@@ -1266,12 +1294,43 @@ html[data-mode="dark"] #dataMgmt .clean-header{background:color-mix(in srgb,var(
   </section>
 
   <!-- Checks 3-7: instructional-resource landing page (no resources built yet) -->
+  <!-- SLIDE & SAY: continuous blending (Check 4 Teach-Next Parts A-D). No scoring, no timer, no text-to-speech. -->
+  <section class="screen" id="slideSay">
+    <div class="wrap">
+      <div id="ss-pick">
+        <h2 class="scr-title">Slide &amp; Say</h2>
+        <p class="lede">Slide the letters together. Say the sounds. Do not stop.</p>
+        <p class="mini-note" id="ss-done-note" role="status" style="min-height:20px"></p>
+        <div class="ss-sets" id="ss-sets"></div>
+        <div class="nav-row" style="margin-top:14px"><button class="btn" id="ss-back" onclick="ssBack()">&#8592; Back</button></div>
+      </div>
+      <div id="ss-play" style="display:none">
+        <p class="step-eyebrow" id="ss-where"></p>
+        <div class="ss-stage"><div class="ss-tiles" id="ss-tiles" data-gap="48"></div></div>
+        <p class="ss-prompt" id="ss-prompt" role="status" aria-live="polite"></p>
+        <p class="ss-note" id="ss-note" role="status" aria-live="polite"></p>
+        <div class="ss-slidewrap" id="ss-slidewrap"><input type="range" id="ss-slider" min="0" max="100" step="1" value="0" aria-label="Slide the sounds together" oninput="ssSlide(this.value)" onchange="ssSlide(this.value)"></div>
+        <div class="ss-btns">
+          <button class="ss-btn" id="ss-again" onclick="ssAgain()">Again</button>
+          <button class="ss-btn" id="ss-show" onclick="ssShowMe()">Show me</button>
+          <button class="ss-btn" id="ss-check" onclick="ssCheck()" style="display:none">Check</button>
+          <button class="ss-btn ss-primary" id="ss-next" onclick="ssNext()">Next word</button>
+        </div>
+        <div class="ss-btns">
+          <button class="ss-btn" id="ss-fast" aria-pressed="false" onclick="ssToggleFast()">Fast mode: Off</button>
+          <button class="ss-btn" id="ss-sets-btn" onclick="ssShowPicker('')">Choose a set</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" data-teacher="1" id="tnCheck">
     <div class="wrap">
       <p class="crumb"><a onclick="go('s-home')">Teacher Dashboard</a> &nbsp;/&nbsp; <a onclick="go('teachNext')">What to Teach Next</a> &nbsp;/&nbsp; <span id="tn-check-crumb"></span></p>
       <h2 id="tn-check-title"></h2>
       <div class="tn-info" id="tn-check-status">Instructional resources are being developed for this check.</div>
       <div class="c1n-card" id="tn-check-reviews"></div>
+      <div class="c1n-card" id="tn-check-extra"></div>
       <div class="tn-nav" id="tn-check-nav"></div>
     </div>
   </section>
@@ -4201,6 +4260,7 @@ function go(id){
   for(i=0;i<s.length;i++){ if(/active/.test(s[i].className)){ wasActive=s[i].id; } s[i].className="screen"; }
   if((wasActive==="c2Studio" && id!=="c2Studio") && typeof c2stStop==="function"){ c2stStopForLeave(); }
   if(wasActive==="c2Ssp" && id!=="c2Ssp"){ sspLeave(); }
+  if(wasActive==="slideSay" && id!=="slideSay"){ ssLeave(); }
   if(wasActive==="check2" && id!=="check2"){ c2StopMedia(); }
   if(wasActive==="check3" && id!=="check3"){ c3StopMedia(); }
   document.getElementById(id).className="screen active";
@@ -4223,6 +4283,7 @@ function go(id){
   if(id==="teachNext"){ tnHubEnter(); }
   if(id==="c2Show"){ c2shEnter(); }
   if(id==="c2Ssp"){ sspEnter(); }
+  if(id==="slideSay"){ ssEnter(wasActive); }
   if(id==="c2Studio"){ c2stEnter(); }
   if(id==="tnCheck"){ tnCheckEnter(); }
   if(id==="c3Next"){ tnPaintNav(); }
@@ -7175,6 +7236,8 @@ function tnCheckEnter(){
   var html='<p class="step-eyebrow" style="margin-top:0">Assessment review</p><div class="c1n-row">', i;
   for(i=0;i<c.reviews.length;i++){ html+='<button class="pill-btn pill-btn-secondary" onclick="go(\''+c.reviews[i][1]+'\')">'+c.reviews[i][0]+'</button>'; }
   document.getElementById("tn-check-reviews").innerHTML=html+'</div>';
+  document.getElementById("tn-check-extra").style.display=(c.n===4)?"":"none";
+  document.getElementById("tn-check-extra").innerHTML=(c.n===4)?'<p class="step-eyebrow">Teach next</p><div class="c1n-row"><button class="pill-btn pill-btn-secondary" id="tn-slide-say" onclick="go(\'slideSay\')">Slide &amp; Say (Parts A&ndash;D)</button></div>':"";
   tnPaintNav();
 }
 
@@ -12287,6 +12350,205 @@ function placeListenBesideDirections(){
 }
 placeListenBesideDirections();
 
+/* ======================================================================
+   Slide & Say (screen id "slideSay") -- continuous blending, Check 4 Teach-Next Parts A-D
+   ======================================================================
+   One word at a time as tiles spread far apart; a slider closes the gaps until the tiles touch and the
+   word is one solid word. Locked tiles = ONE sound (tch sh ch th wh ck ng qu x ss ll ff zz). Blends stay
+   SEPARATE tiles with a shared underline (CL-03: TALL has no blend sound cards). Audio is Miquela's own
+   recorded voice only: WRD_<word> for the whole word, SND_xx_S for a tile (same lookups as Word Builder,
+   through tall-words-core.js / tall-word-audio.js / tall-audio.js). A missing clip says so; nothing is
+   scored, timed or machine-judged, and there is NO text-to-speech. Made-up words have no audio. */
+var SS_SETS={
+  A:{name:"Short Vowels",real:"log leg beg bag big bug hug hum him lid box nut yes dad fix pet zip hot tub mud fin wax kit fog",made:"dib lom fep zut"},
+  B:{name:"Digraphs",real:"shop chop chip whip wish dish dash cash catch thin much back ring when path kick rich shut fetch thick check sang chat long",made:"shom thib chen wock"},
+  C:{name:"Blends",real:"spot spin skin slid slim slam clam clap plan glad dress truck drop flat crib flop grip crop snip trap brush frizz plug swam hand jump desk list",made:"blim frap glon dask"},
+  D:{name:"Harder Closed Words",real:"scrap strap strip string strong strung struck stuck stack snack split sprint blend stamp crust shrimp thrill clamp twist scrub trust splat stomp lamp stump slept kept gulp belt milk fifth",made:"splom glunt strab plesk"}
+};
+var SS_MAXGAP=48, SS_SHOW_MS=50;
+var SS={set:"",idx:0,val:0,fast:false,fired:false,list:[],showing:false,showT:null,pending:"",from:"s-pick"};
+function ssEl(id){ return document.getElementById(id); }
+function ssWords(letter){
+  var d=SS_SETS[letter], out=[], r, m, i; if(!d){ return out; }
+  r=d.real.split(" "); m=d.made.split(" ");
+  for(i=0;i<r.length;i++){ out.push({w:r[i],made:false}); }
+  for(i=0;i<m.length;i++){ out.push({w:m[i],made:true}); }
+  return out;
+}
+/* tiles: locked letters stay together; everything else is one letter per tile */
+var SS_LOCK2=["sh","ch","th","wh","ck","ng","qu","ss","ll","ff","zz"];
+function ssTiles(word){
+  var out=[], w=String(word||"").toLowerCase(), i=0, t;
+  while(i<w.length){
+    if(w.substr(i,3)==="tch"){ t="tch"; }
+    else if(i+1<w.length && SS_LOCK2.indexOf(w.substr(i,2))>-1){ t=w.substr(i,2); }
+    else { t=w.charAt(i); }
+    out.push({t:t,v:("aeiou".indexOf(t)>-1)});
+    i+=t.length;
+  }
+  return out;
+}
+/* consecutive consonant tiles (2 or 3 or more) = a blend run: [[startIdx,endIdxExclusive], ...] */
+function ssRuns(tiles){
+  var runs=[], i=0, j;
+  while(i<tiles.length){
+    if(!tiles[i].v){
+      j=i; while(j<tiles.length && !tiles[j].v){ j++; }
+      if(j-i>=2){ runs.push([i,j]); }
+      i=j;
+    } else { i++; }
+  }
+  return runs;
+}
+function ssTileHTML(tiles,i){
+  var cls="ss-tile "+(tiles[i].v?"ss-v":"ss-c")+(i===0?" ss-first":"")+(i===tiles.length-1?" ss-last":"");
+  return '<button type="button" class="'+cls+'" data-i="'+i+'" aria-label="Hear the sound of '+tiles[i].t+'" onclick="ssTileTap('+i+')">'+tiles[i].t+'</button>';
+}
+function ssTilesHTML(tiles){
+  var runs=ssRuns(tiles), h="", i=0, r=0, j, names;
+  while(i<tiles.length){
+    if(r<runs.length && runs[r][0]===i){
+      names=[]; h+='<span class="ss-run" data-blend="';
+      for(j=runs[r][0];j<runs[r][1];j++){ names.push(tiles[j].t); }
+      h+=names.join(",")+'">';
+      for(j=runs[r][0];j<runs[r][1];j++){ h+=ssTileHTML(tiles,j); }
+      h+='</span>'; i=runs[r][1]; r++;
+    } else { h+=ssTileHTML(tiles,i); i++; }
+  }
+  return h;
+}
+/* ---- audio: Miquela's voice only ---- */
+function ssPlayFile(path){
+  if(!path){ return false; }
+  try{
+    stopAllAudio();
+    var a=new Audio(path); currentAudio=a;
+    var p=a.play(); if(p && p.catch){ p.catch(function(){}); }
+    return true;
+  }catch(e){ return false; }
+}
+function ssWordClip(word){ try{ return (typeof TW!=="undefined" && TW.wordClip) ? TW.wordClip(word) : ""; }catch(e){ return ""; } }
+function ssSoundId(word,tiles,idx){
+  var tw, i, same, r;
+  try{
+    if(typeof TW==="undefined" || !TW.tilesFor || !TW.soundForTile){ return ""; }
+    tw=TW.tilesFor(word); same=(tw.length===tiles.length);
+    if(same){ for(i=0;i<tiles.length;i++){ if(tw[i].g!==tiles[i].t){ same=false; break; } } }
+    if(!same){ return ""; }
+    r=TW.soundForTile(tw,idx,word); return (r && r.snd) ? r.snd : "";
+  }catch(e){ return ""; }
+}
+function ssTileTap(i){
+  var cur=SS.list[SS.idx], tiles, snd, path;
+  if(!cur){ return; }
+  tiles=ssTiles(cur.w); snd=ssSoundId(cur.w,tiles,i); if(!snd){ return; }
+  path=(typeof TALL_AUDIO!=="undefined" && TALL_AUDIO) ? TALL_AUDIO[snd+"_S"] : "";
+  if(!path){ return; }
+  ssPlayFile(path);
+}
+/* ---- screens ---- */
+function ssQuerySet(){
+  var m; try{ m=/[?&]set=([A-Da-d])(?:[&#]|$)/.exec(window.location.search||""); }catch(e){ m=null; }
+  return m ? m[1].toUpperCase() : "";
+}
+function ssEnter(prev){
+  if(prev && prev!=="slideSay"){ SS.from=prev; }
+  if(SS.pending && SS_SETS[SS.pending]){ var p=SS.pending; SS.pending=""; ssPick(p); }
+  else { ssShowPicker(""); }
+}
+function ssLeave(){ ssStopShow(); }
+function ssBack(){ var f=SS.from; if(!f || f==="slideSay"){ f="s-pick"; } go(f); }
+function ssShowPicker(msg){
+  var h="", k, keys=["A","B","C","D"], i, d;
+  ssStopShow(); stopAllAudio();
+  for(i=0;i<keys.length;i++){
+    k=keys[i]; d=SS_SETS[k];
+    h+='<button class="btn primary block" data-set="'+k+'" onclick="ssPick(\''+k+'\')">'+k+' &middot; '+d.name+'<span class="sub">'+d.real.split(" ").length+' words + '+d.made.split(" ").length+' made-up</span></button>';
+  }
+  ssEl("ss-sets").innerHTML=h;
+  ssEl("ss-done-note").textContent=msg||"";
+  ssEl("ss-pick").style.display="block"; ssEl("ss-play").style.display="none";
+}
+function ssPick(letter){
+  if(!SS_SETS[letter]){ return; }
+  SS.set=letter; SS.list=ssWords(letter); SS.idx=0;
+  ssEl("ss-pick").style.display="none"; ssEl("ss-play").style.display="block";
+  ssRenderWord();
+}
+function ssNext(){
+  ssStopShow();
+  if(SS.idx+1>=SS.list.length){ ssShowPicker("Set "+SS.set+" is finished. Pick a set."); return; }
+  SS.idx++; ssRenderWord();
+}
+function ssRenderWord(){
+  var cur=SS.list[SS.idx], tiles, d=SS_SETS[SS.set];
+  if(!cur){ return; }
+  ssStopShow(); stopAllAudio();
+  tiles=ssTiles(cur.w);
+  ssEl("ss-tiles").innerHTML=ssTilesHTML(tiles);
+  ssEl("ss-where").textContent="Set "+SS.set+" · "+d.name+" · Word "+(SS.idx+1)+" of "+SS.list.length;
+  ssEl("ss-slidewrap").style.display=SS.fast?"none":"block";
+  ssEl("ss-show").style.display=SS.fast?"none":"inline-flex";
+  ssEl("ss-check").style.display=SS.fast?"inline-flex":"none";
+  ssEl("ss-fast").textContent="Fast mode: "+(SS.fast?"On":"Off");
+  ssEl("ss-fast").setAttribute("aria-pressed",SS.fast?"true":"false");
+  ssEl("ss-fast").className="ss-btn"+(SS.fast?" ss-on":"");
+  SS.fired=SS.fast;                       /* fast mode: the word is already solid; sound only plays when the student taps Check */
+  ssSetNote(cur.made?"Made-up word. Sound it out.":"");
+  ssApply(SS.fast?100:0);
+}
+function ssSetNote(t){ ssEl("ss-note").textContent=t||""; }
+/* the ONE place the gaps, the solid look, the prompt and the slider are set from a 0-100 value */
+function ssApply(v){
+  var tiles=ssEl("ss-tiles"), gap, sl=ssEl("ss-slider");
+  v=parseInt(v,10); if(isNaN(v)){ v=0; } if(v<0){ v=0; } if(v>100){ v=100; }
+  SS.val=v;
+  gap=Math.round(SS_MAXGAP*(100-v)/100);
+  tiles.setAttribute("data-gap",String(gap));
+  tiles.style.setProperty("--ss-f",String((100-v)/100));
+  tiles.className="ss-tiles"+(v>=100?" solid":"");
+  if(sl && String(sl.value)!==String(v)){ sl.value=String(v); }
+  if(SS.fast){ ssEl("ss-prompt").textContent="Read the word. Then tap Check."; }
+  else { ssEl("ss-prompt").textContent=(v>=100)?"Now say it fast.":"Say the sounds. Don't stop."; }
+  if(v<80){ SS.fired=SS.fast; }
+  if(v>=100 && !SS.fired){ SS.fired=true; ssArrive(); }
+}
+/* the slider reached 100 (or Check was tapped): play the whole word in Miquela's voice, or say honestly it is not recorded */
+function ssArrive(){
+  var cur=SS.list[SS.idx], clip;
+  if(!cur){ return; }
+  if(cur.made){ ssSetNote("Made-up word. Sound it out."); return; }
+  clip=ssWordClip(cur.w);
+  if(clip){ ssSetNote(""); ssPlayFile(clip); }
+  else { ssSetNote("Not recorded yet. Read it yourself."); }
+}
+function ssSlide(v){ ssStopShow(); ssApply(v); }
+function ssAgain(){
+  var cur=SS.list[SS.idx];
+  ssStopShow(); stopAllAudio();
+  SS.fired=SS.fast;
+  ssSetNote(cur && cur.made ? "Made-up word. Sound it out." : "");
+  ssApply(SS.fast?100:0);
+}
+function ssCheck(){ if(!SS.fast){ return; } ssArrive(); }
+function ssToggleFast(){ SS.fast=!SS.fast; ssRenderWord(); }
+/* Show me: the slider moves by itself, slowly, so the teacher can model it */
+function ssStopShow(){ SS.showing=false; if(SS.showT){ clearTimeout(SS.showT); SS.showT=null; } }
+function ssShowMe(){
+  if(SS.fast){ return; }
+  ssStopShow(); stopAllAudio();
+  SS.fired=false; ssSetNote(SS.list[SS.idx] && SS.list[SS.idx].made ? "Made-up word. Sound it out." : "");
+  ssApply(0); SS.showing=true; ssShowTick();
+}
+function ssShowTick(){
+  if(!SS.showing){ return; }
+  if(SS.val>=100){ SS.showing=false; SS.showT=null; return; }
+  SS.showT=setTimeout(function(){
+    if(!SS.showing){ return; }
+    ssApply(SS.val+1); ssShowTick();
+  },SS_SHOW_MS);
+}
+
 /* ---------- Boot ---------- */
 applyTheme();
 loadTeacherDark();
@@ -12307,7 +12569,9 @@ function applyTeacherDoors(){
   }
 }
 applyTeacherDoors();
-go(isTeacherMode() ? "s-home" : "s-pick");
+var ssBootSet=ssQuerySet();
+if(ssBootSet){ SS.pending=ssBootSet; go("slideSay"); SS.from=isTeacherMode()?"s-home":"s-pick"; }
+else { go(isTeacherMode() ? "s-home" : "s-pick"); }
 Sync.boot();
 </script>
 </body>

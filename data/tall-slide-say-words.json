@@ -1,0 +1,10 @@
+{
+  "name": "TALL Slide & Say word sets (Check 4 Teach-Next Parts A-D)",
+  "source": "TALL_Claude-Code-Handoff_Slide-and-Say_2026-12-01.md. Command Center reviewed. None are Check 4 test words or Recheck words. Made-up words come last in each set and have no audio.",
+  "sets": {
+    "A": {"name":"Short Vowels","real":["log","leg","beg","bag","big","bug","hug","hum","him","lid","box","nut","yes","dad","fix","pet","zip","hot","tub","mud","fin","wax","kit","fog"],"made":["dib","lom","fep","zut"]},
+    "B": {"name":"Digraphs","real":["shop","chop","chip","whip","wish","dish","dash","cash","catch","thin","much","back","ring","when","path","kick","rich","shut","fetch","thick","check","sang","chat","long"],"made":["shom","thib","chen","wock"]},
+    "C": {"name":"Blends","real":["spot","spin","skin","slid","slim","slam","clam","clap","plan","glad","dress","truck","drop","flat","crib","flop","grip","crop","snip","trap","brush","frizz","plug","swam","hand","jump","desk","list"],"made":["blim","frap","glon","dask"]},
+    "D": {"name":"Harder Closed Words","real":["scrap","strap","strip","string","strong","strung","struck","stuck","stack","snack","split","sprint","blend","stamp","crust","shrimp","thrill","clamp","twist","scrub","trust","splat","stomp","lamp","stump","slept","kept","gulp","belt","milk","fifth"],"made":["splom","glunt","strab","plesk"]}
+  }
+}

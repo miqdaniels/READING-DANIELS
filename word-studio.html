@@ -121,7 +121,7 @@ function isTeacher(){ try{ return (window.location.search || "").toLowerCase().i
 function wsGo(id){ var s = document.querySelectorAll(".screen"), i; for(i=0;i<s.length;i++){ s[i].className = "screen" + (s[i].id === id ? " active" : ""); } }
 function batchKey(it){ return it.batch + (it.group ? "-" + it.group : ""); }
 function batchLabel(k){ var p = k.split("-"); return p.length > 1 ? "A · " + p[1] : (k === "A" ? "A" : k); }
-var BATCH_NAMES = { A: "Word lists", B: "Passage words", C: "Learning words", D: "Academic words", E: "Academic daily phrases" };
+var BATCH_NAMES = { A: "Word lists", B: "Passage words", C: "Learning words", D: "Academic words", E: "Academic daily phrases", H: "Slide & Say words" };
 function batchKeys(){ var out = [], seen = {}, i, k; for(i=0;i<ITEMS.length;i++){ k = batchKey(ITEMS[i]); if(!seen[k]){ seen[k] = 1; out.push(k); } } return out; }
 function itemsIn(k){ var out = [], i; for(i=0;i<ITEMS.length;i++){ if(batchKey(ITEMS[i]) === k){ out.push(ITEMS[i]); } } return out; }
 function countDone(items){ var n = 0, i; for(i=0;i<items.length;i++){ if(WS.takes[items[i].clip]){ n++; } } return n; }

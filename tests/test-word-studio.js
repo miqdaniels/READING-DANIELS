@@ -15,7 +15,7 @@ ck(/id="tile-word-studio"[^>]*word-studio\.html\?teacher/.test(idx) && idx.index
 ck(/Level 1 Words/.test(rs) && /word-studio\.html\?teacher/.test(rs),"Recording Studio has a Level 1 Words section");
 // ---- list ----
 const by={}; LIST.forEach(x=>{ const k=x.batch+(x.group?" "+x.group:""); by[k]=(by[k]||0)+1; });
-ck(Object.keys(by).join()==="A G1,A G2,A G3,A G4,A G5,A G6,A G7,A G8,A G9,A G10,A G11,B,C,D,E","batches A G1..G11, B, C, D, E in order");
+ck(Object.keys(by).join()==="A G1,A G2,A G3,A G4,A G5,A G6,A G7,A G8,A G9,A G10,A G11,B,C,D,E,H","batches A G1..G11, B, C, D, E, H (Slide & Say) in order");
 ck(by.B===43 && by.C===17 && by.D===27 && by.E===20,"B 43, C 17, D 27, E 20 (copied from the PDF, unchanged)");
 const ids={}; let dup=false; LIST.forEach(x=>{ if(ids[x.clip]) dup=true; ids[x.clip]=1; }); ck(!dup,"every clip id is unique (one clip per spelling)");
 ck(LIST.every(x=>/^WRD_[A-Za-z-]+$/.test(x.clip)||/^PHR_A\d\d$/.test(x.clip)),"ids are WRD_<word> or PHR_Axx");
@@ -68,7 +68,7 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   click(w,"ws-check-start"); await tick(); ck(w.__gum===1 && w.__gumArgs.audio.echoCancellation===false && w.__gumArgs.audio.noiseSuppression===false && w.__gumArgs.audio.autoGainControl===false,"mic asked once, raw (no echo/noise/gain)");
   ck(txt(w,"ws-level")==="Good" && !$(w,"ws-check-go").disabled,"meter shows Good, Continue unlocked");
   click(w,"ws-check-go"); ck(active(w)==="ws-pick","mic check -> batch picker");
-  ck(w.document.querySelectorAll("#ws-batches .bcard").length===15,"15 batch buttons (A G1..G11, B, C, D, E)");
+  ck(w.document.querySelectorAll("#ws-batches .bcard").length===16,"16 batch buttons (A G1..G11, B, C, D, E, H)");
   ck(/0 of 81 done/.test(txt(w,"ws-b-A-G1")) && /0 of 43 done/.test(txt(w,"ws-b-B")) && /0 of 20 done/.test(txt(w,"ws-b-E")),"counts like '0 of 81 done'");
   click(w,"ws-b-A-G1"); ck(active(w)==="ws-record" && txt(w,"ws-word")==="at","first word: at");
   ck(w.__gum===1,"still one mic permission");
