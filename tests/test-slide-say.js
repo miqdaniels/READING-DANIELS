@@ -25,7 +25,7 @@ ck(/<\/script>\s*<\/body>\s*<\/html>\s*$/.test(raw),"index.html still ends with 
 var rawNew=raw.slice(raw.indexOf('id="slideSay"')-40, raw.indexOf('id="tnCheck"'));
 ck(rawNew.indexOf("=>")<0 && rawNew.indexOf("`")<0,"new screen HTML has no arrows or backticks");
 /* no existing screen was moved or renamed */
-var oldHtml=cp.execSync("git show HEAD:index.html",{maxBuffer:100*1024*1024}).toString();
+var oldHtml=cp.execSync("git show 58abad0:index.html",{maxBuffer:100*1024*1024}).toString();
 function ids(h){ var out=[], re=/<section class="screen[^"]*"[^>]*\bid="([^"]+)"/g, m; while((m=re.exec(h))){ out.push(m[1]); } return out; }
 var oldIds=ids(oldHtml), newIds=ids(raw), missing=oldIds.filter(function(x){ return newIds.indexOf(x)<0; });
 ck(missing.length===0 && newIds.indexOf("slideSay")>-1 && newIds.length===oldIds.length+1,"every old screen id still exists; only slideSay was added ("+missing.join(",")+")");
@@ -152,6 +152,17 @@ slide(S,100); ck(S.played.length===0 && /Made-up word/.test(note(S)),"made-up wo
 /* nothing is heard until 100 */
 openWord(S,"A","log"); S.played.length=0; slide(S,99); ck(S.played.length===0,"99 plays nothing"); slide(S,100); ck(S.played.length===1,"100 plays the word once");
 slide(S,100); ck(S.played.length===1,"staying at 100 does not replay");
+
+/* ---- thick / slim: Batch G test words, played from TST_ clips when they exist (record each word once) ---- */
+openWord(S,"B","thick"); S.played.length=0; slide(S,100);
+ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"thick with no TST_thick clip yet: Not recorded yet");
+S.w.TALL_TEST_AUDIO={TST_thick:"audio/tests/TST_thick.webm",TST_slim:"audio/tests/TST_slim.webm"};
+openWord(S,"B","thick"); S.played.length=0; slide(S,100);
+ck(S.played.length===1 && /TST_thick\.webm$/.test(S.played[0]) && note(S)==="","thick plays TST_thick once it is recorded");
+openWord(S,"C","slim"); S.played.length=0; slide(S,100);
+ck(S.played.length===1 && /TST_slim\.webm$/.test(S.played[0]),"slim plays TST_slim once it is recorded");
+openWord(S,"C","slid"); S.played.length=0; slide(S,100); ck(note(S)==="Not recorded yet. Read it yourself.","other words are not affected by the alias");
+S.w.TALL_TEST_AUDIO=undefined;
 
 /* ---- tile taps (sound-card clips) ---- */
 openWord(S,"A","log"); S.played.length=0;

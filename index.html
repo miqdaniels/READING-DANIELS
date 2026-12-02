@@ -12427,7 +12427,18 @@ function ssPlayFile(path){
     return true;
   }catch(e){ return false; }
 }
-function ssWordClip(word){ try{ return (typeof TW!=="undefined" && TW.wordClip) ? TW.wordClip(word) : ""; }catch(e){ return ""; } }
+/* Record each word ONCE: these two are Batch G test words (TST_ clips), so Slide & Say plays that clip when it exists. */
+var SS_CLIP_ALIAS={thick:"TST_thick",slim:"TST_slim"};
+function ssWordClip(word){
+  var c="", id, m;
+  try{ c=(typeof TW!=="undefined" && TW.wordClip) ? TW.wordClip(word) : ""; }catch(e){ c=""; }
+  if(!c && SS_CLIP_ALIAS[word]){
+    id=SS_CLIP_ALIAS[word];
+    m=(typeof TALL_TEST_AUDIO!=="undefined" && TALL_TEST_AUDIO) ? TALL_TEST_AUDIO : ((typeof TALL_WORD_AUDIO!=="undefined") ? TALL_WORD_AUDIO : null);
+    if(m && m[id]){ c=m[id]; }
+  }
+  return c;
+}
 function ssSoundId(word,tiles,idx){
   var tw, i, same, r;
   try{

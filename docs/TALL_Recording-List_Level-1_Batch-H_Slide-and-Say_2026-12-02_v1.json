@@ -7,266 +7,378 @@
   "realWordsInSlideSay": 107,
   "alreadyRecorded": 64,
   "alreadyOnBatchesAtoE": 0,
-  "newInBatchH": 43
+  "alreadyOnBatchG": 2,
+  "newInBatchH": 41
  },
  "items": [
   {
+   "n": 1,
    "clip": "WRD_beg",
    "word": "beg",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 2,
    "clip": "WRD_hum",
    "word": "hum",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 3,
    "clip": "WRD_nut",
    "word": "nut",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 4,
    "clip": "WRD_tub",
    "word": "tub",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 5,
    "clip": "WRD_mud",
    "word": "mud",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 6,
    "clip": "WRD_fin",
    "word": "fin",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 7,
    "clip": "WRD_wax",
    "word": "wax",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 8,
    "clip": "WRD_kit",
    "word": "kit",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 9,
    "clip": "WRD_fog",
    "word": "fog",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say A"
+   ]
   },
   {
+   "n": 10,
    "clip": "WRD_dash",
    "word": "dash",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say B"
+   ]
   },
   {
-   "clip": "WRD_thick",
-   "word": "thick",
-   "batch": "H",
-   "group": ""
-  },
-  {
+   "n": 11,
    "clip": "WRD_slid",
    "word": "slid",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
-   "clip": "WRD_slim",
-   "word": "slim",
-   "batch": "H",
-   "group": ""
-  },
-  {
+   "n": 12,
    "clip": "WRD_slam",
    "word": "slam",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 13,
    "clip": "WRD_clam",
    "word": "clam",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 14,
    "clip": "WRD_flat",
    "word": "flat",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 15,
    "clip": "WRD_crib",
    "word": "crib",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 16,
    "clip": "WRD_flop",
    "word": "flop",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 17,
    "clip": "WRD_grip",
    "word": "grip",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 18,
    "clip": "WRD_crop",
    "word": "crop",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 19,
    "clip": "WRD_snip",
    "word": "snip",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 20,
    "clip": "WRD_frizz",
    "word": "frizz",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 21,
    "clip": "WRD_plug",
    "word": "plug",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 22,
    "clip": "WRD_swam",
    "word": "swam",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say C"
+   ]
   },
   {
+   "n": 23,
    "clip": "WRD_stuck",
    "word": "stuck",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 24,
    "clip": "WRD_stack",
    "word": "stack",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 25,
    "clip": "WRD_blend",
    "word": "blend",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 26,
    "clip": "WRD_stamp",
    "word": "stamp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 27,
    "clip": "WRD_crust",
    "word": "crust",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 28,
    "clip": "WRD_shrimp",
    "word": "shrimp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 29,
    "clip": "WRD_clamp",
    "word": "clamp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 30,
    "clip": "WRD_twist",
    "word": "twist",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 31,
    "clip": "WRD_trust",
    "word": "trust",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 32,
    "clip": "WRD_splat",
    "word": "splat",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 33,
    "clip": "WRD_stomp",
    "word": "stomp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 34,
    "clip": "WRD_lamp",
    "word": "lamp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 35,
    "clip": "WRD_stump",
    "word": "stump",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 36,
    "clip": "WRD_slept",
    "word": "slept",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 37,
    "clip": "WRD_kept",
    "word": "kept",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 38,
    "clip": "WRD_gulp",
    "word": "gulp",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 39,
    "clip": "WRD_belt",
    "word": "belt",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 40,
    "clip": "WRD_milk",
    "word": "milk",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   },
   {
+   "n": 41,
    "clip": "WRD_fifth",
    "word": "fifth",
-   "batch": "H",
-   "group": ""
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say D"
+   ]
   }
  ]
 }

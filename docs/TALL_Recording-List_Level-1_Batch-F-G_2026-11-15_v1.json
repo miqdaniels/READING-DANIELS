@@ -1,0 +1,1622 @@
+{
+ "version": "v1 2026-11-15",
+ "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set.",
+ "sentences": [
+  {
+   "n": 1,
+   "clip": "SEN_G1_short-a_1",
+   "text": "Dad has a map.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short a"
+  },
+  {
+   "n": 2,
+   "clip": "SEN_G1_short-a_2",
+   "text": "Pam sat in the van.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short a"
+  },
+  {
+   "n": 3,
+   "clip": "SEN_G1_short-a_3",
+   "text": "Can Sam nap?",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short a"
+  },
+  {
+   "n": 4,
+   "clip": "SEN_G1_short-i_1",
+   "text": "Is it his kid?",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short i"
+  },
+  {
+   "n": 5,
+   "clip": "SEN_G1_short-i_2",
+   "text": "Tim did a big dig.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short i"
+  },
+  {
+   "n": 6,
+   "clip": "SEN_G1_short-i_3",
+   "text": "Sit in his van.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short i"
+  },
+  {
+   "n": 7,
+   "clip": "SEN_G1_short-o_1",
+   "text": "Mom got a job.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short o"
+  },
+  {
+   "n": 8,
+   "clip": "SEN_G1_short-o_2",
+   "text": "Is the dog hot?",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short o"
+  },
+  {
+   "n": 9,
+   "clip": "SEN_G1_short-o_3",
+   "text": "Tom has a lot of pop.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short o"
+  },
+  {
+   "n": 10,
+   "clip": "SEN_G1_short-u_1",
+   "text": "Run to the bus!",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short u"
+  },
+  {
+   "n": 11,
+   "clip": "SEN_G1_short-u_2",
+   "text": "The bug is in the cup.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short u"
+  },
+  {
+   "n": 12,
+   "clip": "SEN_G1_short-u_3",
+   "text": "Gus had fun in the sun.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short u"
+  },
+  {
+   "n": 13,
+   "clip": "SEN_G1_short-e_1",
+   "text": "Get the red pen.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short e"
+  },
+  {
+   "n": 14,
+   "clip": "SEN_G1_short-e_2",
+   "text": "Ten men met at the bus.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short e"
+  },
+  {
+   "n": 15,
+   "clip": "SEN_G1_short-e_3",
+   "text": "Yes, the net is wet.",
+   "batch": "F · Decodable sentences G1",
+   "pattern": "short e"
+  },
+  {
+   "n": 16,
+   "clip": "SEN_G2_th_1",
+   "text": "That is his math.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "th"
+  },
+  {
+   "n": 17,
+   "clip": "SEN_G2_th_2",
+   "text": "Then Beth sat on the path.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "th"
+  },
+  {
+   "n": 18,
+   "clip": "SEN_G2_th_3",
+   "text": "This is not a moth.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "th"
+  },
+  {
+   "n": 19,
+   "clip": "SEN_G2_sh_1",
+   "text": "The fish is in the dish.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "sh"
+  },
+  {
+   "n": 20,
+   "clip": "SEN_G2_sh_2",
+   "text": "Shut the shop at ten.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "sh"
+  },
+  {
+   "n": 21,
+   "clip": "SEN_G2_sh_3",
+   "text": "I wish I had cash.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "sh"
+  },
+  {
+   "n": 22,
+   "clip": "SEN_G2_ch_1",
+   "text": "Chad has a chip.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ch"
+  },
+  {
+   "n": 23,
+   "clip": "SEN_G2_ch_2",
+   "text": "Which chat is his?",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ch"
+  },
+  {
+   "n": 24,
+   "clip": "SEN_G2_ch_3",
+   "text": "Rich had much cash.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ch"
+  },
+  {
+   "n": 25,
+   "clip": "SEN_G2_wh_1",
+   "text": "When is the bus?",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "wh"
+  },
+  {
+   "n": 26,
+   "clip": "SEN_G2_wh_2",
+   "text": "Which pen is his?",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "wh"
+  },
+  {
+   "n": 27,
+   "clip": "SEN_G2_wh_3",
+   "text": "Then Beth said, \"When?\"",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "wh"
+  },
+  {
+   "n": 28,
+   "clip": "SEN_G2_ck_1",
+   "text": "Pick a rock.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ck"
+  },
+  {
+   "n": 29,
+   "clip": "SEN_G2_ck_2",
+   "text": "Pack his sock in the bag.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ck"
+  },
+  {
+   "n": 30,
+   "clip": "SEN_G2_ck_3",
+   "text": "Check the back of the bus.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ck"
+  },
+  {
+   "n": 31,
+   "clip": "SEN_G2_ng_1",
+   "text": "Sing a long song.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ng"
+  },
+  {
+   "n": 32,
+   "clip": "SEN_G2_ng_2",
+   "text": "The king rang the bell.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ng"
+  },
+  {
+   "n": 33,
+   "clip": "SEN_G2_ng_3",
+   "text": "Hang the bag on the rack.",
+   "batch": "F · Decodable sentences G2",
+   "pattern": "ng"
+  },
+  {
+   "n": 34,
+   "clip": "SEN_G3_s-blends_1",
+   "text": "Stop at the step.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "s-blends"
+  },
+  {
+   "n": 35,
+   "clip": "SEN_G3_s-blends_2",
+   "text": "Skip the snack.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "s-blends"
+  },
+  {
+   "n": 36,
+   "clip": "SEN_G3_s-blends_3",
+   "text": "Spell the list.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "s-blends"
+  },
+  {
+   "n": 37,
+   "clip": "SEN_G3_l-blends_1",
+   "text": "The class has a plan.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "l-blends"
+  },
+  {
+   "n": 38,
+   "clip": "SEN_G3_l-blends_2",
+   "text": "Flip the flag.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "l-blends"
+  },
+  {
+   "n": 39,
+   "clip": "SEN_G3_l-blends_3",
+   "text": "I am glad I am in this class.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "l-blends"
+  },
+  {
+   "n": 40,
+   "clip": "SEN_G3_r-blends_1",
+   "text": "Grab the truck!",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "r-blends"
+  },
+  {
+   "n": 41,
+   "clip": "SEN_G3_r-blends_2",
+   "text": "Trish has a crab in a trap.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "r-blends"
+  },
+  {
+   "n": 42,
+   "clip": "SEN_G3_r-blends_3",
+   "text": "Drop the brush.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "r-blends"
+  },
+  {
+   "n": 43,
+   "clip": "SEN_G3_ending-blends_1",
+   "text": "I sent a text to Mom.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "ending blends"
+  },
+  {
+   "n": 44,
+   "clip": "SEN_G3_ending-blends_2",
+   "text": "List the facts.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "ending blends"
+  },
+  {
+   "n": 45,
+   "clip": "SEN_G3_ending-blends_3",
+   "text": "Jump and land on the mat.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "ending blends"
+  },
+  {
+   "n": 46,
+   "clip": "SEN_G3_3-letter-blends_1",
+   "text": "Strap the strong bag on your back.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "3-letter blends"
+  },
+  {
+   "n": 47,
+   "clip": "SEN_G3_3-letter-blends_2",
+   "text": "Scrub the pan.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "3-letter blends"
+  },
+  {
+   "n": 48,
+   "clip": "SEN_G3_3-letter-blends_3",
+   "text": "Split the cash.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "3-letter blends"
+  },
+  {
+   "n": 49,
+   "clip": "SEN_G3_tch_1",
+   "text": "Catch the pitch!",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "tch"
+  },
+  {
+   "n": 50,
+   "clip": "SEN_G3_tch_2",
+   "text": "Fetch the match.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "tch"
+  },
+  {
+   "n": 51,
+   "clip": "SEN_G3_tch_3",
+   "text": "Switch the patch.",
+   "batch": "F · Decodable sentences G3",
+   "pattern": "tch"
+  },
+  {
+   "n": 52,
+   "clip": "SEN_G4_a_e_1",
+   "text": "I came to the game late.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "a_e"
+  },
+  {
+   "n": 53,
+   "clip": "SEN_G4_a_e_2",
+   "text": "Make a plate of cake.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "a_e"
+  },
+  {
+   "n": 54,
+   "clip": "SEN_G4_a_e_3",
+   "text": "Take the same name.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "a_e"
+  },
+  {
+   "n": 55,
+   "clip": "SEN_G4_i_e_1",
+   "text": "I like to ride a bike.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "i_e"
+  },
+  {
+   "n": 56,
+   "clip": "SEN_G4_i_e_2",
+   "text": "Write the time on the line.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "i_e"
+  },
+  {
+   "n": 57,
+   "clip": "SEN_G4_i_e_3",
+   "text": "It is fine to smile.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "i_e"
+  },
+  {
+   "n": 58,
+   "clip": "SEN_G4_o_e_1",
+   "text": "Take your phone home.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "o_e"
+  },
+  {
+   "n": 59,
+   "clip": "SEN_G4_o_e_2",
+   "text": "I hope the joke is fun.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "o_e"
+  },
+  {
+   "n": 60,
+   "clip": "SEN_G4_o_e_3",
+   "text": "Close the stove.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "o_e"
+  },
+  {
+   "n": 61,
+   "clip": "SEN_G4_u_e_1",
+   "text": "Use the tube.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "u_e"
+  },
+  {
+   "n": 62,
+   "clip": "SEN_G4_u_e_2",
+   "text": "That rule is rude.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "u_e"
+  },
+  {
+   "n": 63,
+   "clip": "SEN_G4_u_e_3",
+   "text": "It is a huge cube.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "u_e"
+  },
+  {
+   "n": 64,
+   "clip": "SEN_G4_e_e-review_1",
+   "text": "These bikes are fine.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "e_e + review"
+  },
+  {
+   "n": 65,
+   "clip": "SEN_G4_e_e-review_2",
+   "text": "Those are home games.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "e_e + review"
+  },
+  {
+   "n": 66,
+   "clip": "SEN_G4_e_e-review_3",
+   "text": "These notes are mine.",
+   "batch": "F · Decodable sentences G4",
+   "pattern": "e_e + review"
+  },
+  {
+   "n": 67,
+   "clip": "SEN_G5_open-syllables_1",
+   "text": "He said no.",
+   "batch": "F · Decodable sentences G5",
+   "pattern": "open syllables"
+  },
+  {
+   "n": 68,
+   "clip": "SEN_G5_open-syllables_2",
+   "text": "She and I go to the game.",
+   "batch": "F · Decodable sentences G5",
+   "pattern": "open syllables"
+  },
+  {
+   "n": 69,
+   "clip": "SEN_G5_open-syllables_3",
+   "text": "Why is my phone so hot?",
+   "batch": "F · Decodable sentences G5",
+   "pattern": "open syllables"
+  },
+  {
+   "n": 70,
+   "clip": "SEN_G6_ee_1",
+   "text": "See you next week.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ee"
+  },
+  {
+   "n": 71,
+   "clip": "SEN_G6_ee_2",
+   "text": "I need three green pens.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ee"
+  },
+  {
+   "n": 72,
+   "clip": "SEN_G6_ee_3",
+   "text": "Keep your feet on the street.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ee"
+  },
+  {
+   "n": 73,
+   "clip": "SEN_G6_ea_1",
+   "text": "Each team can eat a meal.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ea"
+  },
+  {
+   "n": 74,
+   "clip": "SEN_G6_ea_2",
+   "text": "What does it mean?",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ea"
+  },
+  {
+   "n": 75,
+   "clip": "SEN_G6_ea_3",
+   "text": "Clean the seat.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ea"
+  },
+  {
+   "n": 76,
+   "clip": "SEN_G6_ey_1",
+   "text": "Get the key.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ey"
+  },
+  {
+   "n": 77,
+   "clip": "SEN_G6_ey_2",
+   "text": "Hand me the keys.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ey"
+  },
+  {
+   "n": 78,
+   "clip": "SEN_G6_ey_3",
+   "text": "The key fits.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ey"
+  },
+  {
+   "n": 79,
+   "clip": "SEN_G6_ay_1",
+   "text": "Play with me.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ay"
+  },
+  {
+   "n": 80,
+   "clip": "SEN_G6_ay_2",
+   "text": "May I stay?",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ay"
+  },
+  {
+   "n": 81,
+   "clip": "SEN_G6_ay_3",
+   "text": "Pay the man.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ay"
+  },
+  {
+   "n": 82,
+   "clip": "SEN_G6_ai_1",
+   "text": "Wait in the rain.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ai"
+  },
+  {
+   "n": 83,
+   "clip": "SEN_G6_ai_2",
+   "text": "The train is late.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ai"
+  },
+  {
+   "n": 84,
+   "clip": "SEN_G6_ai_3",
+   "text": "What is the main claim?",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ai"
+  },
+  {
+   "n": 85,
+   "clip": "SEN_G6_oa_1",
+   "text": "The coach has a boat.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oa"
+  },
+  {
+   "n": 86,
+   "clip": "SEN_G6_oa_2",
+   "text": "Load the toast on a plate.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oa"
+  },
+  {
+   "n": 87,
+   "clip": "SEN_G6_oa_3",
+   "text": "Soap is on the coat.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oa"
+  },
+  {
+   "n": 88,
+   "clip": "SEN_G6_ow-long-o_1",
+   "text": "I know my own name.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ow (long o)"
+  },
+  {
+   "n": 89,
+   "clip": "SEN_G6_ow-long-o_2",
+   "text": "The snow is slow.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ow (long o)"
+  },
+  {
+   "n": 90,
+   "clip": "SEN_G6_ow-long-o_3",
+   "text": "Throw the bowl.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ow (long o)"
+  },
+  {
+   "n": 91,
+   "clip": "SEN_G6_igh_1",
+   "text": "Flip on the light at night.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "igh"
+  },
+  {
+   "n": 92,
+   "clip": "SEN_G6_igh_2",
+   "text": "I might be right.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "igh"
+  },
+  {
+   "n": 93,
+   "clip": "SEN_G6_igh_3",
+   "text": "The high flight was tight.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "igh"
+  },
+  {
+   "n": 94,
+   "clip": "SEN_G6_oo-long_1",
+   "text": "School is soon.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (long)"
+  },
+  {
+   "n": 95,
+   "clip": "SEN_G6_oo-long_2",
+   "text": "The moon is in my room.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (long)"
+  },
+  {
+   "n": 96,
+   "clip": "SEN_G6_oo-long_3",
+   "text": "Who has two spoons?",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (long)"
+  },
+  {
+   "n": 97,
+   "clip": "SEN_G6_oo-short_1",
+   "text": "Look at the good book.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (short)"
+  },
+  {
+   "n": 98,
+   "clip": "SEN_G6_oo-short_2",
+   "text": "Would you cook?",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (short)"
+  },
+  {
+   "n": 99,
+   "clip": "SEN_G6_oo-short_3",
+   "text": "I stood on my foot.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (short)"
+  },
+  {
+   "n": 100,
+   "clip": "SEN_G6_ew_1",
+   "text": "I have a new crew.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ew"
+  },
+  {
+   "n": 101,
+   "clip": "SEN_G6_ew_2",
+   "text": "A few flew home.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ew"
+  },
+  {
+   "n": 102,
+   "clip": "SEN_G6_ew_3",
+   "text": "Chew the stew.",
+   "batch": "F · Decodable sentences G6",
+   "pattern": "ew"
+  },
+  {
+   "n": 103,
+   "clip": "SEN_G7_ar_1",
+   "text": "Park the car far from the barn.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ar"
+  },
+  {
+   "n": 104,
+   "clip": "SEN_G7_ar_2",
+   "text": "Use the chart.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ar"
+  },
+  {
+   "n": 105,
+   "clip": "SEN_G7_ar_3",
+   "text": "Start the art.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ar"
+  },
+  {
+   "n": 106,
+   "clip": "SEN_G7_or_1",
+   "text": "Sort the forks.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "or"
+  },
+  {
+   "n": 107,
+   "clip": "SEN_G7_or_2",
+   "text": "I need more corn.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "or"
+  },
+  {
+   "n": 108,
+   "clip": "SEN_G7_or_3",
+   "text": "The storm is short.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "or"
+  },
+  {
+   "n": 109,
+   "clip": "SEN_G7_er-ir-ur_1",
+   "text": "Her shirt has dirt on it.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "er / ir / ur"
+  },
+  {
+   "n": 110,
+   "clip": "SEN_G7_er-ir-ur_2",
+   "text": "Turn first at the church.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "er / ir / ur"
+  },
+  {
+   "n": 111,
+   "clip": "SEN_G7_er-ir-ur_3",
+   "text": "The girl got hurt.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "er / ir / ur"
+  },
+  {
+   "n": 112,
+   "clip": "SEN_G7_air-are-ere-eir_1",
+   "text": "Where is the chair?",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "air / are / ere / eir"
+  },
+  {
+   "n": 113,
+   "clip": "SEN_G7_air-are-ere-eir_2",
+   "text": "There are stairs.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "air / are / ere / eir"
+  },
+  {
+   "n": 114,
+   "clip": "SEN_G7_air-are-ere-eir_3",
+   "text": "They share their hair care.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "air / are / ere / eir"
+  },
+  {
+   "n": 115,
+   "clip": "SEN_G7_ear-ere_1",
+   "text": "I can hear you here.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ear / ere"
+  },
+  {
+   "n": 116,
+   "clip": "SEN_G7_ear-ere_2",
+   "text": "This year, I have no fear.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ear / ere"
+  },
+  {
+   "n": 117,
+   "clip": "SEN_G7_ear-ere_3",
+   "text": "Cheer near the gear.",
+   "batch": "F · Decodable sentences G7",
+   "pattern": "ear / ere"
+  },
+  {
+   "n": 118,
+   "clip": "SEN_G8_s-es_1",
+   "text": "My friends pick the games.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-s / -es"
+  },
+  {
+   "n": 119,
+   "clip": "SEN_G8_s-es_2",
+   "text": "She wishes for gifts.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-s / -es"
+  },
+  {
+   "n": 120,
+   "clip": "SEN_G8_s-es_3",
+   "text": "The classes are big.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-s / -es"
+  },
+  {
+   "n": 121,
+   "clip": "SEN_G8_ed_1",
+   "text": "I jumped and landed.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ed"
+  },
+  {
+   "n": 122,
+   "clip": "SEN_G8_ed_2",
+   "text": "She called and texted me.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ed"
+  },
+  {
+   "n": 123,
+   "clip": "SEN_G8_ed_3",
+   "text": "We played and looked.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ed"
+  },
+  {
+   "n": 124,
+   "clip": "SEN_G8_ing_1",
+   "text": "I am texting and reading.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ing"
+  },
+  {
+   "n": 125,
+   "clip": "SEN_G8_ing_2",
+   "text": "Is she singing or sleeping?",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ing"
+  },
+  {
+   "n": 126,
+   "clip": "SEN_G8_ing_3",
+   "text": "We are going shopping.",
+   "batch": "F · Decodable sentences G8",
+   "pattern": "-ing"
+  },
+  {
+   "n": 127,
+   "clip": "SEN_G9_two-part-words_1",
+   "text": "After school, I play with my family.",
+   "batch": "F · Decodable sentences G9",
+   "pattern": "two-part words"
+  },
+  {
+   "n": 128,
+   "clip": "SEN_G9_two-part-words_2",
+   "text": "The number on the bottle is ten.",
+   "batch": "F · Decodable sentences G9",
+   "pattern": "two-part words"
+  },
+  {
+   "n": 129,
+   "clip": "SEN_G9_two-part-words_3",
+   "text": "Are you ready? It is about to start.",
+   "batch": "F · Decodable sentences G9",
+   "pattern": "two-part words"
+  },
+  {
+   "n": 130,
+   "clip": "SEN_G10_ou-ow_1",
+   "text": "How loud is it now?",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "ou / ow"
+  },
+  {
+   "n": 131,
+   "clip": "SEN_G10_ou-ow_2",
+   "text": "I found it on the couch.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "ou / ow"
+  },
+  {
+   "n": 132,
+   "clip": "SEN_G10_ou-ow_3",
+   "text": "Sit down in the brown chair.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "ou / ow"
+  },
+  {
+   "n": 133,
+   "clip": "SEN_G10_aw-all_1",
+   "text": "Call me after the ball game.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "aw / all"
+  },
+  {
+   "n": 134,
+   "clip": "SEN_G10_aw-all_2",
+   "text": "Draw a small claw.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "aw / all"
+  },
+  {
+   "n": 135,
+   "clip": "SEN_G10_aw-all_3",
+   "text": "I saw a tall wall.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "aw / all"
+  },
+  {
+   "n": 136,
+   "clip": "SEN_G10_oi-oy_1",
+   "text": "The boy has a coin.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "oi / oy"
+  },
+  {
+   "n": 137,
+   "clip": "SEN_G10_oi-oy_2",
+   "text": "Join us!",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "oi / oy"
+  },
+  {
+   "n": 138,
+   "clip": "SEN_G10_oi-oy_3",
+   "text": "Use your voice.",
+   "batch": "F · Decodable sentences G10",
+   "pattern": "oi / oy"
+  }
+ ],
+ "tests": [
+  {
+   "clip": "DIR_PT_A",
+   "text": "Listen to the sound. Pick the letters that make that sound.",
+   "batch": "G · Test directions",
+   "n": 1
+  },
+  {
+   "clip": "DIR_PT_B",
+   "text": "Listen to the word. Pick the word you hear.",
+   "batch": "G · Test directions",
+   "n": 2
+  },
+  {
+   "clip": "DIR_PT_C",
+   "text": "Listen to the phrase. Pick the one you hear.",
+   "batch": "G · Test directions",
+   "n": 3
+  },
+  {
+   "clip": "DIR_PT_D",
+   "text": "Read the word. Pick what it means.",
+   "batch": "G · Test directions",
+   "n": 4
+  },
+  {
+   "clip": "DIR_PT_E",
+   "text": "Read the passage. Then answer the questions.",
+   "batch": "G · Test directions",
+   "n": 5
+  },
+  {
+   "clip": "DIR_PT_F",
+   "text": "Pick the right way to start and end each sentence.",
+   "batch": "G · Test directions",
+   "n": 6
+  },
+  {
+   "clip": "TST_mug",
+   "text": "mug",
+   "batch": "G · Test words (new)",
+   "n": 7
+  },
+  {
+   "clip": "TST_shin",
+   "text": "shin",
+   "batch": "G · Test words (new)",
+   "n": 8
+  },
+  {
+   "clip": "TST_slim",
+   "text": "slim",
+   "batch": "G · Test words (new)",
+   "n": 9
+  },
+  {
+   "clip": "TST_tape",
+   "text": "tape",
+   "batch": "G · Test words (new)",
+   "n": 10
+  },
+  {
+   "clip": "TST_fry",
+   "text": "fry",
+   "batch": "G · Test words (new)",
+   "n": 11
+  },
+  {
+   "clip": "TST_steam",
+   "text": "steam",
+   "batch": "G · Test words (new)",
+   "n": 12
+  },
+  {
+   "clip": "TST_harp",
+   "text": "harp",
+   "batch": "G · Test words (new)",
+   "n": 13
+  },
+  {
+   "clip": "TST_camped",
+   "text": "camped",
+   "batch": "G · Test words (new)",
+   "n": 14
+  },
+  {
+   "clip": "TST_insect",
+   "text": "insect",
+   "batch": "G · Test words (new)",
+   "n": 15
+  },
+  {
+   "clip": "TST_frown",
+   "text": "frown",
+   "batch": "G · Test words (new)",
+   "n": 16
+  },
+  {
+   "clip": "TST_pig",
+   "text": "pig",
+   "batch": "G · Test words (new)",
+   "n": 17
+  },
+  {
+   "clip": "TST_thick",
+   "text": "thick",
+   "batch": "G · Test words (new)",
+   "n": 18
+  },
+  {
+   "clip": "TST_drum",
+   "text": "drum",
+   "batch": "G · Test words (new)",
+   "n": 19
+  },
+  {
+   "clip": "TST_pine",
+   "text": "pine",
+   "batch": "G · Test words (new)",
+   "n": 20
+  },
+  {
+   "clip": "TST_sky",
+   "text": "sky",
+   "batch": "G · Test words (new)",
+   "n": 21
+  },
+  {
+   "clip": "TST_bleed",
+   "text": "bleed",
+   "batch": "G · Test words (new)",
+   "n": 22
+  },
+  {
+   "clip": "TST_porch",
+   "text": "porch",
+   "batch": "G · Test words (new)",
+   "n": 23
+  },
+  {
+   "clip": "TST_wishing",
+   "text": "wishing",
+   "batch": "G · Test words (new)",
+   "n": 24
+  },
+  {
+   "clip": "TST_basket",
+   "text": "basket",
+   "batch": "G · Test words (new)",
+   "n": 25
+  },
+  {
+   "clip": "TST_toil",
+   "text": "toil",
+   "batch": "G · Test words (new)",
+   "n": 26
+  },
+  {
+   "clip": "TST_MEAN_A_D1a",
+   "text": "something that is true",
+   "batch": "G · Test meanings (Part D)",
+   "n": 27
+  },
+  {
+   "clip": "TST_MEAN_A_D1b",
+   "text": "something you guess",
+   "batch": "G · Test meanings (Part D)",
+   "n": 28
+  },
+  {
+   "clip": "TST_MEAN_A_D1c",
+   "text": "something funny",
+   "batch": "G · Test meanings (Part D)",
+   "n": 29
+  },
+  {
+   "clip": "TST_MEAN_A_D1d",
+   "text": "something you buy",
+   "batch": "G · Test meanings (Part D)",
+   "n": 30
+  },
+  {
+   "clip": "TST_MEAN_A_D2a",
+   "text": "words written one after the other",
+   "batch": "G · Test meanings (Part D)",
+   "n": 31
+  },
+  {
+   "clip": "TST_MEAN_A_D2b",
+   "text": "a kind of song",
+   "batch": "G · Test meanings (Part D)",
+   "n": 32
+  },
+  {
+   "clip": "TST_MEAN_A_D2c",
+   "text": "a long walk",
+   "batch": "G · Test meanings (Part D)",
+   "n": 33
+  },
+  {
+   "clip": "TST_MEAN_A_D2d",
+   "text": "a big picture",
+   "batch": "G · Test meanings (Part D)",
+   "n": 34
+  },
+  {
+   "clip": "TST_MEAN_A_D3a",
+   "text": "the most important",
+   "batch": "G · Test meanings (Part D)",
+   "n": 35
+  },
+  {
+   "clip": "TST_MEAN_A_D3b",
+   "text": "the smallest",
+   "batch": "G · Test meanings (Part D)",
+   "n": 36
+  },
+  {
+   "clip": "TST_MEAN_A_D3c",
+   "text": "the last one",
+   "batch": "G · Test meanings (Part D)",
+   "n": 37
+  },
+  {
+   "clip": "TST_MEAN_A_D3d",
+   "text": "the fastest",
+   "batch": "G · Test meanings (Part D)",
+   "n": 38
+  },
+  {
+   "clip": "TST_MEAN_A_D4a",
+   "text": "tell how two things are the same and different",
+   "batch": "G · Test meanings (Part D)",
+   "n": 39
+  },
+  {
+   "clip": "TST_MEAN_A_D4b",
+   "text": "make it bigger",
+   "batch": "G · Test meanings (Part D)",
+   "n": 40
+  },
+  {
+   "clip": "TST_MEAN_A_D4c",
+   "text": "read it one more time",
+   "batch": "G · Test meanings (Part D)",
+   "n": 41
+  },
+  {
+   "clip": "TST_MEAN_A_D4d",
+   "text": "draw a picture of it",
+   "batch": "G · Test meanings (Part D)",
+   "n": 42
+  },
+  {
+   "clip": "TST_MEAN_B_D1a",
+   "text": "one small fact that tells more",
+   "batch": "G · Test meanings (Part D)",
+   "n": 43
+  },
+  {
+   "clip": "TST_MEAN_B_D1b",
+   "text": "the name of the passage",
+   "batch": "G · Test meanings (Part D)",
+   "n": 44
+  },
+  {
+   "clip": "TST_MEAN_B_D1c",
+   "text": "a big mistake",
+   "batch": "G · Test meanings (Part D)",
+   "n": 45
+  },
+  {
+   "clip": "TST_MEAN_B_D1d",
+   "text": "the last page",
+   "batch": "G · Test meanings (Part D)",
+   "n": 46
+  },
+  {
+   "clip": "TST_MEAN_B_D2a",
+   "text": "a picture that shows facts in rows or bars",
+   "batch": "G · Test meanings (Part D)",
+   "n": 47
+  },
+  {
+   "clip": "TST_MEAN_B_D2b",
+   "text": "a kind of car",
+   "batch": "G · Test meanings (Part D)",
+   "n": 48
+  },
+  {
+   "clip": "TST_MEAN_B_D2c",
+   "text": "a fast song",
+   "batch": "G · Test meanings (Part D)",
+   "n": 49
+  },
+  {
+   "clip": "TST_MEAN_B_D2d",
+   "text": "a short story",
+   "batch": "G · Test meanings (Part D)",
+   "n": 50
+  },
+  {
+   "clip": "TST_MEAN_B_D3a",
+   "text": "what you say is true and will prove",
+   "batch": "G · Test meanings (Part D)",
+   "n": 51
+  },
+  {
+   "clip": "TST_MEAN_B_D3b",
+   "text": "a kind of game",
+   "batch": "G · Test meanings (Part D)",
+   "n": 52
+  },
+  {
+   "clip": "TST_MEAN_B_D3c",
+   "text": "a question you ask",
+   "batch": "G · Test meanings (Part D)",
+   "n": 53
+  },
+  {
+   "clip": "TST_MEAN_B_D3d",
+   "text": "a joke",
+   "batch": "G · Test meanings (Part D)",
+   "n": 54
+  },
+  {
+   "clip": "TST_MEAN_B_D4a",
+   "text": "what the text is about",
+   "batch": "G · Test meanings (Part D)",
+   "n": 55
+  },
+  {
+   "clip": "TST_MEAN_B_D4b",
+   "text": "the first word",
+   "batch": "G · Test meanings (Part D)",
+   "n": 56
+  },
+  {
+   "clip": "TST_MEAN_B_D4c",
+   "text": "a kind of picture",
+   "batch": "G · Test meanings (Part D)",
+   "n": 57
+  },
+  {
+   "clip": "TST_MEAN_B_D4d",
+   "text": "how long it is",
+   "batch": "G · Test meanings (Part D)",
+   "n": 58
+  },
+  {
+   "clip": "TST_E_A1_Q",
+   "text": "How many hearts does an octopus have?",
+   "batch": "G · Test questions (Part E)",
+   "n": 59
+  },
+  {
+   "clip": "TST_E_A1_a",
+   "text": "three",
+   "batch": "G · Test questions (Part E)",
+   "n": 60
+  },
+  {
+   "clip": "TST_E_A1_b",
+   "text": "two",
+   "batch": "G · Test questions (Part E)",
+   "n": 61
+  },
+  {
+   "clip": "TST_E_A1_c",
+   "text": "one",
+   "batch": "G · Test questions (Part E)",
+   "n": 62
+  },
+  {
+   "clip": "TST_E_A1_d",
+   "text": "eight",
+   "batch": "G · Test questions (Part E)",
+   "n": 63
+  },
+  {
+   "clip": "TST_E_A2_Q",
+   "text": "What color is octopus blood?",
+   "batch": "G · Test questions (Part E)",
+   "n": 64
+  },
+  {
+   "clip": "TST_E_A2_a",
+   "text": "blue",
+   "batch": "G · Test questions (Part E)",
+   "n": 65
+  },
+  {
+   "clip": "TST_E_A2_b",
+   "text": "red",
+   "batch": "G · Test questions (Part E)",
+   "n": 66
+  },
+  {
+   "clip": "TST_E_A2_c",
+   "text": "green",
+   "batch": "G · Test questions (Part E)",
+   "n": 67
+  },
+  {
+   "clip": "TST_E_A2_d",
+   "text": "black",
+   "batch": "G · Test questions (Part E)",
+   "n": 68
+  },
+  {
+   "clip": "TST_E_A3_Q",
+   "text": "Why can an octopus get into a small spot?",
+   "batch": "G · Test questions (Part E)",
+   "n": 69
+  },
+  {
+   "clip": "TST_E_A3_a",
+   "text": "It has no bones.",
+   "batch": "G · Test questions (Part E)",
+   "n": 70
+  },
+  {
+   "clip": "TST_E_A3_b",
+   "text": "It has three hearts.",
+   "batch": "G · Test questions (Part E)",
+   "n": 71
+  },
+  {
+   "clip": "TST_E_A3_c",
+   "text": "It has blue blood.",
+   "batch": "G · Test questions (Part E)",
+   "n": 72
+  },
+  {
+   "clip": "TST_E_A3_d",
+   "text": "It can swim fast.",
+   "batch": "G · Test questions (Part E)",
+   "n": 73
+  },
+  {
+   "clip": "TST_E_A4_Q",
+   "text": "What is the passage mostly about?",
+   "batch": "G · Test questions (Part E)",
+   "n": 74
+  },
+  {
+   "clip": "TST_E_A4_a",
+   "text": "how an octopus body is not like ours",
+   "batch": "G · Test questions (Part E)",
+   "n": 75
+  },
+  {
+   "clip": "TST_E_A4_b",
+   "text": "how to catch an octopus",
+   "batch": "G · Test questions (Part E)",
+   "n": 76
+  },
+  {
+   "clip": "TST_E_A4_c",
+   "text": "what an octopus eats",
+   "batch": "G · Test questions (Part E)",
+   "n": 77
+  },
+  {
+   "clip": "TST_E_A4_d",
+   "text": "where to see an octopus",
+   "batch": "G · Test questions (Part E)",
+   "n": 78
+  },
+  {
+   "clip": "TST_E_A5_Q",
+   "text": "Why does an octopus crawl a lot of the time? Pick the best reason from the passage.",
+   "batch": "G · Test questions (Part E)",
+   "n": 79
+  },
+  {
+   "clip": "TST_E_A5_a",
+   "text": "When it swims, the big heart stops for a bit.",
+   "batch": "G · Test questions (Part E)",
+   "n": 80
+  },
+  {
+   "clip": "TST_E_A5_b",
+   "text": "It has eight arms.",
+   "batch": "G · Test questions (Part E)",
+   "n": 81
+  },
+  {
+   "clip": "TST_E_A5_c",
+   "text": "Its blood is blue.",
+   "batch": "G · Test questions (Part E)",
+   "n": 82
+  },
+  {
+   "clip": "TST_E_A5_d",
+   "text": "It lives in the ocean.",
+   "batch": "G · Test questions (Part E)",
+   "n": 83
+  },
+  {
+   "clip": "TST_E_B1_Q",
+   "text": "About how many times does your heart beat in one day?",
+   "batch": "G · Test questions (Part E)",
+   "n": 84
+  },
+  {
+   "clip": "TST_E_B1_a",
+   "text": "100,000",
+   "batch": "G · Test questions (Part E)",
+   "n": 85
+  },
+  {
+   "clip": "TST_E_B1_b",
+   "text": "100",
+   "batch": "G · Test questions (Part E)",
+   "n": 86
+  },
+  {
+   "clip": "TST_E_B1_c",
+   "text": "2,000",
+   "batch": "G · Test questions (Part E)",
+   "n": 87
+  },
+  {
+   "clip": "TST_E_B1_d",
+   "text": "10",
+   "batch": "G · Test questions (Part E)",
+   "n": 88
+  },
+  {
+   "clip": "TST_E_B2_Q",
+   "text": "Where is your heart?",
+   "batch": "G · Test questions (Part E)",
+   "n": 89
+  },
+  {
+   "clip": "TST_E_B2_a",
+   "text": "in your chest",
+   "batch": "G · Test questions (Part E)",
+   "n": 90
+  },
+  {
+   "clip": "TST_E_B2_b",
+   "text": "in your hand",
+   "batch": "G · Test questions (Part E)",
+   "n": 91
+  },
+  {
+   "clip": "TST_E_B2_c",
+   "text": "in your head",
+   "batch": "G · Test questions (Part E)",
+   "n": 92
+  },
+  {
+   "clip": "TST_E_B2_d",
+   "text": "in your arm",
+   "batch": "G · Test questions (Part E)",
+   "n": 93
+  },
+  {
+   "clip": "TST_E_B3_Q",
+   "text": "What makes your heart beat fast?",
+   "batch": "G · Test questions (Part E)",
+   "n": 94
+  },
+  {
+   "clip": "TST_E_B3_a",
+   "text": "running or playing a game",
+   "batch": "G · Test questions (Part E)",
+   "n": 95
+  },
+  {
+   "clip": "TST_E_B3_b",
+   "text": "sleeping",
+   "batch": "G · Test questions (Part E)",
+   "n": 96
+  },
+  {
+   "clip": "TST_E_B3_c",
+   "text": "sitting in class",
+   "batch": "G · Test questions (Part E)",
+   "n": 97
+  },
+  {
+   "clip": "TST_E_B3_d",
+   "text": "reading",
+   "batch": "G · Test questions (Part E)",
+   "n": 98
+  },
+  {
+   "clip": "TST_E_B4_Q",
+   "text": "What is the passage mostly about?",
+   "batch": "G · Test questions (Part E)",
+   "n": 99
+  },
+  {
+   "clip": "TST_E_B4_a",
+   "text": "how your heart works for your body",
+   "batch": "G · Test questions (Part E)",
+   "n": 100
+  },
+  {
+   "clip": "TST_E_B4_b",
+   "text": "how to make a fist",
+   "batch": "G · Test questions (Part E)",
+   "n": 101
+  },
+  {
+   "clip": "TST_E_B4_c",
+   "text": "how to sleep well",
+   "batch": "G · Test questions (Part E)",
+   "n": 102
+  },
+  {
+   "clip": "TST_E_B4_d",
+   "text": "how to play a game",
+   "batch": "G · Test questions (Part E)",
+   "n": 103
+  },
+  {
+   "clip": "TST_E_B5_Q",
+   "text": "The passage says your heart \"just keeps going.\" Which detail best shows that?",
+   "batch": "G · Test questions (Part E)",
+   "n": 104
+  },
+  {
+   "clip": "TST_E_B5_a",
+   "text": "It works all day and all night.",
+   "batch": "G · Test questions (Part E)",
+   "n": 105
+  },
+  {
+   "clip": "TST_E_B5_b",
+   "text": "It is a muscle.",
+   "batch": "G · Test questions (Part E)",
+   "n": 106
+  },
+  {
+   "clip": "TST_E_B5_c",
+   "text": "It is in your chest.",
+   "batch": "G · Test questions (Part E)",
+   "n": 107
+  },
+  {
+   "clip": "TST_E_B5_d",
+   "text": "You can feel it.",
+   "batch": "G · Test questions (Part E)",
+   "n": 108
+  }
+ ]
+}
