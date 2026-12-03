@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Poppins","Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#22e4d6 0%,#3aa0ff 55%,#8b5cf6 100%);background-attachment:fixed;color:#fff;min-height:100vh}
+.screen{display:none;padding:18px 22px 40px;min-height:100vh;max-width:1400px;margin:0 auto}
+.screen.on{display:block}
+.teko{font-family:"Poppins",Arial,sans-serif;font-weight:700}
+h1{font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:52px;line-height:1.1;text-align:center;color:#fff;text-shadow:0 4px 14px rgba(40,20,120,.35)}
+h2{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:32px;line-height:1.15;text-align:center;color:#fff;margin:6px 0 10px;text-shadow:0 3px 10px rgba(40,20,120,.3)}
+.sub{text-align:center;font-size:19px;color:#fff;margin:6px 0 16px}
+.dir{background:#39ff14;color:#062b10;font-weight:700;padding:2px 8px;border-radius:5px;line-height:1.9}
+.card{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.55);border-radius:20px;padding:16px;margin:12px 0}
+.btn{font-family:"Poppins",Arial,sans-serif;font-weight:700;background:#fff;color:#3b5bdb;border:none;border-radius:14px;font-size:19px;padding:10px 22px;cursor:pointer;margin:5px;box-shadow:0 5px 0 rgba(40,20,120,.35)}
+.btn:hover{background:#fff7c2}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(40,20,120,.35)}
+.btn.big{font-size:24px;padding:14px 30px}
+.btn.gold{background:#ffd23f;color:#5a3b00}
+.btn.gold:hover{background:#ffe27a}
+.btn.coral{background:#ff5d8f;color:#fff}
+.btn.coral:hover{background:#ff7aa5}
+.btn.ghost{background:rgba(255,255,255,.25);color:#fff;box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.4)}
+.btn.small{font-size:15px;padding:7px 14px}
+.btn:disabled{opacity:.4;cursor:default}
+.center{text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.hide{display:none !important}
+#classGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}
+.classCard{text-align:center}
+.classBtn{width:100%;font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:40px;line-height:1.1;padding:18px 8px 14px;border:none;border-radius:22px;background:#fff;color:#6d4ce8;cursor:pointer;box-shadow:0 7px 0 rgba(40,20,120,.35)}
+.classBtn small{display:block;font-weight:500;font-size:16px;color:#3a86e0;margin-top:2px}
+.classBtn.empty{background:rgba(255,255,255,.3);color:#fff}
+.classBtn.empty small{color:#fff}
+.classBtn:hover{background:#ffd23f;color:#5a3b00}
+.classBtn:hover small{color:#5a3b00}
+.link{background:none;border:none;color:#fff;text-decoration:underline;font-family:inherit;font-size:15px;cursor:pointer;margin-top:8px}
+.note{font-size:15px;color:#fff;text-align:center;margin-top:12px}
+textarea{width:100%;min-height:260px;font-size:19px;padding:12px;border-radius:14px;border:none;font-family:"Poppins",Arial,sans-serif;color:#222}
+.msg{font-size:18px;margin:8px 0;color:#fff7a8;font-weight:700;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font-family:"Poppins",Arial,sans-serif;background:#fff;color:#33308f;border:none;border-radius:30px;font-size:19px;font-weight:600;padding:9px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(40,20,120,.3)}
+.chip.absent{background:#ff5d8f;color:#fff;text-decoration:line-through;opacity:.9}
+.chip.sel{background:#ffd23f !important;color:#5a3b00 !important;outline:4px solid #fff}
+.chip.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.countLine{text-align:center;font-size:22px;font-weight:700;margin:10px 0}
+.numBtn{font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:28px;width:66px;height:66px;border-radius:50%;border:none;background:rgba(255,255,255,.3);color:#fff;cursor:pointer}
+.numBtn:hover{background:rgba(255,255,255,.5)}
+.numBtn.on{background:#ffd23f;color:#5a3b00;transform:scale(1.12);box-shadow:0 4px 0 rgba(40,20,120,.35)}
+.numBtn:disabled{opacity:.3;cursor:default}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;border:2px solid #fff}
+.seg button{font-family:"Poppins",Arial,sans-serif;background:transparent;color:#fff;border:none;padding:6px 12px;font-size:14px;cursor:pointer}
+.seg button.on{background:#fff;color:#3b5bdb;font-weight:700}
+#teamGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+.team{border-radius:20px;padding:10px 10px 14px;min-height:150px;cursor:pointer;border:4px solid rgba(255,255,255,.6);transition:transform .15s;box-shadow:0 6px 16px rgba(40,20,120,.25)}
+.team.active{border-color:#fff;box-shadow:0 0 0 4px #39ff14,0 0 26px 8px rgba(57,255,20,.6);transform:scale(1.02)}
+.team input{width:100%;font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:22px;line-height:1.2;background:rgba(255,255,255,.25);color:#fff;border:none;border-radius:10px;padding:6px 8px;text-align:center}
+.team .cnt{text-align:center;font-size:14px;margin:4px 0 8px}
+.team .chips{gap:6px}
+.team .chip{font-size:17px;padding:7px 13px}
+#poolBox{margin-top:12px}
+#poolBox.target{outline:3px dashed #ffd23f}
+.hint{text-align:center;font-size:18px;margin:8px 0;min-height:26px;color:#fff}
+.hint b{color:#fff7a8}
+#overlay{position:fixed;left:0;top:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(34,228,214,.96),rgba(58,160,255,.96) 55%,rgba(139,92,246,.96));display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50}
+#overlay.on{display:flex}
+#bigName{font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:110px;line-height:1.05;text-align:center;color:#fff;text-shadow:0 6px 20px rgba(40,20,120,.45)}
+#bigTeam{font-family:"Poppins",Arial,sans-serif;font-weight:800;font-size:40px;margin:10px 0 24px;padding:6px 28px;border-radius:16px;color:#fff}
+.foot{text-align:center;font-size:13px;color:rgba(255,255,255,.8);margin-top:26px}
+.crow{display:flex;gap:8px;align-items:center;margin:8px 0}
+.crow input{flex:1;font-family:"Poppins",Arial,sans-serif;font-size:20px;padding:10px 12px;border-radius:12px;border:none;color:#222}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="home">
+  <h1>Team Builder</h1>
+  <div class="sub">Pick your class, mark who's absent, and make teams in seconds.</div>
+  <div id="classGrid"></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost small" id="editClassesBtn">&#9998; Edit class names</button></div>
+  <div class="note" id="storeWarn"></div>
+  <div class="note">🔒 Class lists stay on this computer, in this browser. Nothing is uploaded.</div>
+  <div class="foot">© 2026 Miquela Daniels · AI Academy LLC · Free for classroom use — please don't sell, edit, or post this file publicly</div>
+</div>
+
+<div class="screen" id="classes">
+  <h2>Your Classes</h2>
+  <div class="sub"><span class="dir">Type a name for each class. Tap Save when you're done.</span></div>
+  <div class="card">
+    <div id="classRows"></div>
+    <div class="msg" id="classMsg"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="addClassBtn">+ Add a Class</button>
+      <button class="btn big gold" id="saveClassesBtn">Save</button>
+      <button class="btn ghost" id="classesBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="note">Removing a class also deletes its class list.</div>
+</div>
+
+<div class="screen" id="roster">
+  <h2 id="rosterTitle">Class List</h2>
+  <div class="card">
+    <p><span class="dir">A. Upload a CSV file of your students</span></p>
+    <p style="margin:10px 0"><input type="file" id="fileIn" accept=".csv,.txt,text/csv,text/plain" style="font-size:18px;color:#fff"></p>
+    <p><span class="dir">B. Or paste the names in the box, one name per line</span></p>
+    <p class="note" style="text-align:left;margin:6px 0 10px">Have an Excel or Google Sheet? Copy the names column and paste it here. "Last, First" turns into "First Last" by itself.</p>
+    <textarea id="rosterText" placeholder="Ana Lopez&#10;Kenji Sato&#10;Lopez, Luis"></textarea>
+    <div class="msg" id="fileMsg"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn big gold" id="saveListBtn">Save List</button>
+      <button class="btn ghost" id="rosterBackBtn">Back</button>
+      <button class="btn coral small" id="delListBtn">Delete This List</button>
+    </div>
+  </div>
+  <div class="note">🔒 This list stays on this computer, in this browser. Add it on the computer you use in class.</div>
+</div>
+
+<div class="screen" id="attend">
+  <div class="topbar">
+    <button class="btn ghost small" id="attendHomeBtn">◀ Classes</button>
+    <div class="seg" id="nameSeg">
+      <button data-nm="initial">First + Last Initial</button><button data-nm="first">First Name</button><button data-nm="full">Full Name</button>
+    </div>
+    <button class="btn ghost small" id="editListBtn">Edit List</button>
+  </div>
+  <h2 id="attendTitle">Who's Here?</h2>
+  <div class="sub"><span class="dir">Tap anyone who is absent.</span></div>
+  <div class="chips" id="attendChips"></div>
+  <div class="countLine" id="attendCount"></div>
+  <div class="row"><button class="btn ghost small" id="allHereBtn">Everyone's Here</button></div>
+  <div class="card center" style="margin-top:16px">
+    <div class="teko" style="font-size:34px;color:#fff">How many teams?</div>
+    <div class="row" id="numRow" style="margin:10px 0 16px"></div>
+    <div class="row">
+      <button class="btn big gold" id="randomBtn">🎲 Make Teams for Me</button>
+      <button class="btn big" id="manualBtn">✋ We'll Pick Our Own</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="teams">
+  <div class="topbar">
+    <button class="btn ghost small" id="teamsBackBtn">◀ Attendance</button>
+    <h2 id="teamsTitle" style="margin:0">Teams</h2>
+    <button class="btn ghost small" id="soundBtn">🔊 Sound On</button>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="row">
+    <button class="btn gold" id="shuffleBtn">🎲 Shuffle Again</button>
+    <button class="btn" id="fillRestBtn">Put the Rest on Teams</button>
+    <button class="btn coral" id="pickStudentBtn">⭐ Random Student</button>
+  </div>
+  <div id="teamGrid"></div>
+  <div class="card" id="poolBox">
+    <div class="teko center" style="font-size:30px;color:#ffd23f">Not on a team yet</div>
+    <div class="chips" id="poolChips"></div>
+  </div>
+  <div class="foot">© 2026 Miquela Daniels · AI Academy LLC · Free for classroom use — please don't sell, edit, or post this file publicly</div>
+</div>
+
+<div id="overlay">
+  <div id="bigName">?</div>
+  <div id="bigTeam"></div>
+  <div class="row">
+    <button class="btn big gold" id="againBtn">Pick Again</button>
+    <button class="btn big ghost" id="closeOverlayBtn">Close</button>
+  </div>
+</div>
+
+<script>
+var DEFAULT_CLASSES = [
+  { k: "1", label: "1st" }, { k: "2", label: "2nd" }, { k: "3", label: "3rd" },
+  { k: "4", label: "4th" }, { k: "5", label: "5th" }, { k: "6", label: "6th" }, { k: "7", label: "7th" }
+];
+var CLASSES = DEFAULT_CLASSES.slice();
+var TEAM_COLORS = ["#e63946", "#1d7bd8", "#2a9d3f", "#8e44ad", "#f08c00", "#d6336c", "#0c8599", "#5c6f1e", "#7048e8", "#a0522d"];
+var KEY_C = "AIA_TBS_classes", KEY_R = "AIA_TBS_rosters", KEY_A = "AIA_TBS_absent", KEY_O = "AIA_TBS_opts";
+
+var memStore = {};
+var storeOk = true;
+function sget(k) {
+  try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }
+  catch (e) { storeOk = false; return memStore[k] || null; }
+}
+function sset(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { storeOk = false; memStore[k] = v; return false; }
+}
+function $(id) { return document.getElementById(id); }
+function trim(s) { return String(s == null ? "" : s).replace(/^\s+|\s+$/g, ""); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function show(id) {
+  var s = document.querySelectorAll(".screen");
+  for (var i = 0; i < s.length; i++) { s[i].className = s[i].id === id ? "screen on" : "screen"; }
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function attrUp(el, name, stop) {
+  while (el && el !== stop && el.getAttribute) {
+    if (el.getAttribute(name) !== null) { return el; }
+    el = el.parentNode;
+  }
+  return null;
+}
+function classLabel(k) {
+  for (var i = 0; i < CLASSES.length; i++) { if (CLASSES[i].k === k) { return CLASSES[i].label; } }
+  return k;
+}
+function rosters() { return sget(KEY_R) || {}; }
+function opts() { var o = sget(KEY_O) || {}; if (!o.nm) { o.nm = "initial"; } if (o.sound === undefined) { o.sound = true; } return o; }
+
+/* ---------- names ---------- */
+function cleanName(n) {
+  n = trim(n).replace(/\t+/g, " ").replace(/\s+/g, " ");
+  if (n.indexOf(",") > -1) {
+    var p = n.split(",");
+    if (p.length === 2 && trim(p[1])) { n = trim(p[1]) + " " + trim(p[0]); }
+    else { n = n.replace(/,/g, " ").replace(/\s+/g, " "); n = trim(n); }
+  }
+  n = n.replace(/\s+-\s+/g, "-");
+  if (/^\d+$/.test(n)) { return ""; }
+  if (/^test student$/i.test(n) || /^student test$/i.test(n)) { return ""; }
+  return n;
+}
+function parseCSV(t) {
+  var rows = [], row = [], cell = "", q = false, i, c;
+  t = String(t).replace(/^﻿/, "");
+  for (i = 0; i < t.length; i++) {
+    c = t.charAt(i);
+    if (q) {
+      if (c === '"') { if (t.charAt(i + 1) === '"') { cell += '"'; i++; } else { q = false; } }
+      else { cell += c; }
+    } else if (c === '"') { q = true; }
+    else if (c === "," || c === "\t") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && t.charAt(i + 1) === "\n") { i++; }
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else { cell += c; }
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  var out = [];
+  for (i = 0; i < rows.length; i++) {
+    var any = false;
+    for (var j = 0; j < rows[i].length; j++) { if (trim(rows[i][j])) { any = true; } }
+    if (any) { out.push(rows[i]); }
+  }
+  return out;
+}
+function namesFromCSV(text) {
+  var rows = parseCSV(text);
+  if (!rows.length) { return []; }
+  var h = rows[0], fi = -1, li = -1, ni = -1, j;
+  for (j = 0; j < h.length; j++) {
+    var x = trim(h[j]).toLowerCase();
+    if (/first/.test(x) && fi < 0) { fi = j; }
+    else if (/last|surname/.test(x) && li < 0) { li = j; }
+    else if (/name|student/.test(x) && ni < 0) { ni = j; }
+  }
+  var start = (fi >= 0 || li >= 0 || ni >= 0) ? 1 : 0;
+  var names = [], seen = {};
+  for (var r = start; r < rows.length; r++) {
+    var row = rows[r], nm;
+    if (fi >= 0 && li >= 0) { nm = trim(row[fi]) + " " + trim(row[li]); }
+    else if (ni >= 0) { nm = row[ni]; }
+    else if (fi >= 0) { nm = row[fi]; }
+    else if (li >= 0) { nm = row[li]; }
+    else {
+      nm = row[0];
+      if (row.length === 2 && trim(row[1]) && !/\d/.test(row[1]) && !/\d/.test(row[0])) { nm = trim(row[1]) + " " + trim(row[0]); }
+    }
+    nm = cleanName(nm);
+    if (nm && !seen[nm.toLowerCase()]) { seen[nm.toLowerCase()] = 1; names.push(nm); }
+  }
+  return names;
+}
+function namesFromBox(text) {
+  var lines = String(text).split(/\r?\n/), names = [], seen = {};
+  for (var i = 0; i < lines.length; i++) {
+    var nm = cleanName(lines[i]);
+    if (nm && !seen[nm.toLowerCase()]) { seen[nm.toLowerCase()] = 1; names.push(nm); }
+  }
+  return names;
+}
+var DISP = [];
+function buildDisplay(list, mode) {
+  function form(full, m) {
+    var p = trim(full).split(/\s+/), f = p[0], l = p.length > 1 ? p[p.length - 1] : "";
+    if (m === "full") { return trim(full); }
+    if (m === "first") { return f; }
+    return l ? f + " " + l.charAt(0).toUpperCase() + "." : f;
+  }
+  var out = [], i, count = {};
+  for (i = 0; i < list.length; i++) { out.push(form(list[i], mode)); }
+  for (i = 0; i < out.length; i++) { count[out[i].toLowerCase()] = (count[out[i].toLowerCase()] || 0) + 1; }
+  for (i = 0; i < out.length; i++) {
+    if (count[out[i].toLowerCase()] > 1) {
+      out[i] = mode === "first" ? form(list[i], "initial") : form(list[i], "full");
+    }
+  }
+  count = {};
+  for (i = 0; i < out.length; i++) { count[out[i].toLowerCase()] = (count[out[i].toLowerCase()] || 0) + 1; }
+  for (i = 0; i < out.length; i++) { if (count[out[i].toLowerCase()] > 1) { out[i] = trim(list[i]); } }
+  return out;
+}
+
+/* ---------- sound ---------- */
+var actx = null;
+function beep(freq) {
+  if (!opts().sound) { return; }
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { return; }
+    if (!actx) { actx = new AC(); }
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "square"; o.frequency.value = freq || 520;
+    g.gain.value = 0.06;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + 0.08);
+  } catch (e) {}
+}
+
+/* ---------- home ---------- */
+function drawHome() {
+  var r = rosters(), h = "";
+  for (var i = 0; i < CLASSES.length; i++) {
+    var c = CLASSES[i], n = r[c.k] ? r[c.k].length : 0;
+    h += "<div class='classCard'><button class='classBtn" + (n ? "" : " empty") + "' data-k='" + esc(c.k) + "'>" + esc(c.label) +
+      "<small>" + (n ? n + " students" : "No list yet") + "</small></button>" +
+      "<button class='link' data-edit='" + esc(c.k) + "'>" + (n ? "Edit list" : "Add list") + "</button></div>";
+  }
+  $("classGrid").innerHTML = h;
+  sget("AIA_TBS_probe"); sset("AIA_TBS_probe", 1);
+  $("storeWarn").innerHTML = storeOk ? "" : "⚠ This browser is blocking saving. Lists will be lost when you close the page. Download the file to your computer and open it from there.";
+  show("home");
+}
+$("classGrid").onclick = function (e) {
+  var b = attrUp(e.target, "data-edit", this);
+  if (b) { openRoster(b.getAttribute("data-edit")); return; }
+  b = attrUp(e.target, "data-k", this);
+  if (!b) { return; }
+  var k = b.getAttribute("data-k"), r = rosters();
+  if (r[k] && r[k].length) { openAttend(k); } else { openRoster(k); }
+};
+
+/* ---------- roster ---------- */
+var S = { cls: null, list: [], abs: {}, n: 4, teams: [], pool: [], active: 0, sel: -1, dealing: false, mode: "random", last: -1 };
+var delArm = false;
+function openRoster(k) {
+  S.cls = k;
+  $("rosterTitle").innerHTML = esc(classLabel(k)) + " · Class List";
+  $("rosterText").value = (rosters()[k] || []).join("\n");
+  $("fileMsg").innerHTML = "";
+  $("fileIn").value = "";
+  delArm = false;
+  $("delListBtn").innerHTML = "Delete This List";
+  $("delListBtn").className = (rosters()[k] || []).length ? "btn coral small" : "btn coral small hide";
+  show("roster");
+}
+$("fileIn").onchange = function () {
+  var f = this.files && this.files[0];
+  if (!f) { return; }
+  if (/\.xlsx?$/i.test(f.name)) {
+    $("fileMsg").innerHTML = "That's an Excel file. Open it, copy the names column, and paste it in the box. Or save it as CSV first.";
+    return;
+  }
+  var rd = new FileReader();
+  rd.onload = function () {
+    var names = namesFromCSV(String(rd.result));
+    $("rosterText").value = names.join("\n");
+    $("fileMsg").innerHTML = names.length ? "Found " + names.length + " names. Check them, then tap SAVE LIST." : "I couldn't find names in that file. Try pasting them instead.";
+  };
+  rd.readAsText(f);
+};
+$("saveListBtn").onclick = function () {
+  var names = namesFromBox($("rosterText").value);
+  if (!names.length) { $("fileMsg").innerHTML = "Add at least one name first."; return; }
+  var r = rosters(); r[S.cls] = names; sset(KEY_R, r);
+  var a = sget(KEY_A) || {}; if (a.cls) { delete a.cls[S.cls]; sset(KEY_A, a); }
+  openAttend(S.cls);
+};
+$("rosterBackBtn").onclick = function () { drawHome(); };
+$("delListBtn").onclick = function () {
+  if (!delArm) { delArm = true; this.innerHTML = "Tap again to delete"; return; }
+  var r = rosters(); delete r[S.cls]; sset(KEY_R, r);
+  drawHome();
+};
+
+/* ---------- attendance ---------- */
+function loadAbsent(k) {
+  var a = sget(KEY_A);
+  if (!a || a.date !== today() || !a.cls) { return {}; }
+  return a.cls[k] || {};
+}
+function saveAbsent() {
+  var a = sget(KEY_A);
+  if (!a || a.date !== today() || !a.cls) { a = { date: today(), cls: {} }; }
+  a.cls[S.cls] = S.abs; sset(KEY_A, a);
+}
+function presentIds() {
+  var p = [];
+  for (var i = 0; i < S.list.length; i++) { if (!S.abs[S.list[i]]) { p.push(i); } }
+  return p;
+}
+function openAttend(k) {
+  S.cls = k;
+  S.list = rosters()[k] || [];
+  S.abs = loadAbsent(k);
+  DISP = buildDisplay(S.list, opts().nm);
+  $("attendTitle").innerHTML = esc(classLabel(k)) + " · Who's Here?";
+  drawAttend();
+  show("attend");
+}
+function drawAttend() {
+  var h = "";
+  for (var i = 0; i < S.list.length; i++) {
+    h += "<button class='chip" + (S.abs[S.list[i]] ? " absent" : "") + "' data-i='" + i + "'>" + esc(DISP[i]) + "</button>";
+  }
+  $("attendChips").innerHTML = h;
+  var here = presentIds().length, gone = S.list.length - here;
+  $("attendCount").innerHTML = here + " here · " + gone + " absent";
+  var segs = $("nameSeg").getElementsByTagName("button"), nm = opts().nm;
+  for (var s = 0; s < segs.length; s++) { segs[s].className = segs[s].getAttribute("data-nm") === nm ? "on" : ""; }
+  if (S.n > Math.max(2, here)) { S.n = Math.max(2, Math.min(S.n, here)); }
+  var nb = "";
+  for (var n = 2; n <= 10; n++) {
+    nb += "<button class='numBtn" + (n === S.n ? " on" : "") + "' data-n='" + n + "'" + (n > here ? " disabled" : "") + ">" + n + "</button>";
+  }
+  $("numRow").innerHTML = nb;
+  $("randomBtn").disabled = here < 2;
+  $("manualBtn").disabled = here < 2;
+}
+$("attendChips").onclick = function (e) {
+  var b = attrUp(e.target, "data-i", this);
+  if (!b) { return; }
+  var nm = S.list[+b.getAttribute("data-i")];
+  if (S.abs[nm]) { delete S.abs[nm]; } else { S.abs[nm] = 1; }
+  saveAbsent(); drawAttend();
+};
+$("allHereBtn").onclick = function () { S.abs = {}; saveAbsent(); drawAttend(); };
+$("numRow").onclick = function (e) {
+  var b = attrUp(e.target, "data-n", this);
+  if (!b || b.disabled) { return; }
+  S.n = +b.getAttribute("data-n"); drawAttend();
+};
+$("nameSeg").onclick = function (e) {
+  var b = attrUp(e.target, "data-nm", this);
+  if (!b) { return; }
+  var o = opts(); o.nm = b.getAttribute("data-nm"); sset(KEY_O, o);
+  DISP = buildDisplay(S.list, o.nm); drawAttend();
+};
+$("attendHomeBtn").onclick = function () { drawHome(); };
+$("editListBtn").onclick = function () { openRoster(S.cls); };
+$("randomBtn").onclick = function () { startTeams("random"); };
+$("manualBtn").onclick = function () { startTeams("manual"); };
+
+/* ---------- teams ---------- */
+var dealTimer = null;
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function startTeams(mode) {
+  var p = presentIds();
+  if (p.length < 2) { return; }
+  var n = Math.min(S.n, p.length);
+  S.mode = mode; S.teams = []; S.pool = []; S.active = 0; S.sel = -1; S.last = -1;
+  for (var i = 0; i < n; i++) { S.teams.push({ name: "Team " + (i + 1), m: [] }); }
+  $("teamsTitle").innerHTML = esc(classLabel(S.cls)) + " · " + n + " Teams";
+  show("teams");
+  if (mode === "random") { deal(shuffle(p)); }
+  else { S.pool = p; drawTeams(); }
+}
+function deal(order) {
+  if (dealTimer) { clearInterval(dealTimer); }
+  for (var t = 0; t < S.teams.length; t++) { S.teams[t].m = []; }
+  S.pool = []; S.sel = -1; S.dealing = true;
+  var start = Math.floor(Math.random() * S.teams.length), i = 0;
+  drawTeams();
+  dealTimer = setInterval(function () {
+    if (i >= order.length) {
+      clearInterval(dealTimer); dealTimer = null; S.dealing = false; S.last = -1;
+      drawTeams(); beep(880); return;
+    }
+    var ti = (start + i) % S.teams.length;
+    S.teams[ti].m.push(order[i]); S.last = order[i];
+    beep(380 + ti * 55);
+    i++; drawTeams();
+  }, 170);
+}
+function chipHtml(id, extra) {
+  return "<button class='chip" + (S.sel === id ? " sel" : "") + (S.last === id ? " pop" : "") + (extra || "") + "' data-id='" + id + "'>" + esc(DISP[id]) + "</button>";
+}
+function drawTeams() {
+  var h = "";
+  for (var t = 0; t < S.teams.length; t++) {
+    var tm = S.teams[t], c = "";
+    for (var j = 0; j < tm.m.length; j++) { c += chipHtml(tm.m[j]); }
+    h += "<div class='team" + (t === S.active && !S.dealing ? " active" : "") + "' data-team='" + t + "' style='background:" + TEAM_COLORS[t % TEAM_COLORS.length] + "'>" +
+      "<input type='text' data-tname='" + t + "' value='" + esc(tm.name) + "' maxlength='18'>" +
+      "<div class='cnt'>" + tm.m.length + (tm.m.length === 1 ? " student" : " students") + "</div><div class='chips'>" + c + "</div></div>";
+  }
+  $("teamGrid").innerHTML = h;
+  var p = "";
+  for (var k = 0; k < S.pool.length; k++) { p += chipHtml(S.pool[k]); }
+  $("poolChips").innerHTML = p || "<span style='opacity:.7'>Everyone has a team.</span>";
+  $("poolBox").className = "card" + (S.pool.length || S.sel > -1 ? "" : " hide") + (S.sel > -1 ? " target" : "");
+  $("fillRestBtn").className = S.pool.length && !S.dealing ? "btn" : "btn hide";
+  $("shuffleBtn").disabled = S.dealing;
+  $("pickStudentBtn").disabled = S.dealing;
+  var hint = "";
+  if (S.dealing) { hint = "Making teams…"; }
+  else if (S.sel > -1) { hint = "Moving <b>" + esc(DISP[S.sel]) + "</b>. Tap a team to put them there."; }
+  else if (S.pool.length) { hint = "Tap a team to choose it. Then tap names to add them to <b>" + esc(S.teams[S.active].name) + "</b>."; }
+  else { hint = "Tap a name to move a student to another team."; }
+  $("hint").innerHTML = hint;
+}
+function removeId(id) {
+  var i, t;
+  for (i = S.pool.length - 1; i >= 0; i--) { if (S.pool[i] === id) { S.pool.splice(i, 1); } }
+  for (t = 0; t < S.teams.length; t++) {
+    for (i = S.teams[t].m.length - 1; i >= 0; i--) { if (S.teams[t].m[i] === id) { S.teams[t].m.splice(i, 1); } }
+  }
+}
+function inPool(id) { for (var i = 0; i < S.pool.length; i++) { if (S.pool[i] === id) { return true; } } return false; }
+$("teamGrid").onclick = function (e) {
+  if (S.dealing) { return; }
+  var chip = attrUp(e.target, "data-id", this);
+  var box = attrUp(e.target, "data-team", this);
+  if (!box) { return; }
+  var t = +box.getAttribute("data-team");
+  if (chip) {
+    var id = +chip.getAttribute("data-id");
+    S.sel = S.sel === id ? -1 : id;
+    S.last = -1; drawTeams(); return;
+  }
+  if (e.target && e.target.tagName === "INPUT") { if (S.active !== t && S.sel < 0) { S.active = t; } return; }
+  if (S.sel > -1) {
+    removeId(S.sel); S.teams[t].m.push(S.sel); S.last = S.sel; S.sel = -1;
+    S.active = t; beep(600); drawTeams(); return;
+  }
+  if (S.active !== t) { S.active = t; S.last = -1; drawTeams(); }
+};
+$("teamGrid").onchange = function (e) {
+  var inp = attrUp(e.target, "data-tname", this);
+  if (!inp) { return; }
+  var t = +inp.getAttribute("data-tname");
+  S.teams[t].name = trim(inp.value) || ("Team " + (t + 1));
+};
+$("teamGrid").onfocusin = function (e) {
+  var inp = attrUp(e.target, "data-tname", this);
+  if (inp && !S.dealing && S.sel < 0) {
+    var t = +inp.getAttribute("data-tname");
+    if (S.active !== t) { S.active = t; var boxes = this.querySelectorAll(".team"); for (var i = 0; i < boxes.length; i++) { boxes[i].className = i === t ? "team active" : "team"; } drawHintOnly(); }
+  }
+};
+function drawHintOnly() {
+  if (S.pool.length && S.sel < 0) { $("hint").innerHTML = "Tap a team to choose it. Then tap names to add them to <b>" + esc(S.teams[S.active].name) + "</b>."; }
+}
+$("poolBox").onclick = function (e) {
+  if (S.dealing) { return; }
+  var chip = attrUp(e.target, "data-id", this);
+  if (S.sel > -1 && !(chip && +chip.getAttribute("data-id") === S.sel)) {
+    if (!inPool(S.sel)) { removeId(S.sel); S.pool.push(S.sel); }
+    S.sel = -1; S.last = -1; drawTeams(); return;
+  }
+  if (S.sel > -1) { S.sel = -1; drawTeams(); return; }
+  if (!chip) { return; }
+  var id = +chip.getAttribute("data-id");
+  removeId(id); S.teams[S.active].m.push(id); S.last = id;
+  beep(520 + S.active * 40); drawTeams();
+};
+$("fillRestBtn").onclick = function () {
+  var rest = shuffle(S.pool); S.pool = []; S.sel = -1;
+  for (var i = 0; i < rest.length; i++) {
+    var small = 0;
+    for (var t = 1; t < S.teams.length; t++) { if (S.teams[t].m.length < S.teams[small].m.length) { small = t; } }
+    S.teams[small].m.push(rest[i]);
+  }
+  S.last = -1; beep(880); drawTeams();
+};
+$("shuffleBtn").onclick = function () { if (!S.dealing) { deal(shuffle(presentIds())); } };
+$("teamsBackBtn").onclick = function () { if (dealTimer) { clearInterval(dealTimer); dealTimer = null; S.dealing = false; } drawAttend(); show("attend"); };
+function drawSound() { $("soundBtn").innerHTML = opts().sound ? "🔊 Sound On" : "🔇 Sound Off"; }
+$("soundBtn").onclick = function () { var o = opts(); o.sound = !o.sound; sset(KEY_O, o); drawSound(); };
+
+/* ---------- random student ---------- */
+var spinTimer = null;
+function pickStudent() {
+  var pool = [], t, j;
+  for (t = 0; t < S.teams.length; t++) { for (j = 0; j < S.teams[t].m.length; j++) { pool.push({ id: S.teams[t].m[j], t: t }); } }
+  for (j = 0; j < S.pool.length; j++) { pool.push({ id: S.pool[j], t: -1 }); }
+  if (!pool.length) { return; }
+  $("overlay").className = "on";
+  $("bigTeam").innerHTML = ""; $("bigTeam").style.background = "transparent";
+  var spins = 0, last = null;
+  if (spinTimer) { clearInterval(spinTimer); }
+  spinTimer = setInterval(function () {
+    last = pool[Math.floor(Math.random() * pool.length)];
+    $("bigName").innerHTML = esc(DISP[last.id]);
+    beep(300 + spins * 25);
+    spins++;
+    if (spins >= 16) {
+      clearInterval(spinTimer); spinTimer = null; beep(990);
+      if (last.t > -1) {
+        $("bigTeam").innerHTML = esc(S.teams[last.t].name);
+        $("bigTeam").style.background = TEAM_COLORS[last.t % TEAM_COLORS.length];
+      }
+    }
+  }, 90);
+}
+$("pickStudentBtn").onclick = pickStudent;
+$("againBtn").onclick = pickStudent;
+$("closeOverlayBtn").onclick = function () { if (spinTimer) { clearInterval(spinTimer); spinTimer = null; } $("overlay").className = ""; };
+
+/* ---------- edit class names ---------- */
+function loadClasses() {
+  var c = sget(KEY_C);
+  CLASSES = c && c.length ? c : DEFAULT_CLASSES.slice();
+}
+var draft = [], rmArm = -1;
+function openClasses() {
+  draft = [];
+  for (var i = 0; i < CLASSES.length; i++) { draft.push({ k: CLASSES[i].k, label: CLASSES[i].label }); }
+  rmArm = -1; $("classMsg").innerHTML = "";
+  drawClassRows(); show("classes");
+}
+function readRows() {
+  var ins = $("classRows").getElementsByTagName("input");
+  for (var i = 0; i < ins.length; i++) { draft[+ins[i].getAttribute("data-row")].label = ins[i].value; }
+}
+function drawClassRows() {
+  var h = "";
+  for (var i = 0; i < draft.length; i++) {
+    h += "<div class='crow'><input type='text' maxlength='16' data-row='" + i + "' value='" + esc(draft[i].label) + "'>" +
+      "<button class='btn coral small' data-rm='" + i + "'>" + (rmArm === i ? "Tap again" : "Remove") + "</button></div>";
+  }
+  $("classRows").innerHTML = h;
+  $("addClassBtn").className = draft.length < 12 ? "btn" : "btn hide";
+}
+$("classRows").onclick = function (e) {
+  var b = attrUp(e.target, "data-rm", this);
+  if (!b) { return; }
+  var i = +b.getAttribute("data-rm");
+  readRows();
+  if (draft.length <= 1) { $("classMsg").innerHTML = "Keep at least one class."; return; }
+  if (rmArm !== i) { rmArm = i; drawClassRows(); return; }
+  draft.splice(i, 1); rmArm = -1; drawClassRows();
+};
+$("addClassBtn").onclick = function () {
+  readRows();
+  if (draft.length >= 12) { return; }
+  draft.push({ k: "c" + new Date().getTime() + draft.length, label: "" });
+  rmArm = -1; drawClassRows();
+  var ins = $("classRows").getElementsByTagName("input");
+  try { ins[ins.length - 1].focus(); } catch (e) {}
+};
+$("saveClassesBtn").onclick = function () {
+  readRows();
+  var out = [], keep = {}, i;
+  for (i = 0; i < draft.length; i++) {
+    var nm = trim(draft[i].label);
+    if (nm) { out.push({ k: draft[i].k, label: nm }); keep[draft[i].k] = 1; }
+  }
+  if (!out.length) { $("classMsg").innerHTML = "Type at least one class name."; return; }
+  var r = rosters(), changed = false;
+  for (var k in r) { if (r.hasOwnProperty(k) && !keep[k]) { delete r[k]; changed = true; } }
+  if (changed) { sset(KEY_R, r); }
+  CLASSES = out; sset(KEY_C, out);
+  drawHome();
+};
+$("classesBackBtn").onclick = function () { drawHome(); };
+$("editClassesBtn").onclick = openClasses;
+
+loadClasses();
+drawSound();
+drawHome();
+</script></body></html>
