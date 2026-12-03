@@ -84,9 +84,9 @@ textarea{width:100%;min-height:260px;font-size:19px;padding:12px;border-radius:1
   <h1>Team Builder</h1>
   <div class="sub">Pick your class, mark who's absent, and make teams in seconds.</div>
   <div id="classGrid"></div>
-  <div class="row" style="margin-top:14px"><button class="btn ghost small" id="editClassesBtn">&#9998; Edit class names</button></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost small" id="editClassesBtn">&#9998; Edit class names</button><button class="btn ghost small" id="sendBtn">&#128242; Send My Lists to Another Computer</button></div>
   <div class="note" id="storeWarn"></div>
-  <div class="note">🔒 Class lists stay on this computer, in this browser. Nothing is uploaded.</div>
+  <div class="note">🔒 Class lists stay on this computer, in this browser. Nothing is uploaded. To use them on another computer, tap Send My Lists.</div>
   <div class="foot">© 2026 Miquela Daniels · AI Academy LLC · Free for classroom use — please don't sell, edit, or post this file publicly</div>
 </div>
 
@@ -121,6 +121,35 @@ textarea{width:100%;min-height:260px;font-size:19px;padding:12px;border-radius:1
     </div>
   </div>
   <div class="note">🔒 This list stays on this computer, in this browser. Add it on the computer you use in class.</div>
+</div>
+
+<div class="screen" id="send">
+  <h2>Send My Lists to Another Computer</h2>
+  <div class="card">
+    <p><span class="dir">A. Tap Copy Link.</span></p>
+    <p style="margin-top:8px"><span class="dir">B. Email or message the link to yourself.</span></p>
+    <p style="margin-top:8px"><span class="dir">C. Open the link on your other computer. Tap Yes.</span></p>
+    <textarea id="sendLink" readonly style="min-height:110px;font-size:14px;margin-top:14px"></textarea>
+    <div class="msg" id="sendMsg"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn big gold" id="copyLinkBtn">Copy Link</button>
+      <button class="btn ghost" id="sendBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="note">⚠️ This link has your students' names in it. Only send it to yourself.</div>
+  <div class="note">Change a list later? Send a new link. The old link still has the old lists.</div>
+</div>
+
+<div class="screen" id="receive">
+  <h2>Put These Lists on This Computer?</h2>
+  <div class="card center">
+    <div id="recvList" style="font-size:20px;line-height:1.7"></div>
+    <div class="msg" id="recvWarn"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn big gold" id="recvYesBtn">Yes, Put Them Here</button>
+      <button class="btn big ghost" id="recvNoBtn">No</button>
+    </div>
+  </div>
 </div>
 
 <div class="screen" id="attend">
@@ -680,7 +709,83 @@ $("saveClassesBtn").onclick = function () {
 $("classesBackBtn").onclick = function () { drawHome(); };
 $("editClassesBtn").onclick = openClasses;
 
+/* ---------- send lists to another computer ---------- */
+function b64urlEncode(str) {
+  return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64urlDecode(str) {
+  str = String(str).replace(/-/g, "+").replace(/_/g, "/");
+  while (str.length % 4) { str += "="; }
+  return decodeURIComponent(escape(atob(str)));
+}
+function baseUrl() { return String(location.href).split("#")[0]; }
+function makeShareLink() {
+  var data = { v: 1, c: CLASSES, r: rosters() };
+  return baseUrl() + "#tb=" + b64urlEncode(JSON.stringify(data));
+}
+function readShareHash() {
+  var h = String(location.hash || "");
+  if (h.indexOf("#tb=") !== 0) { return null; }
+  try {
+    var d = JSON.parse(b64urlDecode(h.substring(4)));
+    if (!d || !d.c || !d.c.length || typeof d.r !== "object") { return null; }
+    var cl = [], r = {}, i, j;
+    for (i = 0; i < d.c.length && i < 12; i++) {
+      var k = String(d.c[i].k), lb = trim(d.c[i].label);
+      if (!k || !lb) { continue; }
+      cl.push({ k: k, label: lb.substring(0, 16) });
+      if (d.r[k] && d.r[k].length) {
+        r[k] = [];
+        for (j = 0; j < d.r[k].length; j++) { var nm = cleanName(d.r[k][j]); if (nm) { r[k].push(nm); } }
+      }
+    }
+    return cl.length ? { c: cl, r: r } : null;
+  } catch (e) { return null; }
+}
+function clearHash() {
+  try { history.replaceState(null, "", baseUrl()); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+}
+var pendingShare = null;
+function openReceive(d) {
+  pendingShare = d;
+  var h = "", total = 0;
+  for (var i = 0; i < d.c.length; i++) {
+    var n = d.r[d.c[i].k] ? d.r[d.c[i].k].length : 0; total += n;
+    h += "<b>" + esc(d.c[i].label) + "</b> · " + (n ? n + " students" : "no list") + "<br>";
+  }
+  $("recvList").innerHTML = h;
+  var mine = rosters(), have = false;
+  for (var k in mine) { if (mine.hasOwnProperty(k) && mine[k] && mine[k].length) { have = true; } }
+  $("recvWarn").innerHTML = have ? "This will replace the class lists already on this computer." : "";
+  show("receive");
+}
+$("sendBtn").onclick = function () {
+  $("sendLink").value = makeShareLink();
+  $("sendMsg").innerHTML = "";
+  show("send");
+};
+$("copyLinkBtn").onclick = function () {
+  var t = $("sendLink"), link = t.value, done = false;
+  function ok() { $("sendMsg").innerHTML = "Copied! Now email or message it to yourself."; }
+  try { t.focus(); t.select(); done = document.execCommand("copy"); } catch (e) {}
+  if (done) { ok(); return; }
+  try {
+    navigator.clipboard.writeText(link).then(ok, function () { $("sendMsg").innerHTML = "Press Ctrl+C (or Cmd+C) to copy the link."; });
+  } catch (e) { $("sendMsg").innerHTML = "Press Ctrl+C (or Cmd+C) to copy the link."; }
+};
+$("sendBackBtn").onclick = function () { drawHome(); };
+$("recvYesBtn").onclick = function () {
+  if (pendingShare) {
+    CLASSES = pendingShare.c; sset(KEY_C, pendingShare.c);
+    sset(KEY_R, pendingShare.r); sset(KEY_A, {});
+  }
+  pendingShare = null; clearHash(); drawHome();
+};
+$("recvNoBtn").onclick = function () { pendingShare = null; clearHash(); drawHome(); };
+
 loadClasses();
 drawSound();
 drawHome();
+var incoming = readShareHash();
+if (incoming) { openReceive(incoming); } else if (String(location.hash).indexOf("#tb=") === 0) { clearHash(); }
 </script></body></html>
