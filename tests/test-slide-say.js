@@ -143,6 +143,8 @@ ck(/border-bottom:6px solid var\(--ss-blend\)/.test(raw),"the underline is a col
 /* ---- clips: missing, present, made-up ---- */
 S.played.length=0;
 openWord(S,"A","beg"); slide(S,100);
+ck(S.played.length===1 && /audio\/TALL-W\/WRD_beg\.webm$/.test(S.played[0]) && note(S)==="","beg (Batch H) now plays its WRD_ clip");
+openWord(S,"B","thick"); S.played.length=0; slide(S,100);
 ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"missing word clip: 'Not recorded yet. Read it yourself.' and no audio");
 openWord(S,"A","log"); S.played.length=0; slide(S,100);
 ck(S.played.length===1 && /audio\/TALL-W\/WRD_log\.webm$/.test(S.played[0]) && note(S)==="","word with a clip plays WRD_log at 100: "+S.played.join());
@@ -161,7 +163,7 @@ openWord(S,"B","thick"); S.played.length=0; slide(S,100);
 ck(S.played.length===1 && /TST_thick\.webm$/.test(S.played[0]) && note(S)==="","thick plays TST_thick once it is recorded");
 openWord(S,"C","slim"); S.played.length=0; slide(S,100);
 ck(S.played.length===1 && /TST_slim\.webm$/.test(S.played[0]),"slim plays TST_slim once it is recorded");
-openWord(S,"C","slid"); S.played.length=0; slide(S,100); ck(note(S)==="Not recorded yet. Read it yourself.","other words are not affected by the alias");
+openWord(S,"C","slid"); S.played.length=0; slide(S,100); ck(S.played.length===1 && /WRD_slid\.webm$/.test(S.played[0]) && note(S)==="","other words are not affected by the alias (slid plays its own WRD_ clip)");
 S.w.TALL_TEST_AUDIO=undefined;
 
 /* ---- tile taps (sound-card clips) ---- */
@@ -201,7 +203,7 @@ function finish(){
   ck(S.d.getElementById("ss-slidewrap").style.display==="none" && S.d.getElementById("ss-check").style.display!=="none","Fast mode: slider hidden, Check shown");
   ck(S.played.length===0,"Fast mode plays nothing until Check");
   click(S,"ss-check"); ck(S.played.length===1 && /WRD_log/.test(S.played[0]),"Check plays the clip");
-  click(S,"ss-next"); S.played.length=0; openWord(S,"A","beg"); click(S,"ss-check");
+  click(S,"ss-next"); S.played.length=0; openWord(S,"B","thick"); click(S,"ss-check");
   ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"Check with a missing clip says so");
   openWord(S,"A","dib"); click(S,"ss-check"); ck(/Made-up word/.test(note(S)),"Check on a made-up word: label, no audio");
   ck(!/score|timer|countdown/i.test(S.d.getElementById("slideSay").textContent),"no score, no timer on the screen");
