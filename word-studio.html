@@ -171,7 +171,11 @@ var BATCH_NAMES = { A: "Word lists", B: "Passage words", C: "Learning words", D:
 function batchKeys(){ var out = [], seen = {}, i, k; for(i=0;i<ITEMS.length;i++){ k = batchKey(ITEMS[i]); if(!seen[k]){ seen[k] = 1; out.push(k); } } return out; }
 function itemsIn(k){ var out = [], i; for(i=0;i<ITEMS.length;i++){ if(batchKey(ITEMS[i]) === k){ out.push(ITEMS[i]); } } return out; }
 function isInstalled(clip){ return !!(clip && INSTALLED.hasOwnProperty(clip) && INSTALLED[clip]); }
-function isDone(clip){ return !!(WS.takes[clip] || isInstalled(clip)); }
+/* A take counts only if it was recorded for the CURRENT wording; if the words changed after it was recorded, it must be redone. */
+var WORD_OF = (function(){ var m = {}, i; for(i=0;i<ITEMS.length;i++){ m[ITEMS[i].clip] = ITEMS[i].word; } return m; })();
+function isStale(clip){ var t = WS.takes[clip]; return !!(t && t.word && WORD_OF.hasOwnProperty(clip) && t.word !== WORD_OF[clip]); }
+function freshTake(clip){ return (WS.takes[clip] && !isStale(clip)) ? WS.takes[clip] : null; }
+function isDone(clip){ return !!(freshTake(clip) || (!isStale(clip) && isInstalled(clip))); }
 function countDone(items){ var n = 0, i; for(i=0;i<items.length;i++){ if(isDone(items[i].clip)){ n++; } } return n; }
 
 /* ---------- storage: own IndexedDB, in-memory fallback (and says so) ---------- */
@@ -298,7 +302,7 @@ function wsPaintRecord(){
   el("ws-where").textContent = "Batch " + batchLabel(WS.batch);
   el("ws-setcount").textContent = countDone(it) + " of " + it.length + " recorded in this batch";
   done = isDone(cur.clip);
-  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + ' <span class="mini">' + esc(cur.clip || "") + '</span>' + (WS.takes[cur.clip] ? '<span class="tag">&#10003; recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">&#10003; In the app</span>' : ""));
+  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + ' <span class="mini">' + esc(cur.clip || "") + '</span>' + (isStale(cur.clip) ? '<span class="tag">Wording changed: record again</span>' : freshTake(cur.clip) ? '<span class="tag">&#10003; recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">&#10003; In the app</span>' : ""));
   for(i=0;i<it.length;i++){
     if(!WS.showAll && isDone(it[i].clip) && i !== WS.idx){ continue; }
     h += '<li><button class="' + (i === WS.idx ? 'cur' : '') + '" onclick="wsJump(' + i + ')"><span class="chk">' + (isDone(it[i].clip) ? '&#10003;' : '') + '</span><span class="pid">' + (i + 1) + '</span><span>' + esc(it[i].word) + '</span></button></li>';
@@ -306,7 +310,7 @@ function wsPaintRecord(){
   if(!h){ h = '<li class="mini">Every word in this batch is recorded.</li>'; }
   el("ws-list").innerHTML = h;
   el("ws-showall").checked = WS.showAll;
-  if(!WS.recording && !WS.stopping){ wsSetStatus(WS.takes[cur.clip] ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "In the app. Press Play to hear it, or Redo to replace it." : "Tap the mic or press Spacebar to record.")); }
+  if(!WS.recording && !WS.stopping){ wsSetStatus(isStale(cur.clip) ? "The words changed after you recorded this. Record it again." : freshTake(cur.clip) ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "In the app. Press Play to hear it, or Redo to replace it." : "Tap the mic or press Spacebar to record.")); }
   wsButtons(); wsPaintProgress();
 }
 function wsJump(i){ if(WS.recording || WS.stopping){ return; } wsStopPlayback(); WS.pending = null; WS.idx = i; wsPaintRecord(); }
@@ -346,7 +350,7 @@ function wsRedo(){
 }
 /* Stop -> save by itself -> play once -> move on to the next word that still needs a take. */
 function wsSaveTake(cur, blob){
-  var t = { blob: blob, mime: blob.type || "audio/webm" };
+  var t = { blob: blob, mime: blob.type || "audio/webm", word: cur.word };
   t.savedAt = new Date().toISOString(); WS.takes[cur.clip] = t; wsPaintBanner();
   WSStore.put({ id: cur.clip, word: cur.word, batch: cur.batch, group: cur.group, blob: t.blob, mime: t.mime, savedAt: t.savedAt }).then(function(){}, function(){ wsSetStatus("Could not save that take. Export this batch now."); });
   if(wsCur() === cur){ wsPaintRecord(); wsSetStatus("Saved. Playing it back..."); WS.autoNext = true; wsPlayTake(cur); }
@@ -451,7 +455,7 @@ function wsSave(blob, name){
 function zipName(k){ var d = new Date(), m = d.getMonth() + 1, dd = d.getDate(); return "TALL_WRD_" + k + "_recordings_" + d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd + "_v1.zip"; }
 function wsExportBatch(){
   var items = itemsIn(WS.batch), have = [], i, note = el("ws-export-note"), files = [], manifest = [], k = 0;
-  for(i=0;i<items.length;i++){ if(WS.takes[items[i].clip]){ have.push(items[i]); } }
+  for(i=0;i<items.length;i++){ if(freshTake(items[i].clip)){ have.push(items[i]); } }
   if(!have.length){ note.textContent = "Nothing recorded in this batch yet."; return Promise.resolve(null); }
   note.textContent = "Building the ZIP...";
   function nextOne(){
@@ -495,7 +499,7 @@ function wsBoot(){
   if(!isTeacher()){ wsGo("ws-locked"); return Promise.resolve(); }
   return WSStore.all().then(function(rows){
     var i;
-    for(i=0;i<rows.length;i++){ WS.takes[rows[i].id] = { blob: rows[i].blob, mime: rows[i].mime, savedAt: rows[i].savedAt }; }
+    for(i=0;i<rows.length;i++){ WS.takes[rows[i].id] = { blob: rows[i].blob, mime: rows[i].mime, savedAt: rows[i].savedAt, word: rows[i].word || "" }; }
     wsGo("ws-check"); wsPaintProgress(); wsPaintBanner();
   });
 }

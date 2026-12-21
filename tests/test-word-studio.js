@@ -153,6 +153,15 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   if(missing.length>1){ ck(txt(wi,"ws-word")===missing[0].word,"opens on first missing"); key(wi,' '); await tick(); key(wi,' '); await tick(80); ck(txt(wi,"ws-word")===missing[1].word,"after save + play, advances to the NEXT missing word, skipping installed ones"); }
   // existing IndexedDB takes still survive and count together with installed
   ck(!!fakeIDB.store.WRD_at,"existing saved takes untouched");
+  // a take recorded for OLD wording must show "record again", not count, and stay out of the export
+  const fItem=LIST.find(x=>x.batch==="F"); const fk=fItem.batch+"-"+fItem.group;
+  wi.WS.takes[fItem.clip]={blob:new wi.Blob(["x"],{type:"audio/webm"}),mime:"audio/webm",savedAt:"2026-12-21T00:00:00Z",word:"Tim did a big dig."};
+  ck(wi.isStale(fItem.clip) && !wi.isDone(fItem.clip),"old-wording take is stale and not counted as recorded");
+  wi.WS.showAll=true; wi.wsPickBatch(fk); wi.wsJump(0);
+  ck(/record again/.test(txt(wi,"ws-count")) && /words changed/.test(txt(wi,"ws-status")),"stale take says Wording changed: record again");
+  wi.WS.takes[fItem.clip].word=fItem.word;
+  ck(!wi.isStale(fItem.clip) && wi.isDone(fItem.clip),"take with the current wording counts as recorded");
+  delete wi.WS.takes[fItem.clip];
   ck(!/[^\n]*\bconst\b[^\n]*/.test(html.slice(html.indexOf("<script>"),html.lastIndexOf("</script>")).replace(/"(?:[^"\\\n]|\\.)*"/g,'""')) ,"no const in studio script");
   console.log("test-word-studio: "+pass+" passed, "+fail+" failed"); process.exit(fail?1:0);
 })();
