@@ -1,6 +1,7 @@
 # Reading Foundations — Project Handoff
 
 **Before any TALL work, read docs/TALL_Build-Rules.md and follow every rule in it.**
+**Also read docs/TALL_Skill-Ladder.md (Rung 0-7, locked Dec 21, 2026). Level 1 must be finished before building the Coursiv-style course path or the extra passages 1.11-1.50; remind Mick when Level 1 is done.**
 
 **For:** Mick (Miquela Daniels) — 7th–8th grade ELD teacher, Fremont Junior High, Mesa AZ
 **Purpose of this file:** Bring a fresh Claude (Claude Code or a new chat) fully up to speed so it can keep building this app without re-learning everything.
