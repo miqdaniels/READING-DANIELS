@@ -2,13 +2,13 @@
  "name": "Batch H - Slide & Say",
  "created": "2026-12-02",
  "source": "TALL_Claude-Code-Handoff_Slide-and-Say_2026-12-01.md",
- "note": "Slide & Say real words with no WRD_ clip yet. Made-up words are not here (they have no audio). Recorded clips go through tools/clean-word-clips.js and tools/build-word-audio-map.js like every other batch.",
+ "note": "Slide & Say real words with no WRD_ clip yet. Made-up words are not here (they have no audio). Recorded clips go through tools/clean-word-clips.js and tools/build-word-audio-map.js like every other batch. Dec 21, 2026: WRD_shack added (replaces thick in Set B; slim -> slip, already recorded).",
  "counts": {
   "realWordsInSlideSay": 107,
   "alreadyRecorded": 64,
   "alreadyOnBatchesAtoE": 0,
-  "alreadyOnBatchG": 2,
-  "newInBatchH": 41
+  "alreadyOnBatchG": 0,
+  "newInBatchH": 42
  },
  "items": [
   {
@@ -378,6 +378,15 @@
    "batch": "H · Slide & Say",
    "usedIn": [
     "Slide & Say D"
+   ]
+  },
+  {
+   "n": 42,
+   "clip": "WRD_shack",
+   "word": "shack",
+   "batch": "H · Slide & Say",
+   "usedIn": [
+    "Slide & Say B"
    ]
   }
  ]

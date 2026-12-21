@@ -5,8 +5,8 @@ var pass=0, fail=0; function ck(c,m){ if(c){ pass++; } else { fail++; console.lo
 var raw=fs.readFileSync('./index.html','utf8');
 var EXPECT={
  A:{real:"log leg beg bag big bug hug hum him lid box nut yes dad fix pet zip hot tub mud fin wax kit fog",made:"dib lom fep zut"},
- B:{real:"shop chop chip whip wish dish dash cash catch thin much back ring when path kick rich shut fetch thick check sang chat long",made:"shom thib chen wock"},
- C:{real:"spot spin skin slid slim slam clam clap plan glad dress truck drop flat crib flop grip crop snip trap brush frizz plug swam hand jump desk list",made:"blim frap glon dask"},
+ B:{real:"shop chop chip whip wish dish dash cash catch thin much back ring when path kick rich shut fetch shack check sang chat long",made:"shom thib chen wock"},
+ C:{real:"spot spin skin slid slip slam clam clap plan glad dress truck drop flat crib flop grip crop snip trap brush frizz plug swam hand jump desk list",made:"blim frap glon dask"},
  D:{real:"scrap strap strip string strong strung struck stuck stack snack split sprint blend stamp crust shrimp thrill clamp twist scrub trust splat stomp lamp stump slept kept gulp belt milk fifth",made:"splom glunt strab plesk"}
 };
 var COUNTS={A:[24,4],B:[24,4],C:[28,4],D:[31,4]};
@@ -144,8 +144,8 @@ ck(/border-bottom:6px solid var\(--ss-blend\)/.test(raw),"the underline is a col
 S.played.length=0;
 openWord(S,"A","beg"); slide(S,100);
 ck(S.played.length===1 && /audio\/TALL-W\/WRD_beg\.webm$/.test(S.played[0]) && note(S)==="","beg (Batch H) now plays its WRD_ clip");
-openWord(S,"B","thick"); S.played.length=0; slide(S,100);
-ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"missing word clip: 'Not recorded yet. Read it yourself.' and no audio");
+openWord(S,"B","shack"); S.played.length=0; slide(S,100);
+ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"missing word clip (shack, new Dec 21): 'Not recorded yet. Read it yourself.' and no audio");
 openWord(S,"A","log"); S.played.length=0; slide(S,100);
 ck(S.played.length===1 && /audio\/TALL-W\/WRD_log\.webm$/.test(S.played[0]) && note(S)==="","word with a clip plays WRD_log at 100: "+S.played.join());
 openWord(S,"A","dib"); S.played.length=0;
@@ -155,16 +155,10 @@ slide(S,100); ck(S.played.length===0 && /Made-up word/.test(note(S)),"made-up wo
 openWord(S,"A","log"); S.played.length=0; slide(S,99); ck(S.played.length===0,"99 plays nothing"); slide(S,100); ck(S.played.length===1,"100 plays the word once");
 slide(S,100); ck(S.played.length===1,"staying at 100 does not replay");
 
-/* ---- thick / slim: Batch G test words, played from TST_ clips when they exist (record each word once) ---- */
-openWord(S,"B","thick"); S.played.length=0; slide(S,100);
-ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"thick with no TST_thick clip yet: Not recorded yet");
-S.w.TALL_TEST_AUDIO={TST_thick:"audio/tests/TST_thick.webm",TST_slim:"audio/tests/TST_slim.webm"};
-openWord(S,"B","thick"); S.played.length=0; slide(S,100);
-ck(S.played.length===1 && /TST_thick\.webm$/.test(S.played[0]) && note(S)==="","thick plays TST_thick once it is recorded");
-openWord(S,"C","slim"); S.played.length=0; slide(S,100);
-ck(S.played.length===1 && /TST_slim\.webm$/.test(S.played[0]),"slim plays TST_slim once it is recorded");
-openWord(S,"C","slid"); S.played.length=0; slide(S,100); ck(S.played.length===1 && /WRD_slid\.webm$/.test(S.played[0]) && note(S)==="","other words are not affected by the alias (slid plays its own WRD_ clip)");
-S.w.TALL_TEST_AUDIO=undefined;
+/* ---- Dec 21, 2026: no Pre-test/Final word is practiced in Slide & Say (thick -> shack, slim -> slip) ---- */
+ck(!/\bthick\b|\bslim\b/.test(raw.slice(raw.indexOf("var SS_SETS="),raw.indexOf("var SS_MAXGAP"))),"Slide & Say sets hold no Pre-test/Final word (thick, slim)");
+ck(/var SS_CLIP_ALIAS=\{\};/.test(raw),"no Slide & Say word borrows a TST_ test clip");
+openWord(S,"C","slip"); S.played.length=0; slide(S,100); ck(S.played.length===1 && /WRD_slip\.webm$/.test(S.played[0]) && note(S)==="","slip plays its own recorded WRD_slip clip");
 
 /* ---- tile taps (sound-card clips) ---- */
 openWord(S,"A","log"); S.played.length=0;
@@ -203,7 +197,7 @@ function finish(){
   ck(S.d.getElementById("ss-slidewrap").style.display==="none" && S.d.getElementById("ss-check").style.display!=="none","Fast mode: slider hidden, Check shown");
   ck(S.played.length===0,"Fast mode plays nothing until Check");
   click(S,"ss-check"); ck(S.played.length===1 && /WRD_log/.test(S.played[0]),"Check plays the clip");
-  click(S,"ss-next"); S.played.length=0; openWord(S,"B","thick"); click(S,"ss-check");
+  click(S,"ss-next"); S.played.length=0; openWord(S,"B","shack"); click(S,"ss-check");
   ck(note(S)==="Not recorded yet. Read it yourself." && S.played.length===0,"Check with a missing clip says so");
   openWord(S,"A","dib"); click(S,"ss-check"); ck(/Made-up word/.test(note(S)),"Check on a made-up word: label, no audio");
   ck(!/score|timer|countdown/i.test(S.d.getElementById("slideSay").textContent),"no score, no timer on the screen");

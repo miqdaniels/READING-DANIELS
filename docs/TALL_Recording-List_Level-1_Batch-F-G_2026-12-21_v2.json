@@ -1,11 +1,11 @@
 {
- "version": "v1 2026-11-15",
- "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set.",
+ "version": "v2 2026-12-21",
+ "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set. v2 (Dec 21, 2026): Command Center team review (Ally, Ella, Rhea, Frannie) approved by Miquela: 17 sentences and 15 test answer choices reworded, clip ids unchanged; TST_E_B1_a say-note added.",
  "sentences": [
   {
    "n": 1,
    "clip": "SEN_G1_short-a_1",
-   "text": "Dad has a map.",
+   "text": "Max had a bad lap.",
    "batch": "F · Decodable sentences G1",
    "pattern": "short a"
   },
@@ -19,14 +19,14 @@
   {
    "n": 3,
    "clip": "SEN_G1_short-a_3",
-   "text": "Can Sam nap?",
+   "text": "Can Sam rap?",
    "batch": "F · Decodable sentences G1",
    "pattern": "short a"
   },
   {
    "n": 4,
    "clip": "SEN_G1_short-i_1",
-   "text": "Is it his kid?",
+   "text": "Did Kim win?",
    "batch": "F · Decodable sentences G1",
    "pattern": "short i"
   },
@@ -61,7 +61,7 @@
   {
    "n": 9,
    "clip": "SEN_G1_short-o_3",
-   "text": "Tom has a lot of pop.",
+   "text": "Tom got a hot dog.",
    "batch": "F · Decodable sentences G1",
    "pattern": "short o"
   },
@@ -75,7 +75,7 @@
   {
    "n": 11,
    "clip": "SEN_G1_short-u_2",
-   "text": "The bug is in the cup.",
+   "text": "The sun is up.",
    "batch": "F · Decodable sentences G1",
    "pattern": "short u"
   },
@@ -96,7 +96,7 @@
   {
    "n": 14,
    "clip": "SEN_G1_short-e_2",
-   "text": "Ten men met at the bus.",
+   "text": "Ted fed ten pets.",
    "batch": "F · Decodable sentences G1",
    "pattern": "short e"
   },
@@ -159,21 +159,21 @@
   {
    "n": 23,
    "clip": "SEN_G2_ch_2",
-   "text": "Which chat is his?",
+   "text": "Is that chip his?",
    "batch": "F · Decodable sentences G2",
    "pattern": "ch"
   },
   {
    "n": 24,
    "clip": "SEN_G2_ch_3",
-   "text": "Rich had much cash.",
+   "text": "Is that much cash?",
    "batch": "F · Decodable sentences G2",
    "pattern": "ch"
   },
   {
    "n": 25,
    "clip": "SEN_G2_wh_1",
-   "text": "When is the bus?",
+   "text": "When is the bell?",
    "batch": "F · Decodable sentences G2",
    "pattern": "wh"
   },
@@ -208,7 +208,7 @@
   {
    "n": 30,
    "clip": "SEN_G2_ck_3",
-   "text": "Check the back of the bus.",
+   "text": "Check the back of the shop.",
    "batch": "F · Decodable sentences G2",
    "pattern": "ck"
   },
@@ -376,7 +376,7 @@
   {
    "n": 54,
    "clip": "SEN_G4_a_e_3",
-   "text": "Take the same name.",
+   "text": "Save the game.",
    "batch": "F · Decodable sentences G4",
    "pattern": "a_e"
   },
@@ -425,7 +425,7 @@
   {
    "n": 61,
    "clip": "SEN_G4_u_e_1",
-   "text": "Use the tube.",
+   "text": "Mute the tune.",
    "batch": "F · Decodable sentences G4",
    "pattern": "u_e"
   },
@@ -544,7 +544,7 @@
   {
    "n": 78,
    "clip": "SEN_G6_ey_3",
-   "text": "The key fits.",
+   "text": "Hockey is fun.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ey"
   },
@@ -649,7 +649,7 @@
   {
    "n": 93,
    "clip": "SEN_G6_igh_3",
-   "text": "The high flight was tight.",
+   "text": "The flight was right on time.",
    "batch": "F · Decodable sentences G6",
    "pattern": "igh"
   },
@@ -796,7 +796,7 @@
   {
    "n": 114,
    "clip": "SEN_G7_air-are-ere-eir_3",
-   "text": "They share their hair care.",
+   "text": "Their hair is wet.",
    "batch": "F · Decodable sentences G7",
    "pattern": "air / are / ere / eir"
   },
@@ -817,7 +817,7 @@
   {
    "n": 117,
    "clip": "SEN_G7_ear-ere_3",
-   "text": "Cheer near the gear.",
+   "text": "We cheer near the end.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ear / ere"
   },
@@ -901,7 +901,7 @@
   {
    "n": 129,
    "clip": "SEN_G9_two-part-words_3",
-   "text": "Are you ready? It is about to start.",
+   "text": "Are you ready? It is time to start.",
    "batch": "F · Decodable sentences G9",
    "pattern": "two-part words"
   },
@@ -1206,19 +1206,19 @@
   },
   {
    "clip": "TST_MEAN_A_D4b",
-   "text": "make it bigger",
+   "text": "tell how one thing grew bigger over time",
    "batch": "G · Test meanings (Part D)",
    "n": 40
   },
   {
    "clip": "TST_MEAN_A_D4c",
-   "text": "read it one more time",
+   "text": "read the text one more time out loud",
    "batch": "G · Test meanings (Part D)",
    "n": 41
   },
   {
    "clip": "TST_MEAN_A_D4d",
-   "text": "draw a picture of it",
+   "text": "draw one picture that shows both things",
    "batch": "G · Test meanings (Part D)",
    "n": 42
   },
@@ -1254,19 +1254,19 @@
   },
   {
    "clip": "TST_MEAN_B_D2b",
-   "text": "a kind of car",
+   "text": "a kind of car with two rows of seats",
    "batch": "G · Test meanings (Part D)",
    "n": 48
   },
   {
    "clip": "TST_MEAN_B_D2c",
-   "text": "a fast song",
+   "text": "a fast song with a strong beat",
    "batch": "G · Test meanings (Part D)",
    "n": 49
   },
   {
    "clip": "TST_MEAN_B_D2d",
-   "text": "a short story",
+   "text": "a short story about a real person",
    "batch": "G · Test meanings (Part D)",
    "n": 50
   },
@@ -1278,19 +1278,19 @@
   },
   {
    "clip": "TST_MEAN_B_D3b",
-   "text": "a kind of game",
+   "text": "a kind of game you play with a team",
    "batch": "G · Test meanings (Part D)",
    "n": 52
   },
   {
    "clip": "TST_MEAN_B_D3c",
-   "text": "a question you ask",
+   "text": "a question you ask at the end",
    "batch": "G · Test meanings (Part D)",
    "n": 53
   },
   {
    "clip": "TST_MEAN_B_D3d",
-   "text": "a joke",
+   "text": "a joke you tell to make friends laugh",
    "batch": "G · Test meanings (Part D)",
    "n": 54
   },
@@ -1452,19 +1452,19 @@
   },
   {
    "clip": "TST_E_A5_b",
-   "text": "It has eight arms.",
+   "text": "It has eight arms that help it move.",
    "batch": "G · Test questions (Part E)",
    "n": 81
   },
   {
    "clip": "TST_E_A5_c",
-   "text": "Its blood is blue.",
+   "text": "Its blood is blue, not red like ours.",
    "batch": "G · Test questions (Part E)",
    "n": 82
   },
   {
    "clip": "TST_E_A5_d",
-   "text": "It lives in the ocean.",
+   "text": "It lives in the ocean all over the world.",
    "batch": "G · Test questions (Part E)",
    "n": 83
   },
@@ -1478,7 +1478,8 @@
    "clip": "TST_E_B1_a",
    "text": "100,000",
    "batch": "G · Test questions (Part E)",
-   "n": 85
+   "n": 85,
+   "note": "say \"about one hundred thousand\""
   },
   {
    "clip": "TST_E_B1_b",
@@ -1542,19 +1543,19 @@
   },
   {
    "clip": "TST_E_B3_b",
-   "text": "sleeping",
+   "text": "sleeping in your bed at night",
    "batch": "G · Test questions (Part E)",
    "n": 96
   },
   {
    "clip": "TST_E_B3_c",
-   "text": "sitting in class",
+   "text": "sitting still in class",
    "batch": "G · Test questions (Part E)",
    "n": 97
   },
   {
    "clip": "TST_E_B3_d",
-   "text": "reading",
+   "text": "reading a book at home",
    "batch": "G · Test questions (Part E)",
    "n": 98
   },

@@ -8,7 +8,7 @@ var OUT=path.join(root,'docs','TALL_Recording-List_Level-1_Batch-H_Slide-and-Say
 var data=JSON.parse(fs.readFileSync(path.join(root,'data','tall-slide-say-words.json'),'utf8'));
 var map=fs.readFileSync(path.join(root,'tall-word-audio.js'),'utf8');
 var rec=require('../tall-rec-words.js').filter(function(r){ return r.batch!=="H"; });
-var fg=JSON.parse(fs.readFileSync(path.join(root,'docs','TALL_Recording-List_Level-1_Batch-F-G_2026-11-15_v1.json'),'utf8')), tst={};
+var fg=JSON.parse(fs.readFileSync(path.join(root,'docs','TALL_Recording-List_Level-1_Batch-F-G_2026-12-21_v2.json'),'utf8')), tst={};
 fg.tests.forEach(function(t){ tst[t.clip]=1; });
 var onList={}; rec.forEach(function(r){ onList[r.clip]=r.batch+(r.group?" "+r.group:""); });
 var order=["A","B","C","D"], seen={}, items=[], have=0, queued=[], total=0, viaTest=[];

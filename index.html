@@ -12371,8 +12371,8 @@ placeListenBesideDirections();
    scored, timed or machine-judged, and there is NO text-to-speech. Made-up words have no audio. */
 var SS_SETS={
   A:{name:"Short Vowels",real:"log leg beg bag big bug hug hum him lid box nut yes dad fix pet zip hot tub mud fin wax kit fog",made:"dib lom fep zut"},
-  B:{name:"Digraphs",real:"shop chop chip whip wish dish dash cash catch thin much back ring when path kick rich shut fetch thick check sang chat long",made:"shom thib chen wock"},
-  C:{name:"Blends",real:"spot spin skin slid slim slam clam clap plan glad dress truck drop flat crib flop grip crop snip trap brush frizz plug swam hand jump desk list",made:"blim frap glon dask"},
+  B:{name:"Digraphs",real:"shop chop chip whip wish dish dash cash catch thin much back ring when path kick rich shut fetch shack check sang chat long",made:"shom thib chen wock"},
+  C:{name:"Blends",real:"spot spin skin slid slip slam clam clap plan glad dress truck drop flat crib flop grip crop snip trap brush frizz plug swam hand jump desk list",made:"blim frap glon dask"},
   D:{name:"Harder Closed Words",real:"scrap strap strip string strong strung struck stuck stack snack split sprint blend stamp crust shrimp thrill clamp twist scrub trust splat stomp lamp stump slept kept gulp belt milk fifth",made:"splom glunt strab plesk"}
 };
 var SS_MAXGAP=48, SS_SHOW_MS=50;
@@ -12437,8 +12437,8 @@ function ssPlayFile(path){
     return true;
   }catch(e){ return false; }
 }
-/* Record each word ONCE: these two are Batch G test words (TST_ clips), so Slide & Say plays that clip when it exists. */
-var SS_CLIP_ALIAS={thick:"TST_thick",slim:"TST_slim"};
+/* Record each word ONCE. Dec 21, 2026: Slide & Say no longer uses any Pre-test/Final word (thick -> shack, slim -> slip), so no word borrows a TST_ test clip; the alias map stays for future use and is empty. */
+var SS_CLIP_ALIAS={};
 function ssWordClip(word){
   var c="", id, m;
   try{ c=(typeof TW!=="undefined" && TW.wordClip) ? TW.wordClip(word) : ""; }catch(e){ c=""; }

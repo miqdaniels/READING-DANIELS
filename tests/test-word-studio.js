@@ -20,7 +20,7 @@ const by={}; LIST.forEach(x=>{ const k=x.batch+(x.group?" "+x.group:""); by[k]=(
 ck(Object.keys(by).join()==="A G1,A G2,A G3,A G4,A G5,A G6,A G7,A G8,A G9,A G10,A G11,B,C,D,E,H,F G1,F G2,F G3,F G4,F G5,F G6,F G7,F G8,F G9,F G10,G Directions,G Words,G Meanings,G Questions","batches A G1..G11, B, C, D, E, H (Slide & Say), F G1..G10 (sentences), G (Pre-test & Final) in order");
 ck(by.B===43 && by.C===17 && by.D===27 && by.E===20,"B 43, C 17, D 27, E 20 (copied from the PDF, unchanged)");
 const ids={}; let dup=false; LIST.forEach(x=>{ if(ids[x.clip]) dup=true; ids[x.clip]=1; }); ck(!dup,"every clip id is unique (one clip per spelling)");
-var FG=JSON.parse(require("fs").readFileSync(require("path").join(__dirname,"..","docs","TALL_Recording-List_Level-1_Batch-F-G_2026-11-15_v1.json"),"utf8"));
+var FG=JSON.parse(require("fs").readFileSync(require("path").join(__dirname,"..","docs","TALL_Recording-List_Level-1_Batch-F-G_2026-12-21_v2.json"),"utf8"));
 ck(LIST.filter(x=>x.batch!=="F"&&x.batch!=="G").every(x=>/^WRD_[A-Za-z-]+$/.test(x.clip)||/^PHR_A\d\d$/.test(x.clip)),"ids are WRD_<word> or PHR_Axx (batches A-E, H)");
 ck(LIST.filter(x=>x.batch==="F").length===138 && LIST.filter(x=>x.batch==="F").every(function(x,i){ return x.clip===FG.sentences[i].clip && x.word===FG.sentences[i].text; }),"Batch F = the 138 decodable sentences, ids and text unchanged from Miquela's list");
 ck(LIST.filter(x=>x.batch==="G").length===108 && LIST.filter(x=>x.batch==="G").every(function(x,i){ return x.clip===FG.tests[i].clip && x.word===FG.tests[i].text; }),"Batch G = the 108 Pre-test/Final clips, ids and text unchanged");
