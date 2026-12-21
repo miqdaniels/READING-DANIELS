@@ -5,74 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Level 1 Words Recording Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap">
 <!-- (c) 2026 Miquela Daniels, AI Academy LLC. TALL Level 1. Proprietary -- do not copy or distribute.
      Teacher-only. Records the teacher's OWN voice for every Level 1 word ONCE (clip id WRD_<word>); every game, list, Word Builder,
      Dictation and Flash-Write reuses that one clip. NO text-to-speech, ever. Kept takes live in their own IndexedDB ("rf_word_studio").
      ES5 only. Screens are string ids: ws-locked, ws-check, ws-pick, ws-record. -->
 <style>
-:root{--paper:#F6F8F7;--panel:#FFFFFF;--line:#D5DED8;--ink:#16302A;--ink-soft:#5F6B66;--accent:#0F766E;--accent-dark:#0B5A54;--accent-tint:#E6F4F2;--rec:#c0392b}
+:root{
+  --paper:#F7F9FC;--panel:#FFFFFF;--line:#DCE3EC;--ink:#14202E;--ink-soft:#4A5A6E;
+  --accent:#1F3A5F;--accent-press:#16304F;--past:#93A2B3;--rec:#c0392b;
+}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5}
-header{background:var(--accent);color:#fff}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
 .hwrap{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-size:21px;font-weight:800}
-header .prog{margin-left:auto;font-weight:700}
+header h1{font-size:19px;margin:0;font-weight:700}
+.prog{margin-left:auto;font-weight:700;color:var(--accent)}
+.progbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;width:100%}
+.progbar span{display:block;height:100%;background:var(--accent);width:0}
 .wrap{max-width:980px;margin:0 auto;padding:18px 16px 72px}
-.screen{display:none}.screen.active{display:block}
+.screen{display:none}
+.screen.active{display:block}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
-h2{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-size:19px;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 10px}
 .mini{font-size:14px;color:var(--ink-soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border:1.5px solid var(--accent);background:var(--panel);color:var(--accent);font-family:inherit;font-weight:700;font-size:17px;border-radius:10px;cursor:pointer}
-.btn:hover{background:var(--accent-tint)}
-.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}
-.btn[disabled]{opacity:.5;cursor:default}
-.btn.rec{border-color:var(--rec);color:var(--rec);box-shadow:0 0 0 0 rgba(192,57,43,.35);animation:wspulse 1.3s ease-in-out infinite}
-@keyframes wspulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.35)}100%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.bcard{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:inherit;color:var(--ink);cursor:pointer;min-height:76px}
-.bcard:hover{border-color:var(--accent);background:var(--accent-tint)}
-.bcard .t{font-family:"Montserrat",Arial,sans-serif;font-weight:800;color:var(--accent);font-size:17px}
-.bcard .s{font-size:14px;color:var(--ink-soft)}
-.bcard.done{border-color:var(--accent);background:var(--accent-tint)}
-.word{font-size:clamp(48px,12vw,110px);font-weight:800;text-align:center;line-height:1.15;margin:14px 0 4px;word-break:break-word}
-.wnote{min-height:1.6em;text-align:center;font-size:20px;color:var(--ink-soft);font-weight:700}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:10px 14px;border-radius:10px;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sel{border:2px solid var(--accent);color:var(--accent)}
+.btn[disabled]{opacity:.45;cursor:default}
+.setbtn{min-width:120px;flex-direction:column;align-items:flex-start;gap:0}
+.setbtn small{font-weight:500;color:var(--ink-soft)}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.topbar .where{font-weight:700}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 16px 22px;text-align:center}
+.count{font-size:15px;color:var(--ink-soft);font-weight:600}
+.done-tag{display:inline-block;margin-left:8px;color:var(--accent);font-weight:700}
+.phrase{font-size:clamp(34px,6.5vw,68px);line-height:1.2;font-weight:700;margin:22px auto 26px;max-width:900px;min-height:2.4em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.status{min-height:1.6em;margin-top:12px;font-weight:600;color:var(--ink-soft)}
+.status.recording{color:var(--rec)}
+.keys{margin-top:8px;font-size:13px;color:var(--ink-soft)}
+/* Quiet Square icons: thin --ink-soft outline, 20% rounded square, CSS-mask glyph */
+.ico{position:relative;display:inline-block;width:64px;height:64px;border:2px solid var(--ink-soft);border-radius:20%;background:var(--panel);cursor:pointer;padding:0}
+.ico::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56%;height:56%;background-color:var(--ink-soft);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+.ico[disabled]{opacity:.4;cursor:default}
+.ico-mic::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2.5h6a1 1 0 0 1 1 1V9a4 4 0 0 1-8 0V3.5a1 1 0 0 1 1-1Z'/%3E%3Cpath d='M9 5.5h6M9 8h6'/%3E%3Cpath d='M6 11v.5a6 6 0 0 0 12 0V11'/%3E%3Cpath d='M12 17.5v3M8.5 20.5h7'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2.5h6a1 1 0 0 1 1 1V9a4 4 0 0 1-8 0V3.5a1 1 0 0 1 1-1Z'/%3E%3Cpath d='M9 5.5h6M9 8h6'/%3E%3Cpath d='M6 11v.5a6 6 0 0 0 12 0V11'/%3E%3Cpath d='M12 17.5v3M8.5 20.5h7'/%3E%3C/g%3E%3C/svg%3E")}
+.ico-ear::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 8a4 4 0 0 1 0 8'/%3E%3Cpath d='M17.5 5.5a8 8 0 0 1 0 13'/%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4H4Z'/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 8a4 4 0 0 1 0 8'/%3E%3Cpath d='M17.5 5.5a8 8 0 0 1 0 13'/%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4H4Z'/%3E%3C/g%3E%3C/svg%3E")}
+/* recording: soft red pulsing ring, back to gray the instant it stops (Hard Rule 8) */
+.ico-mic.rec{border-color:var(--rec);animation:rsPulse 1.3s ease-in-out infinite}
+.ico-mic.rec::before{background-color:var(--rec)}
+.ico-ear.playing{border-color:var(--accent)}
+.ico-ear.playing::before{background-color:var(--accent)}
+@keyframes rsPulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.35)}100%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+.list{list-style:none;margin:0;padding:0}
+.list li{margin:0}
+.list button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:16px;padding:9px 6px;cursor:pointer;color:var(--ink)}
+.list button:hover{background:var(--paper)}
+.list button.cur{background:#EEF2F8;font-weight:700}
+.list .chk{width:22px;flex:0 0 22px;text-align:center;color:var(--accent);font-weight:800}
+.list .pid{flex:0 0 48px;color:var(--ink-soft);font-size:13px}
+.filter{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 10px;cursor:pointer}
+.filter input{width:20px;height:20px}
 .warn{border-color:#E6C79C;background:#FFF8EC}
-.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);margin-left:8px}
-.status{min-height:1.6em;text-align:center;font-weight:700;margin:10px 0}
-.meter{height:22px;background:var(--line);border-radius:10px;overflow:hidden;max-width:520px;margin:12px auto}
+.note{font-weight:600;color:var(--accent);min-height:1.4em}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--ink-soft)}
+/* Word studio extras, same Quiet Square look as the Phrase studio */
+.center{text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{height:14px;background:var(--line);border-radius:10px;overflow:hidden;max-width:520px;margin:12px auto}
 .meter span{display:block;height:100%;width:0;background:var(--accent)}
-.level{text-align:center;font-weight:800;font-size:22px;min-height:1.5em}
-.filter{display:flex;gap:8px;align-items:center}
-.list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.list li button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
-.list li button.cur{border-color:var(--accent);background:var(--accent-tint)}
-.list li button.has::before{content:"\2713 ";color:var(--accent)}
-.note{font-weight:700;color:var(--ink-soft)}
+.level{text-align:center;font-weight:700;font-size:20px;min-height:1.5em}
+.wnote{min-height:1.4em;font-size:16px;color:var(--ink-soft);font-weight:600;margin:-14px 0 14px}
+.tag{display:inline-block;margin-left:8px;color:var(--accent);font-weight:700}
+.hide{display:none !important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><div class="hwrap"><h1>Level 1 Words</h1><span class="prog" id="ws-progress"></span></div></header>
+<header>
+  <div class="hwrap">
+    <h1>Level 1 Words Recording Studio</h1>
+    <span class="prog" id="ws-progress"></span>
+    <div class="progbar"><span id="ws-progbar"></span></div>
+  </div>
+</header>
 <div class="wrap">
 <div class="card warn" id="ws-banner" style="display:none;margin:0 0 14px;font-weight:700"></div>
   <section id="ws-locked" class="screen active">
-    <div class="card"><h2>Teacher only</h2><p>Open this page from the Teacher Dashboard (the web address must end in <b>?teacher</b>).</p></div>
+    <div class="card"><h2>Teacher only</h2><p>This page opens from the teacher view of Reading Foundations.</p></div>
   </section>
 
   <section id="ws-check" class="screen">
     <div class="card center">
       <h2>Mic check</h2>
-      <p>Say a word out loud, like you will when you record. Watch the bar.</p>
+      <p class="mini">Say a word out loud, like you will when you record. Watch the bar.</p>
       <div class="meter"><span id="ws-meter"></span></div>
       <div class="level" id="ws-level">Press Start mic check.</div>
       <p class="note" id="ws-check-note"></p>
-      <div class="row" style="justify-content:center">
+      <div class="grid" style="justify-content:center">
         <button class="btn" id="ws-check-start" onclick="wsCheckStart()">Start mic check</button>
         <button class="btn primary" id="ws-check-go" onclick="wsCheckDone()" disabled>Looks good &rarr; pick a batch</button>
       </div>
@@ -80,37 +112,47 @@ h2{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-size:19px;margin:0 
   </section>
 
   <section id="ws-pick" class="screen">
-    <div class="card" id="ws-memwarn" style="display:none"><b>Heads up:</b> this browser cannot save in the background, so your kept words would be lost if you close this page. Export before you leave.</div>
+    <div class="card warn" id="ws-memwarn" style="display:none"><strong>Heads up:</strong> this browser is not letting the page save to its storage, so recordings only last until you close this tab. Export often.</div>
     <div class="card">
       <h2>Pick a batch</h2>
-      <p class="mini">One clip per word. Words you already recorded are skipped (turn on Show all to redo one).</p>
+      <p class="mini">One clip per word. Every game, word list, Word Builder, Dictation and Flash-Write reuses that one clip.</p>
       <div class="grid" id="ws-batches"></div>
     </div>
+    <p class="mini"><a href="recording-studio.html?teacher">Phrase Recording Studio</a> &middot; <a href="index.html?teacher">Back to Teacher Dashboard</a></p>
   </section>
 
   <section id="ws-record" class="screen">
-    <div class="row"><button class="btn" onclick="wsBackToPick()">&larr; Batches</button><span class="mini" id="ws-where"></span><span class="mini" id="ws-count" style="margin-left:auto"></span></div>
-    <div class="card">
-      <div class="word" id="ws-word"></div>
-      <div class="wnote" id="ws-note"></div>
-      <div class="status" id="ws-status">Press Space or Record.</div>
-      <div class="row" style="justify-content:center">
-        <button class="btn" id="ws-btn-rec" onclick="wsToggleRecord()">Record</button>
-        <button class="btn" id="ws-btn-stop" onclick="wsToggleRecord()" disabled>Stop</button>
-        <button class="btn" id="ws-btn-play" onclick="wsPlayback()" disabled>Play it back</button>
-        <button class="btn primary" id="ws-btn-keep" onclick="wsKeep()" disabled>Keep</button>
-        <button class="btn" id="ws-btn-redo" onclick="wsRedo()" disabled>Redo</button>
-        <button class="btn" id="ws-btn-skip" onclick="wsSkip()">Skip</button>
-      </div>
-      <p class="mini center">Spacebar = start / stop &middot; Right arrow = next &middot; Left arrow = back &middot; R = redo</p>
+    <div class="topbar">
+      <button class="btn" onclick="wsBackToPick()">Batches</button>
+      <span class="where" id="ws-where"></span>
+      <span class="mini" id="ws-setcount"></span>
     </div>
-    <div class="card">
+    <div class="stage">
+      <div class="count" id="ws-count"></div>
+      <div class="phrase" id="ws-word"></div>
+      <div class="wnote" id="ws-note"></div>
+      <div class="controls">
+        <button class="btn" id="ws-btn-back" onclick="wsArrow(-1)">&larr; Back</button>
+        <button class="ico ico-mic" id="ws-btn-rec" onclick="wsToggleRecord()" title="Record (Spacebar)" aria-label="Record"></button>
+        <button class="hide" id="ws-btn-stop" onclick="wsToggleRecord()" disabled aria-hidden="true" tabindex="-1">Stop</button>
+        <button class="ico ico-ear" id="ws-btn-play" onclick="wsPlayback()" title="Listen" aria-label="Listen" disabled></button>
+        <button class="btn" id="ws-btn-redo" onclick="wsRedo()" disabled>Re-record</button>
+        <button class="btn" id="ws-btn-skip" onclick="wsSkip()">Next &rarr;</button>
+        <button class="hide" id="ws-btn-keep" onclick="wsKeep()" aria-hidden="true" tabindex="-1">Keep</button>
+      </div>
+      <div class="status" id="ws-status">Tap the mic or press Spacebar to record.</div>
+      <div class="keys">Spacebar = start / stop &middot; Right arrow = next &middot; Left arrow = back &middot; R = redo &middot; Enter = next word not recorded</div>
+    </div>
+    <div class="card" style="margin-top:16px">
       <label class="filter"><input type="checkbox" id="ws-showall" onchange="wsSetShowAll(this.checked)"> Show all (include words already recorded)</label>
       <ul class="list" id="ws-list"></ul>
-      <div class="row" style="margin-top:12px"><button class="btn" id="ws-export" onclick="wsExportBatch()">Export batch (ZIP)</button><span class="note" id="ws-export-note"></span></div>
+      <div class="grid" style="margin-top:12px"><button class="btn" id="ws-export" onclick="wsExportBatch()">Export batch (ZIP)</button></div>
+      <p class="note" id="ws-export-note"></p>
     </div>
   </section>
 </div>
+<footer>&copy; 2026 Miquela Daniels &middot; AI Academy LLC &middot; TALL Level 1 &middot; Proprietary &mdash; do not copy or distribute</footer>
+
 <script src="tall-rec-words.js"></script>
 <script src="tall-word-audio.js"></script>
 <script>
@@ -213,13 +255,15 @@ function wsCheckDone(){ WS.meterOn = false; wsPaintPick(); wsGo("ws-pick"); }
 /* ---------- batch picker ---------- */
 function wsPaintProgress(){
   var items = WS.batch ? itemsIn(WS.batch) : ITEMS;
-  el("ws-progress").textContent = (WS.batch ? "Batch " + batchLabel(WS.batch) + ": " : "All: ") + countDone(items) + " of " + items.length + " done";
+  var n = countDone(items), t = items.length;
+  el("ws-progress").textContent = (WS.batch ? "Batch " + batchLabel(WS.batch) + ": " : "All: ") + n + " of " + t + " done";
+  el("ws-progbar").style.width = (t ? Math.round(n * 100 / t) : 0) + "%";
 }
 function wsPaintPick(){
   var keys = batchKeys(), h = "", i, it, d;
   for(i=0;i<keys.length;i++){
     it = itemsIn(keys[i]); d = countDone(it);
-    h += '<button class="bcard' + (d === it.length ? ' done' : '') + '" id="ws-b-' + keys[i] + '" onclick="wsPickBatch(\'' + keys[i] + '\')"><span class="t">' + esc(batchLabel(keys[i])) + '</span><span class="s">' + esc(BATCH_NAMES[keys[i].charAt(0)] || "") + '</span><span class="s">' + d + ' of ' + it.length + ' done</span></button>';
+    h += '<button class="btn setbtn" id="ws-b-' + keys[i] + '" onclick="wsPickBatch(\'' + keys[i] + '\')">Batch ' + esc(batchLabel(keys[i])) + '<small>' + esc(BATCH_NAMES[keys[i].charAt(0)] || "") + '</small><small>' + (d === it.length ? '&#10003; ' : '') + d + ' of ' + it.length + ' done</small></button>';
   }
   el("ws-batches").innerHTML = h; el("ws-memwarn").style.display = WSStore.isMemory() ? "block" : "none"; WS.batch = ""; wsPaintProgress();
 }
@@ -235,27 +279,34 @@ function wsNextIndex(from){
 }
 
 /* ---------- record screen ---------- */
-function wsSetStatus(t){ el("ws-status").textContent = t; }
+function wsSetStatus(t){ var s = el("ws-status"); s.textContent = t; s.className = "status" + (WS.recording && !WS.stopping ? " recording" : ""); }
 function wsButtons(){
   var has = false, busy = WS.recording || WS.stopping;
-  el("ws-btn-rec").disabled = busy || has; el("ws-btn-rec").className = "btn" + (WS.recording ? " rec" : "");
+  el("ws-btn-rec").disabled = WS.stopping; el("ws-btn-rec").className = "ico ico-mic" + (WS.recording ? " rec" : "");
   el("ws-btn-stop").disabled = !WS.recording;
   var cc = (wsCur() || {}).clip, got = isDone(cc);
   el("ws-btn-play").disabled = !got || busy; el("ws-btn-keep").disabled = busy; el("ws-btn-redo").disabled = busy || !got;
-  el("ws-btn-skip").disabled = busy;
+  el("ws-btn-skip").disabled = busy || WS.idx >= itemsIn(WS.batch).length - 1;
+  el("ws-btn-back").disabled = busy || WS.idx <= 0;
+  el("ws-btn-play").className = "ico ico-ear" + (WS.play ? " playing" : "");
 }
 function wsPaintRecord(){
   var it = itemsIn(WS.batch), cur = it[WS.idx], i, h = "", done;
   if(!cur){ return; }
   el("ws-word").textContent = cur.word;
   el("ws-note").textContent = cur.note || "";
-  el("ws-where").textContent = "Batch " + batchLabel(WS.batch) + (cur.clip ? " · " + cur.clip : "");
+  el("ws-where").textContent = "Batch " + batchLabel(WS.batch);
+  el("ws-setcount").textContent = countDone(it) + " of " + it.length + " recorded in this batch";
   done = isDone(cur.clip);
-  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + (WS.takes[cur.clip] ? '<span class="tag">✓ recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">✓ In the app</span>' : ""));
-  for(i=0;i<it.length;i++){ h += '<li><button class="' + (i === WS.idx ? 'cur ' : '') + (isDone(it[i].clip) ? 'has' : '') + '" onclick="wsJump(' + i + ')">' + esc(it[i].word) + '</button></li>'; }
+  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + ' <span class="mini">' + esc(cur.clip || "") + '</span>' + (WS.takes[cur.clip] ? '<span class="tag">&#10003; recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">&#10003; In the app</span>' : ""));
+  for(i=0;i<it.length;i++){
+    if(!WS.showAll && isDone(it[i].clip) && i !== WS.idx){ continue; }
+    h += '<li><button class="' + (i === WS.idx ? 'cur' : '') + '" onclick="wsJump(' + i + ')"><span class="chk">' + (isDone(it[i].clip) ? '&#10003;' : '') + '</span><span class="pid">' + (i + 1) + '</span><span>' + esc(it[i].word) + '</span></button></li>';
+  }
+  if(!h){ h = '<li class="mini">Every word in this batch is recorded.</li>'; }
   el("ws-list").innerHTML = h;
   el("ws-showall").checked = WS.showAll;
-  if(!WS.recording && !WS.stopping){ wsSetStatus(WS.takes[cur.clip] ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "In the app. Press Play to hear it, or Redo to replace it." : "Press Space or Record.")); }
+  if(!WS.recording && !WS.stopping){ wsSetStatus(WS.takes[cur.clip] ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "In the app. Press Play to hear it, or Redo to replace it." : "Tap the mic or press Spacebar to record.")); }
   wsButtons(); wsPaintProgress();
 }
 function wsJump(i){ if(WS.recording || WS.stopping){ return; } wsStopPlayback(); WS.pending = null; WS.idx = i; wsPaintRecord(); }
@@ -275,7 +326,7 @@ function wsStartRecording(){
       if(!WS.discard && c && WS.chunks.length){ wsSaveTake(c, blob); }
       WS.discard = false; wsButtons();
     };
-    rec.start(); WS.recording = true; wsSetStatus("Recording... press Space or Stop when you are done."); wsButtons();
+    rec.start(); WS.recording = true; wsSetStatus("Recording... press Space or tap the mic when you are done."); wsButtons();
   }, function(){ wsSetStatus("The mic is blocked. Allow the mic in the browser, then try again."); });
 }
 function wsStopRecording(){
@@ -307,8 +358,8 @@ function wsPlayTake(cur){
     url = t ? URL.createObjectURL(t.blob) : INSTALLED[cur.clip];
     if(!url){ return; }
     a = new Audio(url); WS.play = a;
-    a.onended = function(){ var go = WS.autoNext && WS.play === a; WS.play = null; WS.autoNext = false; if(go){ wsAfterAutoPlay(cur); } };
-    p = a.play();
+    a.onended = function(){ var go = WS.autoNext && WS.play === a; WS.play = null; WS.autoNext = false; wsButtons(); if(go){ wsAfterAutoPlay(cur); } };
+    p = a.play(); wsButtons();
     if(p && p.then){ p.then(null, function(){ if(WS.play === a && a.onended){ a.onended(); } }); }
   }catch(e){ wsSetStatus("Could not play that take."); if(WS.autoNext){ WS.autoNext = false; wsAfterAutoPlay(cur); } }
 }

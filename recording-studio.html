@@ -589,7 +589,11 @@ function rsLoadInstalled(){
         var o = {}, i, it, base, k;
         if(m && m.items){
           base = m.base || ""; k = base.indexOf("audio/"); base = k > -1 ? base.slice(k) : base;
-          for(i=0;i<m.items.length;i++){ it = m.items[i]; if(it && it.id && it.webm){ o[it.id] = base + String(it.webm).split("/").pop(); } }
+          for(i=0;i<m.items.length;i++){
+            it = m.items[i]; if(!it || !it.id || !it.webm){ continue; }
+            k = String(it.webm).indexOf("audio/");
+            o[it.id] = k > -1 ? String(it.webm).slice(k) : base + String(it.webm).split("/").pop();
+          }
         }
         res(o);
       }, function(){ res({}); });

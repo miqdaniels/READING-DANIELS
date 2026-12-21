@@ -9,7 +9,9 @@ ck(/<\/script><\/body><\/html>\s*$/.test(html),"studio ends with </script></body
 function es5(src,l){ const s=src.replace(/"(?:[^"\\\n]|\\.)*"/g,'""').replace(/'(?:[^'\\\n]|\\.)*'/g,"''"); ck(s.indexOf("=>")<0,l+": no arrows"); ck(!/(^|[;{}\s(])(const|let)\s+[A-Za-z_$]/.test(s),l+": no const/let"); ck(!/`/.test(s),l+": no template literals"); }
 es5(html.slice(html.indexOf("<script>"),html.lastIndexOf("</script>")),"studio script"); es5(listSrc,"tall-rec-words.js");
 ck(!/speechSynthesis|SpeechSynthesisUtterance/.test(html),"no text-to-speech");
-ck(/Atkinson Hyperlegible Next/.test(html),"Atkinson Hyperlegible Next");
+var RSH=require("fs").readFileSync(require("path").join(__dirname,"..","recording-studio.html"),"utf8"); var RSCSS=RSH.slice(RSH.indexOf("<style>"),RSH.indexOf("</style>"));
+ck(html.indexOf(RSCSS)>-1,"same look as the Phrase Recording Studio (identical CSS)");
+ck(/class="ico ico-mic" id="ws-btn-rec"/.test(html) && /class="ico ico-ear" id="ws-btn-play"/.test(html),"Quiet Square mic + listen icons, like the Phrase studio");
 const idx=fs.readFileSync('./index.html','utf8'), rs=fs.readFileSync('./recording-studio.html','utf8');
 ck(/id="tile-word-studio"[^>]*word-studio\.html\?teacher/.test(idx) && idx.indexOf('id="tile-word-studio"')>idx.indexOf('id="teacher-doors"'),"teacher dashboard tile 'Level 1 Words'");
 ck(/Level 1 Words/.test(rs) && /word-studio\.html\?teacher/.test(rs),"Recording Studio has a Level 1 Words section");
@@ -68,7 +70,7 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   click(w,"ws-check-start"); await tick(); ck(w.__gum===1 && w.__gumArgs.audio.echoCancellation===false && w.__gumArgs.audio.noiseSuppression===false && w.__gumArgs.audio.autoGainControl===false,"mic asked once, raw (no echo/noise/gain)");
   ck(txt(w,"ws-level")==="Good" && !$(w,"ws-check-go").disabled,"meter shows Good, Continue unlocked");
   click(w,"ws-check-go"); ck(active(w)==="ws-pick","mic check -> batch picker");
-  ck(w.document.querySelectorAll("#ws-batches .bcard").length===16,"16 batch buttons (A G1..G11, B, C, D, E, H)");
+  ck(w.document.querySelectorAll("#ws-batches .setbtn").length===16,"16 batch buttons (A G1..G11, B, C, D, E, H)");
   ck(/0 of 81 done/.test(txt(w,"ws-b-A-G1")) && /0 of 43 done/.test(txt(w,"ws-b-B")) && /0 of 20 done/.test(txt(w,"ws-b-E")),"counts like '0 of 81 done'");
   click(w,"ws-b-A-G1"); ck(active(w)==="ws-record" && txt(w,"ws-word")==="at","first word: at");
   ck(w.__gum===1,"still one mic permission");

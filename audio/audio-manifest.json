@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-21",
-  "note": "Cleaned takes (v4): mono, -16 LUFS. .webm for Canvas, .m4a for PowerPoint.",
+  "note": "Cleaned takes (v4): mono, -16 LUFS. .webm for Canvas, .m4a for PowerPoint. Level 1 in audio/L1/, Level 2 in audio/L2/.",
   "base": "https://miqdaniels.github.io/READING-DANIELS/audio/L1/",
   "items": [
     {
@@ -602,6 +602,606 @@
       "text": "After all this time, it was worth it.",
       "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L1/L1_S10_P10.webm",
       "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L1/L1_S10_P10.m4a"
+    },
+    {
+      "id": "L2_S01_P01",
+      "text": "just the two of us",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P01.m4a"
+    },
+    {
+      "id": "L2_S01_P02",
+      "text": "It went well.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P02.m4a"
+    },
+    {
+      "id": "L2_S01_P03",
+      "text": "What do you think?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P03.m4a"
+    },
+    {
+      "id": "L2_S01_P04",
+      "text": "a good friend",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P04.m4a"
+    },
+    {
+      "id": "L2_S01_P05",
+      "text": "Why not?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P05.m4a"
+    },
+    {
+      "id": "L2_S01_P06",
+      "text": "Let me see.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P06.m4a"
+    },
+    {
+      "id": "L2_S01_P07",
+      "text": "an old phone",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P07.m4a"
+    },
+    {
+      "id": "L2_S01_P08",
+      "text": "back at home",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P08.m4a"
+    },
+    {
+      "id": "L2_S01_P09",
+      "text": "Take your time.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P09.m4a"
+    },
+    {
+      "id": "L2_S01_P10",
+      "text": "We had a long day.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S01_P10.m4a"
+    },
+    {
+      "id": "L2_S02_P01",
+      "text": "our first game",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P01.m4a"
+    },
+    {
+      "id": "L2_S02_P02",
+      "text": "Tell me now.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P02.m4a"
+    },
+    {
+      "id": "L2_S02_P03",
+      "text": "really good",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P03.m4a"
+    },
+    {
+      "id": "L2_S02_P04",
+      "text": "I need more time.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P04.m4a"
+    },
+    {
+      "id": "L2_S02_P05",
+      "text": "something new",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P05.m4a"
+    },
+    {
+      "id": "L2_S02_P06",
+      "text": "me too",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P06.m4a"
+    },
+    {
+      "id": "L2_S02_P07",
+      "text": "not very good",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P07.m4a"
+    },
+    {
+      "id": "L2_S02_P08",
+      "text": "never on time",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P08.m4a"
+    },
+    {
+      "id": "L2_S02_P09",
+      "text": "only one more",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P09.m4a"
+    },
+    {
+      "id": "L2_S02_P10",
+      "text": "because I said so",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S02_P10.m4a"
+    },
+    {
+      "id": "L2_S03_P01",
+      "text": "a little more time",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P01.m4a"
+    },
+    {
+      "id": "L2_S03_P02",
+      "text": "love you too",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P02.m4a"
+    },
+    {
+      "id": "L2_S03_P03",
+      "text": "You should come.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P03.m4a"
+    },
+    {
+      "id": "L2_S03_P04",
+      "text": "What do you mean?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P04.m4a"
+    },
+    {
+      "id": "L2_S03_P05",
+      "text": "Give it back.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P05.m4a"
+    },
+    {
+      "id": "L2_S03_P06",
+      "text": "I am here.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P06.m4a"
+    },
+    {
+      "id": "L2_S03_P07",
+      "text": "at any time",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P07.m4a"
+    },
+    {
+      "id": "L2_S03_P08",
+      "text": "even my mom",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P08.m4a"
+    },
+    {
+      "id": "L2_S03_P09",
+      "text": "so much work",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P09.m4a"
+    },
+    {
+      "id": "L2_S03_P10",
+      "text": "for sure",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S03_P10.m4a"
+    },
+    {
+      "id": "L2_S04_P01",
+      "text": "one more thing",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P01.m4a"
+    },
+    {
+      "id": "L2_S04_P02",
+      "text": "Help me out.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P02.m4a"
+    },
+    {
+      "id": "L2_S04_P03",
+      "text": "anything you want",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P03.m4a"
+    },
+    {
+      "id": "L2_S04_P04",
+      "text": "still at school",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P04.m4a"
+    },
+    {
+      "id": "L2_S04_P05",
+      "text": "the best day of my life",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P05.m4a"
+    },
+    {
+      "id": "L2_S04_P06",
+      "text": "nothing to do",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P06.m4a"
+    },
+    {
+      "id": "L2_S04_P07",
+      "text": "Do it again.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P07.m4a"
+    },
+    {
+      "id": "L2_S04_P08",
+      "text": "maybe some other day",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P08.m4a"
+    },
+    {
+      "id": "L2_S04_P09",
+      "text": "Wait for me.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P09.m4a"
+    },
+    {
+      "id": "L2_S04_P10",
+      "text": "Stop right there.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S04_P10.m4a"
+    },
+    {
+      "id": "L2_S05_P01",
+      "text": "Can we talk after class?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P01.m4a"
+    },
+    {
+      "id": "L2_S05_P02",
+      "text": "Put your phone away.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P02.m4a"
+    },
+    {
+      "id": "L2_S05_P03",
+      "text": "I thought you were with her.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P03.m4a"
+    },
+    {
+      "id": "L2_S05_P04",
+      "text": "It was a long night.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P04.m4a"
+    },
+    {
+      "id": "L2_S05_P05",
+      "text": "That was a great game.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P05.m4a"
+    },
+    {
+      "id": "L2_S05_P06",
+      "text": "Are those your keys?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P06.m4a"
+    },
+    {
+      "id": "L2_S05_P07",
+      "text": "This is my last class.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P07.m4a"
+    },
+    {
+      "id": "L2_S05_P08",
+      "text": "She is better at it than I am.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P08.m4a"
+    },
+    {
+      "id": "L2_S05_P09",
+      "text": "Everything is fine now.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P09.m4a"
+    },
+    {
+      "id": "L2_S05_P10",
+      "text": "Let me talk to them first.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S05_P10.m4a"
+    },
+    {
+      "id": "L2_S06_P01",
+      "text": "She told me about it.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P01.m4a"
+    },
+    {
+      "id": "L2_S06_P02",
+      "text": "He is always on time.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P02.m4a"
+    },
+    {
+      "id": "L2_S06_P03",
+      "text": "Keep it with you.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P03.m4a"
+    },
+    {
+      "id": "L2_S06_P04",
+      "text": "We have to leave now.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P04.m4a"
+    },
+    {
+      "id": "L2_S06_P05",
+      "text": "I need more money for the car.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P05.m4a"
+    },
+    {
+      "id": "L2_S06_P06",
+      "text": "They looked around the park.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P06.m4a"
+    },
+    {
+      "id": "L2_S06_P07",
+      "text": "What is your name?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P07.m4a"
+    },
+    {
+      "id": "L2_S06_P08",
+      "text": "This is the best place to sit.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P08.m4a"
+    },
+    {
+      "id": "L2_S06_P09",
+      "text": "How do you feel now?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P09.m4a"
+    },
+    {
+      "id": "L2_S06_P10",
+      "text": "My phone is very old.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S06_P10.m4a"
+    },
+    {
+      "id": "L2_S07_P01",
+      "text": "That car is too big.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P01.m4a"
+    },
+    {
+      "id": "L2_S07_P02",
+      "text": "Are you done with your work?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P02.m4a"
+    },
+    {
+      "id": "L2_S07_P03",
+      "text": "It was nice to see you.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P03.m4a"
+    },
+    {
+      "id": "L2_S07_P04",
+      "text": "I believe you.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P04.m4a"
+    },
+    {
+      "id": "L2_S07_P05",
+      "text": "The new girl sits with us.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P05.m4a"
+    },
+    {
+      "id": "L2_S07_P06",
+      "text": "Someone called my name.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P06.m4a"
+    },
+    {
+      "id": "L2_S07_P07",
+      "text": "What kind of friend are you?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P07.m4a"
+    },
+    {
+      "id": "L2_S07_P08",
+      "text": "We went to his house after school.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P08.m4a"
+    },
+    {
+      "id": "L2_S07_P09",
+      "text": "I see her every day.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P09.m4a"
+    },
+    {
+      "id": "L2_S07_P10",
+      "text": "We made it through the day.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S07_P10.m4a"
+    },
+    {
+      "id": "L2_S08_P01",
+      "text": "My dad works at night.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P01.m4a"
+    },
+    {
+      "id": "L2_S08_P02",
+      "text": "Is there enough water for all of us?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P02.m4a"
+    },
+    {
+      "id": "L2_S08_P03",
+      "text": "I think that is wrong.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P03.m4a"
+    },
+    {
+      "id": "L2_S08_P04",
+      "text": "People from all over the world come here.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P04.m4a"
+    },
+    {
+      "id": "L2_S08_P05",
+      "text": "That was a bad day.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P05.m4a"
+    },
+    {
+      "id": "L2_S08_P06",
+      "text": "We have three more classes.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P06.m4a"
+    },
+    {
+      "id": "L2_S08_P07",
+      "text": "Today is my first day.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P07.m4a"
+    },
+    {
+      "id": "L2_S08_P08",
+      "text": "Listen to what she has to say.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P08.m4a"
+    },
+    {
+      "id": "L2_S08_P09",
+      "text": "Can I have another one?",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P09.m4a"
+    },
+    {
+      "id": "L2_S08_P10",
+      "text": "I do not understand the words.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S08_P10.m4a"
+    },
+    {
+      "id": "L2_S09_P01",
+      "text": "I can hear you, but I cannot see you.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P01.m4a"
+    },
+    {
+      "id": "L2_S09_P02",
+      "text": "I want to remember, so I will write it down.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P02.m4a"
+    },
+    {
+      "id": "L2_S09_P03",
+      "text": "You can ask me, or you can ask her.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P03.m4a"
+    },
+    {
+      "id": "L2_S09_P04",
+      "text": "We have the same class, so we sit together.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P04.m4a"
+    },
+    {
+      "id": "L2_S09_P05",
+      "text": "Show me how to do it, and I will try.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P05.m4a"
+    },
+    {
+      "id": "L2_S09_P06",
+      "text": "The next game is at two, so we have to go now.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P06.m4a"
+    },
+    {
+      "id": "L2_S09_P07",
+      "text": "I care about you, and I want to help.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P07.m4a"
+    },
+    {
+      "id": "L2_S09_P08",
+      "text": "Try it again, and you will get it.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P08.m4a"
+    },
+    {
+      "id": "L2_S09_P09",
+      "text": "The boy looked back, but no one was there.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P09.m4a"
+    },
+    {
+      "id": "L2_S09_P10",
+      "text": "We work together, and we get it done.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S09_P10.m4a"
+    },
+    {
+      "id": "L2_S10_P01",
+      "text": "When I get a job, I will have my own money.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P01.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P01.m4a"
+    },
+    {
+      "id": "L2_S10_P02",
+      "text": "If it is real, I want to see it.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P02.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P02.m4a"
+    },
+    {
+      "id": "L2_S10_P03",
+      "text": "Without my phone, I do not know the time.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P03.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P03.m4a"
+    },
+    {
+      "id": "L2_S10_P04",
+      "text": "When I came into the room, they all looked at me.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P04.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P04.m4a"
+    },
+    {
+      "id": "L2_S10_P05",
+      "text": "By the time we got there, the game was already over.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P05.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P05.m4a"
+    },
+    {
+      "id": "L2_S10_P06",
+      "text": "If we move to a new house, I will have my own room.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P06.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P06.m4a"
+    },
+    {
+      "id": "L2_S10_P07",
+      "text": "Most of the time, I do my work after school.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P07.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P07.m4a"
+    },
+    {
+      "id": "L2_S10_P08",
+      "text": "Before I came here, I did not live in a big house.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P08.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P08.m4a"
+    },
+    {
+      "id": "L2_S10_P09",
+      "text": "When my friends are happy, I am happy too.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P09.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P09.m4a"
+    },
+    {
+      "id": "L2_S10_P10",
+      "text": "Because we play together, we are good friends.",
+      "webm": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P10.webm",
+      "m4a": "https://miqdaniels.github.io/READING-DANIELS/audio/L2/L2_S10_P10.m4a"
     }
   ]
 }
