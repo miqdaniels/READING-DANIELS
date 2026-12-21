@@ -1,6 +1,6 @@
 {
  "version": "v2 2026-12-21",
- "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set. v2 (Dec 21, 2026): Command Center team review (Ally, Ella, Rhea, Frannie) approved by Miquela: 17 sentences and 15 test answer choices reworded, clip ids unchanged; TST_E_B1_a say-note added. Dec 21 later: SEN_G4_o_e_3 \"Close the stove.\" -> \"I woke up late.\"; SEN_G4_o_e_4 \"Send a note on your phone.\" and SEN_G4_o_e_5 \"I rode a bike home.\" added (Miquela kept all three team options); Batch F = 140 sentences. Dec 21 later: SEN_G5_open-syllables_2 \"She and I go to the game.\" -> \"Why me? I did not do it!\"; SEN_G5_open-syllables_4 \"He is so fast!\" and _5 \"Be on time!\" added; Batch F = 142.",
+ "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set. v2 (Dec 21, 2026): Command Center team review (Ally, Ella, Rhea, Frannie) approved by Miquela: 17 sentences and 15 test answer choices reworded, clip ids unchanged; TST_E_B1_a say-note added. Dec 21 later: SEN_G4_o_e_3 \"Close the stove.\" -> \"I woke up late.\"; SEN_G4_o_e_4 \"Send a note on your phone.\" and SEN_G4_o_e_5 \"I rode a bike home.\" added (Miquela kept all three team options); Batch F = 140 sentences. Dec 21 later: SEN_G5_open-syllables_2 \"She and I go to the game.\" -> \"Why me? I did not do it!\"; SEN_G5_open-syllables_4 \"He is so fast!\" and _5 \"Be on time!\" added; Batch F = 142. Dec 21 later: G6 (vowel teams) literacy-team review, approved by Miquela: 23 of 33 sentences rewritten to real things teens say (e.g. \"The snow is slow.\" -> \"My phone is slow.\"); clip ids unchanged.",
  "sentences": [
   {
    "n": 1,
@@ -530,14 +530,14 @@
   {
    "n": 76,
    "clip": "SEN_G6_ee_3",
-   "text": "Keep your feet on the street.",
+   "text": "I need to sleep.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ee"
   },
   {
    "n": 77,
    "clip": "SEN_G6_ea_1",
-   "text": "Each team can eat a meal.",
+   "text": "Can we eat?",
    "batch": "F · Decodable sentences G6",
    "pattern": "ea"
   },
@@ -551,7 +551,7 @@
   {
    "n": 79,
    "clip": "SEN_G6_ea_3",
-   "text": "Clean the seat.",
+   "text": "I will beat you!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ea"
   },
@@ -579,28 +579,28 @@
   {
    "n": 83,
    "clip": "SEN_G6_ay_1",
-   "text": "Play with me.",
+   "text": "Let me play!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ay"
   },
   {
    "n": 84,
    "clip": "SEN_G6_ay_2",
-   "text": "May I stay?",
+   "text": "Can I stay?",
    "batch": "F · Decodable sentences G6",
    "pattern": "ay"
   },
   {
    "n": 85,
    "clip": "SEN_G6_ay_3",
-   "text": "Pay the man.",
+   "text": "Pay me back!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ay"
   },
   {
    "n": 86,
    "clip": "SEN_G6_ai_1",
-   "text": "Wait in the rain.",
+   "text": "Wait up!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ai"
   },
@@ -621,49 +621,49 @@
   {
    "n": 89,
    "clip": "SEN_G6_oa_1",
-   "text": "The coach has a boat.",
+   "text": "Coach, can I go in?",
    "batch": "F · Decodable sentences G6",
    "pattern": "oa"
   },
   {
    "n": 90,
    "clip": "SEN_G6_oa_2",
-   "text": "Load the toast on a plate.",
+   "text": "I like toast.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oa"
   },
   {
    "n": 91,
    "clip": "SEN_G6_oa_3",
-   "text": "Soap is on the coat.",
+   "text": "Grab your coat.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oa"
   },
   {
    "n": 92,
    "clip": "SEN_G6_ow-long-o_1",
-   "text": "I know my own name.",
+   "text": "I know that song.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ow (long o)"
   },
   {
    "n": 93,
    "clip": "SEN_G6_ow-long-o_2",
-   "text": "The snow is slow.",
+   "text": "My phone is slow.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ow (long o)"
   },
   {
    "n": 94,
    "clip": "SEN_G6_ow-long-o_3",
-   "text": "Throw the bowl.",
+   "text": "Throw it to me!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ow (long o)"
   },
   {
    "n": 95,
    "clip": "SEN_G6_igh_1",
-   "text": "Flip on the light at night.",
+   "text": "It is so bright!",
    "batch": "F · Decodable sentences G6",
    "pattern": "igh"
   },
@@ -684,63 +684,63 @@
   {
    "n": 98,
    "clip": "SEN_G6_oo-long_1",
-   "text": "School is soon.",
+   "text": "See you at school.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (long)"
   },
   {
    "n": 99,
    "clip": "SEN_G6_oo-long_2",
-   "text": "The moon is in my room.",
+   "text": "My room is a mess.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (long)"
   },
   {
    "n": 100,
    "clip": "SEN_G6_oo-long_3",
-   "text": "Who has two spoons?",
+   "text": "Who has my food?",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (long)"
   },
   {
    "n": 101,
    "clip": "SEN_G6_oo-short_1",
-   "text": "Look at the good book.",
+   "text": "Look at this!",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
    "n": 102,
    "clip": "SEN_G6_oo-short_2",
-   "text": "Would you cook?",
+   "text": "Good job!",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
    "n": 103,
    "clip": "SEN_G6_oo-short_3",
-   "text": "I stood on my foot.",
+   "text": "This book is good.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
    "n": 104,
    "clip": "SEN_G6_ew_1",
-   "text": "I have a new crew.",
+   "text": "I got a new phone.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
   {
    "n": 105,
    "clip": "SEN_G6_ew_2",
-   "text": "A few flew home.",
+   "text": "I knew it!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
   {
    "n": 106,
    "clip": "SEN_G6_ew_3",
-   "text": "Chew the stew.",
+   "text": "What is new?",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
