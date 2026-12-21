@@ -108,6 +108,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:va
   </div>
 </header>
 <div class="wrap">
+<div class="card warn" id="ts-banner" style="display:none;margin:0 0 14px;font-weight:700"></div>
 
   <section id="ts-locked" class="screen">
     <div class="card"><h2>Teacher only</h2><p>This page opens from the teacher view of Reading Foundations.</p></div>
@@ -167,6 +168,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:va
 
 <script src="tall-list.js"></script>
 <script src="tall-audio.js"></script>
+<script src="tall-word-audio.js"></script>
 <script src="tall-g1-audio.js"></script>
 <script src="tall-words-core.js"></script>
 <script>
@@ -185,7 +187,15 @@ function tsSets(){
 }
 function tsItemsIn(set){ var out=[], i; for(i=0;i<TS_ITEMS.length;i++){ if(TS_ITEMS[i].set===set){ out.push(TS_ITEMS[i]); } } return out; }
 /* A clip counts as recorded when a take is saved in this browser OR its cleaned file is listed in tall-audio.js. Read-only: nothing in storage is changed. */
-function tsDone(id){ return !!TS.takes[id] || !!(window.TALL_AUDIO && window.TALL_AUDIO[id]) || !!(window.TALL_G1_DONE && window.TALL_G1_DONE[id]); }
+function tsInstalledPath(id){
+  if(window.TALL_AUDIO && window.TALL_AUDIO[id]){ return window.TALL_AUDIO[id]; }
+  if(window.TALL_WORD_AUDIO && window.TALL_WORD_AUDIO[id]){ return window.TALL_WORD_AUDIO[id]; }
+  if(window.TALL_G1_DONE && window.TALL_G1_DONE[id]){ return window.TALL_G1_DONE[id]; }
+  return "";
+}
+function tsDone(id){ return !!TS.takes[id] || !!tsInstalledPath(id); }
+/* playable = a take in this browser, or an installed file that is not a locked .enc passage */
+function tsPlayable(id){ var p = tsInstalledPath(id); return !!TS.takes[id] || (!!p && !/\.enc$/.test(p)); }
 function tsCountDone(items){ var n=0, i; for(i=0;i<items.length;i++){ if(tsDone(items[i].id)){ n++; } } return n; }
 function tsCur(){ return tsItemsIn(TS.set)[TS.idx]; }
 function tsEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -326,14 +336,14 @@ function tsShowHtml(c){
 function tsPaintRecord(){
   var it=tsItemsIn(TS.set), cur=it[TS.idx], i, h="", vis, has;
   if(!cur){ return; }
-  has=!!TS.takes[cur.id];
+  has=tsDone(cur.id);
   document.getElementById("ts-where").textContent=TS.set;
   document.getElementById("ts-setcount").textContent=tsCountDone(it)+" of "+it.length+" recorded in this set";
   document.getElementById("ts-count").textContent=(TS.idx+1)+" of "+it.length;
   document.getElementById("ts-pid").textContent=cur.id;
-  document.getElementById("ts-donetag").innerHTML= tsDone(cur.id) ? "&#10003; recorded" : "";
+  document.getElementById("ts-donetag").innerHTML= tsDone(cur.id) ? (TS.takes[cur.id] ? "&#10003; recorded" : "&#10003; In the app") : "";
   document.getElementById("ts-show").innerHTML=tsShowHtml(cur);
-  document.getElementById("ts-listen").disabled = !has || TS.recording;
+  document.getElementById("ts-listen").disabled = !tsPlayable(cur.id) || TS.recording;
   document.getElementById("ts-rerecord").disabled = !has || TS.recording;
   document.getElementById("ts-back").disabled = TS.recording || tsStep(-1)===-1;
   document.getElementById("ts-next").disabled = TS.recording || tsStep(1)===-1;
@@ -441,6 +451,7 @@ function tsFinishTake(rec){
   blob=new Blob(TS.chunks,{type:mime});
   var take={id:id, blob:blob, mime:mime, savedAt:new Date().toISOString()};
   TS.takes[id]=take;
+  tsPaintBanner();
   for(i=0;i<TS_ITEMS.length;i++){ if(TS_ITEMS[i].id===id){ passage=(TS_ITEMS[i].kind==="passage"); } }
   tsPaintRecord();
   TSStore.put(take).then(function(){}, function(){ tsSetStatus("Could not save to this browser. Export now so you do not lose it."); });
@@ -463,15 +474,15 @@ function tsStopPlayback(){
   var l=document.getElementById("ts-listen"); if(l){ l.className="ico ico-ear"; }
 }
 function tsListen(){
-  var cur=tsCur(); if(!cur || !TS.takes[cur.id] || TS.recording){ return; }
+  var cur=tsCur(); if(!cur || !tsPlayable(cur.id) || TS.recording){ return; }
   tsStopPlayback();
   tsPlay(cur.id);
 }
 function tsPlay(id){
   var take=TS.takes[id], a, url, auto=TS.autoNext;
-  if(!take){ return; }
+  if(!take && !tsPlayable(id)){ return; }
   if(TS.audio){ try{ TS.audio.pause(); }catch(e){} TS.audio=null; }
-  url=URL.createObjectURL(take.blob); TS.playUrl=url;
+  if(take){ url=URL.createObjectURL(take.blob); TS.playUrl=url; } else { url=tsInstalledPath(id); TS.playUrl=null; }
   a=new Audio(url); TS.audio=a;
   document.getElementById("ts-listen").className="ico ico-ear playing";
   a.onended=function(){
@@ -573,6 +584,7 @@ function tsExportList(items, zipName, noteId, set){
       files.push({name:"manifest.json", data:tsUtf8(JSON.stringify({set:set, exported:new Date().toISOString(), count:manifest.length, items:manifest}, null, 2))});
       var zip=tsZipBuild(files);
       tsSave(zip, zipName);
+      (function(){ var ids=[], q; for(q=0;q<have.length;q++){ ids.push(have[q].id); } tsExpMark(ids); })();
       note.textContent="Exported "+have.length+" of "+items.length+" recordings as "+zipName+".";
       return zip;
     }
@@ -597,6 +609,26 @@ function tsExportSet(){ return tsExportItems(TS.set, "ts-note"); }
 function tsExportSetIdx(i){ return tsExportItems(tsSets()[i], "ts-pick-note"); }
 
 /* ================= boot ================= */
+/* ---------- "new takes not exported yet" banner. Exported = remembered in localStorage (rf_exported_sounds); the saved takes themselves are never changed. ---------- */
+function tsExpGet(){ try{ return JSON.parse(window.localStorage.getItem("rf_exported_sounds") || "{}") || {}; }catch(e){ return {}; } }
+function tsExpMark(ids){
+  var m = tsExpGet(), i, t;
+  for(i=0;i<ids.length;i++){ t = TS.takes[ids[i]]; if(t){ m[ids[i]] = t.savedAt || ""; } }
+  try{ window.localStorage.setItem("rf_exported_sounds", JSON.stringify(m)); }catch(e){}
+  tsPaintBanner();
+}
+function tsUnexported(){
+  var m = tsExpGet(), n = 0, k, t;
+  for(k in TS.takes){ if(TS.takes.hasOwnProperty(k)){ t = TS.takes[k]; if(m[k] !== (t.savedAt || "")){ n++; } } }
+  return n;
+}
+function tsPaintBanner(){
+  var b = document.getElementById("ts-banner"), n = tsUnexported();
+  if(!b){ return; }
+  if(n > 0){ b.textContent = "You have " + n + (n === 1 ? " new take" : " new takes") + " on this computer that " + (n === 1 ? "isn't" : "aren't") + " exported yet. Export them so they don't get lost."; b.style.display = "block"; }
+  else { b.textContent = ""; b.style.display = "none"; }
+}
+
 /* Word Builder words: every unique word in data/tall-word-lists.json, once each, as WRD_ ids grouped by pattern.
    Reads the same data file as the student page, so updating the list updates the studio. Fails quietly (no words). */
 function tsLoadWords(){
@@ -629,7 +661,7 @@ function tsBoot(){
     var have = {}, i;
     for(i=0;i<TS_ITEMS.length;i++){ have[TS_ITEMS[i].id] = 1; }
     for(i=0;i<words.length;i++){ if(!have[words[i].id]){ TS_ITEMS.push(words[i]); } }
-    tsGo("ts-pick");
+    tsGo("ts-pick"); tsPaintBanner();
   });
 }
 window.tsReady = tsBoot();

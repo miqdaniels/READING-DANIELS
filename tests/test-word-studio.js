@@ -137,7 +137,7 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   // installed word: Already in the app + Play + Redo
   const instWord=LIST.find(x=>REAL[x.clip]&&x.batch==="A"); const gk=instWord.batch+(instWord.group?"-"+instWord.group:"");
   wi.wsPickBatch(gk); wi.WS.showAll=true; wi.wsJump(LIST.filter(x=>(x.batch+(x.group?"-"+x.group:""))===gk).findIndex(x=>x.clip===instWord.clip));
-  ck(/already in the app/i.test(txt(wi,"ws-count")) && /Already in the app/.test(txt(wi,"ws-status")),"installed word says Already in the app");
+  ck(/In the app/.test(txt(wi,"ws-count")) && /In the app/.test(txt(wi,"ws-status")),"installed word says In the app");
   ck(!$(wi,"ws-btn-play").disabled && !$(wi,"ws-btn-redo").disabled,"installed word: Play and Redo enabled");
   click(wi,"ws-btn-play"); ck(wi.__played[wi.__played.length-1]===REAL[instWord.clip],"Play plays the installed clip path");
   // auto-advance skips installed words

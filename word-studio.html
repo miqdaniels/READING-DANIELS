@@ -43,6 +43,7 @@ h2{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-size:19px;margin:0 
 .bcard.done{border-color:var(--accent);background:var(--accent-tint)}
 .word{font-size:clamp(48px,12vw,110px);font-weight:800;text-align:center;line-height:1.15;margin:14px 0 4px;word-break:break-word}
 .wnote{min-height:1.6em;text-align:center;font-size:20px;color:var(--ink-soft);font-weight:700}
+.warn{border-color:#E6C79C;background:#FFF8EC}
 .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);margin-left:8px}
 .status{min-height:1.6em;text-align:center;font-weight:700;margin:10px 0}
 .meter{height:22px;background:var(--line);border-radius:10px;overflow:hidden;max-width:520px;margin:12px auto}
@@ -59,6 +60,7 @@ h2{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-size:19px;margin:0 
 <body>
 <header><div class="hwrap"><h1>Level 1 Words</h1><span class="prog" id="ws-progress"></span></div></header>
 <div class="wrap">
+<div class="card warn" id="ws-banner" style="display:none;margin:0 0 14px;font-weight:700"></div>
   <section id="ws-locked" class="screen active">
     <div class="card"><h2>Teacher only</h2><p>Open this page from the Teacher Dashboard (the web address must end in <b>?teacher</b>).</p></div>
   </section>
@@ -249,11 +251,11 @@ function wsPaintRecord(){
   el("ws-note").textContent = cur.note || "";
   el("ws-where").textContent = "Batch " + batchLabel(WS.batch) + (cur.clip ? " · " + cur.clip : "");
   done = isDone(cur.clip);
-  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + (WS.takes[cur.clip] ? '<span class="tag">✓ recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">✓ already in the app</span>' : ""));
+  el("ws-count").innerHTML = (WS.idx + 1) + " of " + it.length + (WS.takes[cur.clip] ? '<span class="tag">✓ recorded</span>' : (isInstalled(cur.clip) ? '<span class="tag">✓ In the app</span>' : ""));
   for(i=0;i<it.length;i++){ h += '<li><button class="' + (i === WS.idx ? 'cur ' : '') + (isDone(it[i].clip) ? 'has' : '') + '" onclick="wsJump(' + i + ')">' + esc(it[i].word) + '</button></li>'; }
   el("ws-list").innerHTML = h;
   el("ws-showall").checked = WS.showAll;
-  if(!WS.recording && !WS.stopping){ wsSetStatus(WS.takes[cur.clip] ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "Already in the app. Press Play to hear it, or Redo to replace it." : "Press Space or Record.")); }
+  if(!WS.recording && !WS.stopping){ wsSetStatus(WS.takes[cur.clip] ? "Recorded and saved. Press Play, or Redo to record it again." : (isInstalled(cur.clip) ? "In the app. Press Play to hear it, or Redo to replace it." : "Press Space or Record.")); }
   wsButtons(); wsPaintProgress();
 }
 function wsJump(i){ if(WS.recording || WS.stopping){ return; } wsStopPlayback(); WS.pending = null; WS.idx = i; wsPaintRecord(); }
@@ -294,8 +296,8 @@ function wsRedo(){
 /* Stop -> save by itself -> play once -> move on to the next word that still needs a take. */
 function wsSaveTake(cur, blob){
   var t = { blob: blob, mime: blob.type || "audio/webm" };
-  WS.takes[cur.clip] = t;
-  WSStore.put({ id: cur.clip, word: cur.word, batch: cur.batch, group: cur.group, blob: t.blob, mime: t.mime, savedAt: new Date().toISOString() }).then(function(){}, function(){ wsSetStatus("Could not save that take. Export this batch now."); });
+  t.savedAt = new Date().toISOString(); WS.takes[cur.clip] = t; wsPaintBanner();
+  WSStore.put({ id: cur.clip, word: cur.word, batch: cur.batch, group: cur.group, blob: t.blob, mime: t.mime, savedAt: t.savedAt }).then(function(){}, function(){ wsSetStatus("Could not save that take. Export this batch now."); });
   if(wsCur() === cur){ wsPaintRecord(); wsSetStatus("Saved. Playing it back..."); WS.autoNext = true; wsPlayTake(cur); }
 }
 function wsPlayTake(cur){
@@ -406,7 +408,7 @@ function wsExportBatch(){
     if(k >= have.length){
       files.push({ name: "manifest.json", data: wsUtf8(JSON.stringify({ exported: new Date().toISOString(), batch: WS.batch, count: manifest.length, clips: manifest }, null, 2)) });
       var zip = wsZipBuild(files), nm = zipName(WS.batch);
-      wsSave(zip, nm); note.textContent = "Exported " + have.length + " of " + items.length + " as " + nm + "."; return zip;
+      wsSave(zip, nm); (function(){ var ids = [], q; for(q=0;q<have.length;q++){ ids.push(have[q].clip); } wsExpMark(ids); })(); note.textContent = "Exported " + have.length + " of " + items.length + " as " + nm + "."; return zip;
     }
     it = have[k]; t = WS.takes[it.clip];
     return wsBlobBytes(t.blob).then(function(bytes){
@@ -418,12 +420,32 @@ function wsExportBatch(){
 }
 
 /* ---------- boot ---------- */
+/* ---------- "new takes not exported yet" banner. Exported = remembered in localStorage (rf_exported_words); the saved takes themselves are never changed. ---------- */
+function wsExpGet(){ try{ return JSON.parse(window.localStorage.getItem("rf_exported_words") || "{}") || {}; }catch(e){ return {}; } }
+function wsExpMark(ids){
+  var m = wsExpGet(), i, t;
+  for(i=0;i<ids.length;i++){ t = WS.takes[ids[i]]; if(t){ m[ids[i]] = t.savedAt || ""; } }
+  try{ window.localStorage.setItem("rf_exported_words", JSON.stringify(m)); }catch(e){}
+  wsPaintBanner();
+}
+function wsUnexported(){
+  var m = wsExpGet(), n = 0, k, t;
+  for(k in WS.takes){ if(WS.takes.hasOwnProperty(k)){ t = WS.takes[k]; if(m[k] !== (t.savedAt || "")){ n++; } } }
+  return n;
+}
+function wsPaintBanner(){
+  var b = document.getElementById("ws-banner"), n = wsUnexported();
+  if(!b){ return; }
+  if(n > 0){ b.textContent = "You have " + n + (n === 1 ? " new take" : " new takes") + " on this computer that " + (n === 1 ? "isn't" : "aren't") + " exported yet. Export them so they don't get lost."; b.style.display = "block"; }
+  else { b.textContent = ""; b.style.display = "none"; }
+}
+
 function wsBoot(){
   if(!isTeacher()){ wsGo("ws-locked"); return Promise.resolve(); }
   return WSStore.all().then(function(rows){
     var i;
-    for(i=0;i<rows.length;i++){ WS.takes[rows[i].id] = { blob: rows[i].blob, mime: rows[i].mime }; }
-    wsGo("ws-check"); wsPaintProgress();
+    for(i=0;i<rows.length;i++){ WS.takes[rows[i].id] = { blob: rows[i].blob, mime: rows[i].mime, savedAt: rows[i].savedAt }; }
+    wsGo("ws-check"); wsPaintProgress(); wsPaintBanner();
   });
 }
 window.wsReady = wsBoot();

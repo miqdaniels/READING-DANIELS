@@ -82,6 +82,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:va
   </div>
 </header>
 <div class="wrap">
+<div class="card warn" id="rs-banner" style="display:none;margin:0 0 14px;font-weight:700"></div>
 
   <section id="rs-locked" class="screen">
     <div class="card"><h2>Teacher only</h2><p>This page opens from the teacher view of Reading Foundations.</p></div>
@@ -153,6 +154,7 @@ var RS = {
   idx: 0,            /* index inside the current set */
   filter: false,
   takes: {},         /* id -> {id, blob, mime, savedAt} */
+  inst: {},          /* id -> installed file path, from audio/audio-manifest.json */
   stream: null,      /* the ONE mic stream for the whole session */
   recorder: null,
   chunks: [],
@@ -184,9 +186,11 @@ function rsItemsInLevel(level){
   for(i=0;i<RS_ITEMS.length;i++){ if(RS_ITEMS[i].level===level){ out.push(RS_ITEMS[i]); } }
   return out;
 }
+/* A phrase counts as recorded when it is INSTALLED in the app (listed in audio/audio-manifest.json) OR has a take in this browser. */
+function rsIsDone(id){ return !!(RS.takes[id] || RS.inst[id]); }
 function rsCountDone(items){
   var n=0, i;
-  for(i=0;i<items.length;i++){ if(RS.takes[items[i].id]){ n++; } }
+  for(i=0;i<items.length;i++){ if(rsIsDone(items[i].id)){ n++; } }
   return n;
 }
 function rsCur(){ var it=rsItemsIn(RS.set); return it[RS.idx]; }
@@ -278,23 +282,23 @@ function rsPickSet(set){
 /* ================= record screen ================= */
 function rsVisibleIdx(){
   var it=rsItemsIn(RS.set), out=[], i;
-  for(i=0;i<it.length;i++){ if(!RS.filter || !RS.takes[it[i].id] || i===RS.idx){ out.push(i); } }
+  for(i=0;i<it.length;i++){ if(!RS.filter || !rsIsDone(it[i].id) || i===RS.idx){ out.push(i); } }
   return out;
 }
 function rsFirstUnrecorded(){
   var it=rsItemsIn(RS.set), i;
-  for(i=0;i<it.length;i++){ if(!RS.takes[it[i].id]){ return i; } }
+  for(i=0;i<it.length;i++){ if(!rsIsDone(it[i].id)){ return i; } }
   return -1;
 }
 function rsPaintRecord(){
   var it=rsItemsIn(RS.set), cur=it[RS.idx], i, h="", vis, has;
   if(!cur){ return; }
-  has=!!RS.takes[cur.id];
+  has=rsIsDone(cur.id);
   document.getElementById("rs-where").textContent="Set "+RS.set;
   document.getElementById("rs-setcount").textContent=rsCountDone(it)+" of "+it.length+" recorded in this set";
   document.getElementById("rs-count").textContent=(RS.idx+1)+" of "+it.length;
   document.getElementById("rs-pid").textContent=cur.id;
-  document.getElementById("rs-donetag").innerHTML= has ? "&#10003; recorded" : "";
+  document.getElementById("rs-donetag").innerHTML= has ? (RS.takes[cur.id] ? "&#10003; recorded" : "&#10003; In the app") : "";
   document.getElementById("rs-phrase").textContent=cur.text;
   document.getElementById("rs-listen").disabled = !has || RS.recording;
   document.getElementById("rs-rerecord").disabled = !has || RS.recording;
@@ -304,7 +308,7 @@ function rsPaintRecord(){
   for(i=0;i<vis.length;i++){
     var x=it[vis[i]];
     h+='<li><button id="rs-row-'+x.id+'" class="'+(vis[i]===RS.idx?'cur':'')+'" onclick="rsJump('+vis[i]+')">'
-      +'<span class="chk">'+(RS.takes[x.id]?'&#10003;':'')+'</span><span class="pid">'+(vis[i]+1)+'</span><span>'+rsEsc(x.text)+'</span></button></li>';
+      +'<span class="chk">'+(rsIsDone(x.id)?'&#10003;':'')+'</span><span class="pid">'+(vis[i]+1)+'</span><span>'+rsEsc(x.text)+'</span></button></li>';
   }
   if(!vis.length){ h='<li class="mini">Every phrase in this set is recorded.</li>'; }
   document.getElementById("rs-list").innerHTML=h;
@@ -315,7 +319,7 @@ function rsPaintRecord(){
 function rsStep(dir){
   var it=rsItemsIn(RS.set), i=RS.idx+dir;
   while(i>=0 && i<it.length){
-    if(!RS.filter || !RS.takes[it[i].id]){ return i; }
+    if(!RS.filter || !rsIsDone(it[i].id)){ return i; }
     i+=dir;
   }
   return -1;
@@ -412,6 +416,7 @@ function rsFinishTake(rec){
   blob=new Blob(RS.chunks,{type:mime});
   var take={id:id, blob:blob, mime:mime, savedAt:new Date().toISOString()};
   RS.takes[id]=take;
+  rsPaintBanner();
   rsSetStatus("Saved. Playing it back...");
   rsPaintRecord();
   RSStore.put(take).then(function(){}, function(){ rsSetStatus("Could not save to this browser. Export now so you do not lose it."); });
@@ -428,15 +433,15 @@ function rsStopPlayback(){
   var l=document.getElementById("rs-listen"); if(l){ l.className="ico ico-ear"; }
 }
 function rsListen(){
-  var cur=rsCur(); if(!cur || !RS.takes[cur.id] || RS.recording){ return; }
+  var cur=rsCur(); if(!cur || !rsIsDone(cur.id) || RS.recording){ return; }
   rsStopPlayback();
   rsPlay(cur.id);
 }
 function rsPlay(id){
   var take=RS.takes[id], a, url, auto=RS.autoNext;
-  if(!take){ return; }
+  if(!take && !RS.inst[id]){ return; }
   if(RS.audio){ try{ RS.audio.pause(); }catch(e){} RS.audio=null; }
-  url=URL.createObjectURL(take.blob); RS.playUrl=url;
+  if(take){ url=URL.createObjectURL(take.blob); RS.playUrl=url; } else { url=RS.inst[id]; RS.playUrl=null; }
   a=new Audio(url); RS.audio=a;
   document.getElementById("rs-listen").className="ico ico-ear playing";
   a.onended=function(){
@@ -524,6 +529,7 @@ function rsExportItems(items, zipName, noteId){
       files.push({name:"manifest.json", data:rsUtf8(JSON.stringify({exported:new Date().toISOString(), count:manifest.length, items:manifest}, null, 2))});
       var zip=rsZipBuild(files);
       rsSave(zip, zipName);
+      (function(){ var ids=[], q; for(q=0;q<have.length;q++){ ids.push(have[q].id); } rsExpMark(ids); })();
       note.textContent="Exported "+have.length+" of "+items.length+" recordings as "+zipName+".";
       return zip;
     }
@@ -553,11 +559,51 @@ function rsExportAll(){
 }
 
 /* ================= boot ================= */
+
+/* ---------- "new takes not exported yet" banner. Exported = remembered in localStorage (rf_exported_phrases); the saved takes themselves are never changed. ---------- */
+function rsExpGet(){ try{ return JSON.parse(window.localStorage.getItem("rf_exported_phrases") || "{}") || {}; }catch(e){ return {}; } }
+function rsExpMark(ids){
+  var m = rsExpGet(), i, t;
+  for(i=0;i<ids.length;i++){ t = RS.takes[ids[i]]; if(t){ m[ids[i]] = t.savedAt || ""; } }
+  try{ window.localStorage.setItem("rf_exported_phrases", JSON.stringify(m)); }catch(e){}
+  rsPaintBanner();
+}
+function rsUnexported(){
+  var m = rsExpGet(), n = 0, k, t;
+  for(k in RS.takes){ if(RS.takes.hasOwnProperty(k)){ t = RS.takes[k]; if(m[k] !== (t.savedAt || "")){ n++; } } }
+  return n;
+}
+function rsPaintBanner(){
+  var b = document.getElementById("rs-banner"), n = rsUnexported();
+  if(!b){ return; }
+  if(n > 0){ b.textContent = "You have " + n + (n === 1 ? " new take" : " new takes") + " on this computer that " + (n === 1 ? "isn't" : "aren't") + " exported yet. Export them so they don't get lost."; b.style.display = "block"; }
+  else { b.textContent = ""; b.style.display = "none"; }
+}
+
+/* Installed phrases: audio/audio-manifest.json lists every cleaned clip that ships with the app. Read-only. */
+function rsLoadInstalled(){
+  return new Promise(function(res){
+    try{
+      if(typeof fetch === "undefined"){ res({}); return; }
+      fetch("audio/audio-manifest.json").then(function(r){ return r && r.ok ? r.json() : null; }).then(function(m){
+        var o = {}, i, it, base, k;
+        if(m && m.items){
+          base = m.base || ""; k = base.indexOf("audio/"); base = k > -1 ? base.slice(k) : base;
+          for(i=0;i<m.items.length;i++){ it = m.items[i]; if(it && it.id && it.webm){ o[it.id] = base + String(it.webm).split("/").pop(); } }
+        }
+        res(o);
+      }, function(){ res({}); });
+    }catch(e){ res({}); }
+  });
+}
 function rsBoot(){
   if(!rsIsTeacher()){ rsGo("rs-locked"); return Promise.resolve(); }
   return RSStore.all().then(function(list){
     var i; for(i=0;i<list.length;i++){ if(list[i] && list[i].id){ RS.takes[list[i].id]=list[i]; } }
-    rsGo("rs-pick");
+    return rsLoadInstalled();
+  }).then(function(inst){
+    RS.inst = inst || {};
+    rsGo("rs-pick"); rsPaintBanner();
   });
 }
 window.rsReady = rsBoot();
