@@ -1,6 +1,6 @@
 {
  "version": "v2 2026-12-21",
- "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set. v2 (Dec 21, 2026): Command Center team review (Ally, Ella, Rhea, Frannie) approved by Miquela: 17 sentences and 15 test answer choices reworded, clip ids unchanged; TST_E_B1_a say-note added. Dec 21 later: SEN_G4_o_e_3 \"Close the stove.\" -> \"I woke up late.\"; SEN_G4_o_e_4 \"Send a note on your phone.\" and SEN_G4_o_e_5 \"I rode a bike home.\" added (Miquela kept all three team options); Batch F = 140 sentences. Dec 21 later: SEN_G5_open-syllables_2 \"She and I go to the game.\" -> \"Why me? I did not do it!\"; SEN_G5_open-syllables_4 \"He is so fast!\" and _5 \"Be on time!\" added; Batch F = 142. Dec 21 later: G6 (vowel teams) literacy-team review, approved by Miquela: 23 of 33 sentences rewritten to real things teens say (e.g. \"The snow is slow.\" -> \"My phone is slow.\"); clip ids unchanged.",
+ "note": "Batches F + G. Record AFTER batches A-E. Part D academic words and Part C phrases reuse clips already recorded or in batches A-E. Part A sounds are in the 111-sound set. v2 (Dec 21, 2026): Command Center team review (Ally, Ella, Rhea, Frannie) approved by Miquela: 17 sentences and 15 test answer choices reworded, clip ids unchanged; TST_E_B1_a say-note added. Dec 21 later: SEN_G4_o_e_3 \"Close the stove.\" -> \"I woke up late.\"; SEN_G4_o_e_4 \"Send a note on your phone.\" and SEN_G4_o_e_5 \"I rode a bike home.\" added (Miquela kept all three team options); Batch F = 140 sentences. Dec 21 later: SEN_G5_open-syllables_2 \"She and I go to the game.\" -> \"Why me? I did not do it!\"; SEN_G5_open-syllables_4 \"He is so fast!\" and _5 \"Be on time!\" added; Batch F = 142. Dec 21 later: G6 (vowel teams) literacy-team review, approved by Miquela: 23 of 33 sentences rewritten to real things teens say (e.g. \"The snow is slow.\" -> \"My phone is slow.\"); clip ids unchanged. Dec 21 later: SEN_G6_oo-long_1 -> \"See you soon!\"; SEN_G6_oo-long_4 \"Lunch is soon.\" added; Batch F = 143.",
  "sentences": [
   {
    "n": 1,
@@ -684,7 +684,7 @@
   {
    "n": 98,
    "clip": "SEN_G6_oo-long_1",
-   "text": "See you at school.",
+   "text": "See you soon!",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (long)"
   },
@@ -704,293 +704,300 @@
   },
   {
    "n": 101,
+   "batch": "F · Decodable sentences G6",
+   "pattern": "oo (long)",
+   "clip": "SEN_G6_oo-long_4",
+   "text": "Lunch is soon."
+  },
+  {
+   "n": 102,
    "clip": "SEN_G6_oo-short_1",
    "text": "Look at this!",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
-   "n": 102,
+   "n": 103,
    "clip": "SEN_G6_oo-short_2",
    "text": "Good job!",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
-   "n": 103,
+   "n": 104,
    "clip": "SEN_G6_oo-short_3",
    "text": "This book is good.",
    "batch": "F · Decodable sentences G6",
    "pattern": "oo (short)"
   },
   {
-   "n": 104,
+   "n": 105,
    "clip": "SEN_G6_ew_1",
    "text": "I got a new phone.",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
   {
-   "n": 105,
+   "n": 106,
    "clip": "SEN_G6_ew_2",
    "text": "I knew it!",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
   {
-   "n": 106,
+   "n": 107,
    "clip": "SEN_G6_ew_3",
    "text": "What is new?",
    "batch": "F · Decodable sentences G6",
    "pattern": "ew"
   },
   {
-   "n": 107,
+   "n": 108,
    "clip": "SEN_G7_ar_1",
    "text": "Park the car far from the barn.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ar"
   },
   {
-   "n": 108,
+   "n": 109,
    "clip": "SEN_G7_ar_2",
    "text": "Use the chart.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ar"
   },
   {
-   "n": 109,
+   "n": 110,
    "clip": "SEN_G7_ar_3",
    "text": "Start the art.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ar"
   },
   {
-   "n": 110,
+   "n": 111,
    "clip": "SEN_G7_or_1",
    "text": "Sort the forks.",
    "batch": "F · Decodable sentences G7",
    "pattern": "or"
   },
   {
-   "n": 111,
+   "n": 112,
    "clip": "SEN_G7_or_2",
    "text": "I need more corn.",
    "batch": "F · Decodable sentences G7",
    "pattern": "or"
   },
   {
-   "n": 112,
+   "n": 113,
    "clip": "SEN_G7_or_3",
    "text": "The storm is short.",
    "batch": "F · Decodable sentences G7",
    "pattern": "or"
   },
   {
-   "n": 113,
+   "n": 114,
    "clip": "SEN_G7_er-ir-ur_1",
    "text": "Her shirt has dirt on it.",
    "batch": "F · Decodable sentences G7",
    "pattern": "er / ir / ur"
   },
   {
-   "n": 114,
+   "n": 115,
    "clip": "SEN_G7_er-ir-ur_2",
    "text": "Turn first at the church.",
    "batch": "F · Decodable sentences G7",
    "pattern": "er / ir / ur"
   },
   {
-   "n": 115,
+   "n": 116,
    "clip": "SEN_G7_er-ir-ur_3",
    "text": "The girl got hurt.",
    "batch": "F · Decodable sentences G7",
    "pattern": "er / ir / ur"
   },
   {
-   "n": 116,
+   "n": 117,
    "clip": "SEN_G7_air-are-ere-eir_1",
    "text": "Where is the chair?",
    "batch": "F · Decodable sentences G7",
    "pattern": "air / are / ere / eir"
   },
   {
-   "n": 117,
+   "n": 118,
    "clip": "SEN_G7_air-are-ere-eir_2",
    "text": "There are stairs.",
    "batch": "F · Decodable sentences G7",
    "pattern": "air / are / ere / eir"
   },
   {
-   "n": 118,
+   "n": 119,
    "clip": "SEN_G7_air-are-ere-eir_3",
    "text": "Their hair is wet.",
    "batch": "F · Decodable sentences G7",
    "pattern": "air / are / ere / eir"
   },
   {
-   "n": 119,
+   "n": 120,
    "clip": "SEN_G7_ear-ere_1",
    "text": "I can hear you here.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ear / ere"
   },
   {
-   "n": 120,
+   "n": 121,
    "clip": "SEN_G7_ear-ere_2",
    "text": "This year, I have no fear.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ear / ere"
   },
   {
-   "n": 121,
+   "n": 122,
    "clip": "SEN_G7_ear-ere_3",
    "text": "We cheer near the end.",
    "batch": "F · Decodable sentences G7",
    "pattern": "ear / ere"
   },
   {
-   "n": 122,
+   "n": 123,
    "clip": "SEN_G8_s-es_1",
    "text": "My friends pick the games.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-s / -es"
   },
   {
-   "n": 123,
+   "n": 124,
    "clip": "SEN_G8_s-es_2",
    "text": "She wishes for gifts.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-s / -es"
   },
   {
-   "n": 124,
+   "n": 125,
    "clip": "SEN_G8_s-es_3",
    "text": "The classes are big.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-s / -es"
   },
   {
-   "n": 125,
+   "n": 126,
    "clip": "SEN_G8_ed_1",
    "text": "I jumped and landed.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ed"
   },
   {
-   "n": 126,
+   "n": 127,
    "clip": "SEN_G8_ed_2",
    "text": "She called and texted me.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ed"
   },
   {
-   "n": 127,
+   "n": 128,
    "clip": "SEN_G8_ed_3",
    "text": "We played and looked.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ed"
   },
   {
-   "n": 128,
+   "n": 129,
    "clip": "SEN_G8_ing_1",
    "text": "I am texting and reading.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ing"
   },
   {
-   "n": 129,
+   "n": 130,
    "clip": "SEN_G8_ing_2",
    "text": "Is she singing or sleeping?",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ing"
   },
   {
-   "n": 130,
+   "n": 131,
    "clip": "SEN_G8_ing_3",
    "text": "We are going shopping.",
    "batch": "F · Decodable sentences G8",
    "pattern": "-ing"
   },
   {
-   "n": 131,
+   "n": 132,
    "clip": "SEN_G9_two-part-words_1",
    "text": "After school, I play with my family.",
    "batch": "F · Decodable sentences G9",
    "pattern": "two-part words"
   },
   {
-   "n": 132,
+   "n": 133,
    "clip": "SEN_G9_two-part-words_2",
    "text": "The number on the bottle is ten.",
    "batch": "F · Decodable sentences G9",
    "pattern": "two-part words"
   },
   {
-   "n": 133,
+   "n": 134,
    "clip": "SEN_G9_two-part-words_3",
    "text": "Are you ready? It is time to start.",
    "batch": "F · Decodable sentences G9",
    "pattern": "two-part words"
   },
   {
-   "n": 134,
+   "n": 135,
    "clip": "SEN_G10_ou-ow_1",
    "text": "How loud is it now?",
    "batch": "F · Decodable sentences G10",
    "pattern": "ou / ow"
   },
   {
-   "n": 135,
+   "n": 136,
    "clip": "SEN_G10_ou-ow_2",
    "text": "I found it on the couch.",
    "batch": "F · Decodable sentences G10",
    "pattern": "ou / ow"
   },
   {
-   "n": 136,
+   "n": 137,
    "clip": "SEN_G10_ou-ow_3",
    "text": "Sit down in the brown chair.",
    "batch": "F · Decodable sentences G10",
    "pattern": "ou / ow"
   },
   {
-   "n": 137,
+   "n": 138,
    "clip": "SEN_G10_aw-all_1",
    "text": "Call me after the ball game.",
    "batch": "F · Decodable sentences G10",
    "pattern": "aw / all"
   },
   {
-   "n": 138,
+   "n": 139,
    "clip": "SEN_G10_aw-all_2",
    "text": "Draw a small claw.",
    "batch": "F · Decodable sentences G10",
    "pattern": "aw / all"
   },
   {
-   "n": 139,
+   "n": 140,
    "clip": "SEN_G10_aw-all_3",
    "text": "I saw a tall wall.",
    "batch": "F · Decodable sentences G10",
    "pattern": "aw / all"
   },
   {
-   "n": 140,
+   "n": 141,
    "clip": "SEN_G10_oi-oy_1",
    "text": "The boy has a coin.",
    "batch": "F · Decodable sentences G10",
    "pattern": "oi / oy"
   },
   {
-   "n": 141,
+   "n": 142,
    "clip": "SEN_G10_oi-oy_2",
    "text": "Join us!",
    "batch": "F · Decodable sentences G10",
    "pattern": "oi / oy"
   },
   {
-   "n": 142,
+   "n": 143,
    "clip": "SEN_G10_oi-oy_3",
    "text": "Use your voice.",
    "batch": "F · Decodable sentences G10",

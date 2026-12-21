@@ -43,7 +43,7 @@ function badge(w,id){ const t=w.document.getElementById(id); const b=t&&t.queryS
   const LIST=w.TALL_REC_WORDS, A=w.TALL_WORD_AUDIO; const wMissing=LIST.filter(x=>!(A[x.clip])).length;
   const b=badge(w,"tile-word-studio");
   ok(b && b.text===wMissing+" to record" && /todo/.test(b.cls),"Level 1 Words: '"+wMissing+" to record' (Batches F + G + shack), glowing ("+(b&&b.text)+")");
-  ok(wMissing===251,"that is exactly F (142) + G (108) + shack (1) = 251");
+  ok(wMissing===252,"that is exactly F (143) + G (108) + shack (1) = 252");
   ["tile-rec-words","tile-c2-prompts","tile-c3-prompts","tile-dir-audio","tile-phrase-studio","tile-tall-studio"].forEach(id=>{
     const x=badge(w,id); ok(x && x.text==="\u2713 All recorded" && /done/.test(x.cls) && !/todo/.test(x.cls),id+": All recorded, no glow ("+(x&&x.text)+")"); });
   const v=badge(w,"tile-video-studio"); ok(v && v.text===w.VIDEO_LIST.length+" to record","Mouth Video Studio: every clip still to record ("+(v&&v.text)+")");
