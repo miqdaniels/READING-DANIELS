@@ -2,7 +2,7 @@
 // Static ES5, teacher gate, the locked list (batches A-E, ids, notes), mic check, batch picker counts, record/keep/redo/skip + keyboard,
 // skip-recorded + Show all, kept takes survive a reload, ZIP name + manifest, one lookup, missing clip = "Not recorded yet". jsdom, real site URL, NO text-to-speech.
 const fs=require('fs'); const {JSDOM}=require('jsdom');
-const html=fs.readFileSync('./word-studio.html','utf8'), listSrc=fs.readFileSync('./tall-rec-words.js','utf8');
+const html=fs.readFileSync('./word-studio.html','utf8'), listSrc=fs.readFileSync('./tall-rec-words.js','utf8'), audioSrc=fs.readFileSync('./tall-word-audio.js','utf8');
 const LIST=require('../tall-rec-words.js'), TW=require('../tall-words-core.js');
 let pass=0,fail=0; function ck(c,m){ if(c){pass++;} else {fail++; console.log("FAIL:",m);} }
 ck(/<\/script><\/body><\/html>\s*$/.test(html),"studio ends with </script></body></html>");
@@ -35,7 +35,7 @@ ck(TW.uniqueWords(L).every(w=>ids[TW.wordId(w.w)]),"every word in data/tall-word
 const fakeIDB={store:{}};
 function fakeIndexedDB(){ return { open(){ const rq={}; setTimeout(()=>{ const db={ createObjectStore(){}, transaction(){ const tx={}; tx.objectStore=()=>({ put(rec){ fakeIDB.store[rec.id]=rec; setTimeout(()=>tx.oncomplete&&tx.oncomplete(),0); }, getAll(){ const r={}; setTimeout(()=>{ r.result=Object.keys(fakeIDB.store).map(k=>fakeIDB.store[k]); r.onsuccess&&r.onsuccess(); },0); return r; } }); return tx; } }; rq.result=db; rq.onupgradeneeded&&rq.onupgradeneeded(); rq.onsuccess&&rq.onsuccess(); },0); return rq; } }; }
 function make(url,o){
-  o=o||{}; const page=html.replace('<script src="tall-rec-words.js"></script>','<script>'+listSrc+'</script>');
+  o=o||{}; const page=html.replace('<script src="tall-rec-words.js"></script>','<script>'+listSrc+'</script>').replace('<script src="tall-word-audio.js"></script>','<script>'+(o.real?audioSrc:(o.audio?'var TALL_WORD_AUDIO='+JSON.stringify(o.audio)+';':''))+'</script>');
   return new JSDOM(page,{url,runScripts:"dangerously",pretendToBeVisual:true,beforeParse(w){
     w.__gum=0; w.__played=[]; w.__downloads=[]; w.__takeN=0;
     w.navigator.mediaDevices={getUserMedia:function(c){ w.__gum++; w.__gumArgs=c; return o.blocked?Promise.reject(new Error("no")):Promise.resolve({fake:"stream"}); }};
@@ -44,7 +44,7 @@ function make(url,o){
     MR.prototype.start=function(){ w.__recording=true; };
     MR.prototype.stop=function(){ const me=this; w.__recording=false; if(me.ondataavailable){ me.ondataavailable({data:new w.Blob(["take-"+(++w.__takeN)],{type:"audio/webm"})}); } setTimeout(()=>{ me.onstop&&me.onstop(); },0); };
     w.MediaRecorder=MR;
-    w.Audio=function(u){ const a={src:u,play(){ w.__played.push(u); return Promise.resolve(); },pause(){}}; return a; };
+    w.Audio=function(u){ const a={src:u,play(){ w.__played.push(u); setTimeout(()=>{ a.onended&&a.onended(); },5); return Promise.resolve(); },pause(){}}; return a; };
     w.URL.createObjectURL=function(b){ w.__lastBlob=b; return "blob:x"; }; w.URL.revokeObjectURL=function(){};
     w.HTMLAnchorElement.prototype.click=function(){ w.__downloads.push({name:this.download,blob:w.__lastBlob}); };
     if(o.idb){ Object.defineProperty(w,"indexedDB",{value:fakeIndexedDB(),configurable:true}); }
@@ -72,19 +72,27 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   ck(/0 of 81 done/.test(txt(w,"ws-b-A-G1")) && /0 of 43 done/.test(txt(w,"ws-b-B")) && /0 of 20 done/.test(txt(w,"ws-b-E")),"counts like '0 of 81 done'");
   click(w,"ws-b-A-G1"); ck(active(w)==="ws-record" && txt(w,"ws-word")==="at","first word: at");
   ck(w.__gum===1,"still one mic permission");
-  ck($(w,"ws-btn-keep").disabled && $(w,"ws-btn-play").disabled && $(w,"ws-btn-redo").disabled,"Keep / Play it back / Redo wait for a take");
+  ck($(w,"ws-btn-play").disabled && $(w,"ws-btn-redo").disabled && !$(w,"ws-btn-keep").disabled,"Play it back / Redo wait for a take; Next word is always ready");
   key(w,' '); await tick(); ck(w.__recording===true && /Recording/.test(txt(w,"ws-status")) && w.__mrOpts.audioBitsPerSecond>=128000,"Space starts recording (Opus >= 128 kbps)");
   key(w,' ',true); ck(w.__recording===true,"a held Space is ignored");
-  key(w,' '); await tick(30); ck(w.__recording===false && !$(w,"ws-btn-keep").disabled && !$(w,"ws-btn-play").disabled,"Space stops; Keep + Play it back unlock");
-  click(w,"ws-btn-play"); ck(w.__played.length===1,"Play it back plays the take");
+  key(w,' '); await tick(30); ck(w.__recording===false && !!fakeIDB.store.WRD_at,"Space stops and the take is saved right away (no Keep needed)");
+  ck(w.__played.length===1,"after Stop the take plays back by itself, once");
+  await tick(40); ck(txt(w,"ws-word")==="sat","...then the studio moves to the next word by itself (sat), no Enter needed");
+  w.wsJump(0); ck(txt(w,"ws-word")==="at","jump back to at");
   key(w,'r'); await tick(); ck(w.__recording===true,"R = redo: records again");
-  key(w,' '); await tick(30);
-  key(w,'Enter'); await tick(); ck(txt(w,"ws-word")==="sat","Enter keeps and goes to the next word (sat)");
-  ck(/1 of 81 done/.test(txt(w,"ws-progress").replace("Batch A · G1: ","1 of 81 done ")) || /1 of 81/.test(txt(w,"ws-progress")),"progress counts the kept word");
-  click(w,"ws-btn-skip"); ck(txt(w,"ws-word")==="sad","Skip moves on without saving");
-  // record + keep sad by buttons
-  click(w,"ws-btn-rec"); await tick(); click(w,"ws-btn-stop"); await tick(30); click(w,"ws-btn-keep"); await tick();
-  ck(txt(w,"ws-word")==="mad","Keep (button) -> next word");
+  key(w,' '); await tick(40); ck(txt(w,"ws-word")==="sat","redo take saved, plays, advances again");
+  key(w,'ArrowLeft'); ck(txt(w,"ws-word")==="at","Left arrow = back");
+  key(w,'ArrowRight'); ck(txt(w,"ws-word")==="sat","Right arrow = next");
+  key(w,'Enter'); ck(txt(w,"ws-word")==="sad","Enter = go to the next word");
+  key(w,'ArrowLeft'); key(w,'ArrowLeft'); key(w,'ArrowLeft'); ck(txt(w,"ws-word")==="at","Left arrow stops at the first word");
+  w.wsJump(2); ck(txt(w,"ws-word")==="sad","back on sad");
+  ck(/Spacebar = start \/ stop · Right arrow = next · Left arrow = back · R = redo/.test(w.document.getElementById("ws-record").textContent),"key hint line text");
+  ck(/1 of 81/.test(txt(w,"ws-progress")),"progress counts the saved word");
+  click(w,"ws-btn-skip"); ck(txt(w,"ws-word")==="mad","Skip moves on without saving");
+  w.wsJump(2);
+  // record sad by buttons: auto-saves, plays, advances
+  click(w,"ws-btn-rec"); await tick(); click(w,"ws-btn-stop"); await tick(60);
+  ck(txt(w,"ws-word")==="mad","Record / Stop buttons: auto-save + advance -> mad");
   // go back to the batch list; reload: kept takes survive
   click(w,"ws-record"); // no-op id
   const keptBefore=Object.keys(fakeIDB.store).sort().join();
@@ -96,7 +104,7 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   ck(txt(w2,"ws-word")==="sat","...it opens on sat (skipped, not recorded)");
   click(w2,"ws-showall"); w2.wsSetShowAll(true); w2.wsJump(0); ck(txt(w2,"ws-word")==="at" && /recorded/.test(txt(w2,"ws-count")),"Show all lets me open a recorded word to redo it");
   click(w2,"ws-btn-redo"); await tick(); ck(w2.__recording===true,"Redo on a recorded word records it again");
-  w2.wsToggleRecord(); await tick(30); click(w2,"ws-btn-keep"); await tick(); ck(fakeIDB.store.WRD_at && /take-/.test("take-"),"redone take replaces the old one");
+  const oldAt=fakeIDB.store.WRD_at; w2.wsToggleRecord(); await tick(60); ck(fakeIDB.store.WRD_at && fakeIDB.store.WRD_at!==oldAt,"redone take replaces the old one");
   // notes show under the word
   w2.WS.batch="A-G6"; w2.WS.idx=0; w2.wsPaintRecord();
   const g6=LIST.filter(x=>x.batch==="A"&&x.group==="G6"); const iRead=g6.findIndex(x=>x.word==="read"); w2.wsJump(iRead); ck(txt(w2,"ws-word")==="read" && txt(w2,"ws-note")==='say "reed" (I read every day)',"the note shows under the word: read = \"reed\"");
@@ -109,5 +117,35 @@ async function readZip(blob,w){ const ab=await new Promise((res,rej)=>{ const fr
   ck(!/Download/.test(html.replace(/\.download|a\.download/g,"")),"button wording uses Export, never Download");
   // blocked mic
   const wb=make("https://miqdaniels.github.io/READING-DANIELS/word-studio.html?teacher",{blocked:true}); await wb.wsReady; await tick(); click(wb,"ws-check-start"); await tick(); ck(/blocked/.test(txt(wb,"ws-check-note")),"blocked mic says so");
+  // ===== installed clips (tall-word-audio.js) count as done =====
+  const REAL=(function(){ const o={}; new Function("var window=this;"+audioSrc+";this.M=TALL_WORD_AUDIO;").call(o); return o.M; })();
+  const instIds=Object.keys(REAL); const instInList=LIST.filter(x=>REAL[x.clip]).length;
+  const totalAll=LIST.length, aAll=LIST.filter(x=>x.batch==="A").length;
+  const wi=make("https://miqdaniels.github.io/READING-DANIELS/word-studio.html?teacher",{idb:false,real:true}); await wi.wsReady; await tick();
+  ck(/script src="tall-word-audio.js"/.test(html),"word-studio loads tall-word-audio.js");
+  wi.wsCheckDone();
+  const instA=LIST.filter(x=>x.batch==="A"&&REAL[x.clip]).length;
+  console.log("REAL: installed in list "+instInList+" of "+totalAll+"; batch A "+instA+" of "+aAll);
+  ck(wi.countDone(LIST)===instInList,"all-batch count = installed clips ("+instInList+")");
+  const keys=[]; LIST.forEach(x=>{ const k=x.batch+(x.group?"-"+x.group:""); if(keys.indexOf(k)<0) keys.push(k); });
+  keys.forEach(k=>{ const it=LIST.filter(x=>(x.batch+(x.group?"-"+x.group:""))===k); const d=it.filter(x=>REAL[x.clip]).length; ck(new RegExp(d+" of "+it.length+" done").test(txt(wi,"ws-b-"+k)),"batch card "+k+": "+d+" of "+it.length); console.log("  "+k+": "+d+" of "+it.length); });
+  // first batch with a missing word: next unrecorded skips installed
+  const firstMissing=LIST.findIndex(x=>x.batch==="A"&&x.group==="G1"&&!REAL[x.clip]);
+  const g1=LIST.filter(x=>x.batch==="A"&&x.group==="G1");
+  const wantG1=g1.filter(x=>!REAL[x.clip])[0];
+  if(wantG1){ click(wi,"ws-b-A-G1"); ck(txt(wi,"ws-word")===wantG1.word,"opening a batch lands on the first word NOT installed ("+wantG1.word+")"); }
+  // installed word: Already in the app + Play + Redo
+  const instWord=LIST.find(x=>REAL[x.clip]&&x.batch==="A"); const gk=instWord.batch+(instWord.group?"-"+instWord.group:"");
+  wi.wsPickBatch(gk); wi.WS.showAll=true; wi.wsJump(LIST.filter(x=>(x.batch+(x.group?"-"+x.group:""))===gk).findIndex(x=>x.clip===instWord.clip));
+  ck(/already in the app/i.test(txt(wi,"ws-count")) && /Already in the app/.test(txt(wi,"ws-status")),"installed word says Already in the app");
+  ck(!$(wi,"ws-btn-play").disabled && !$(wi,"ws-btn-redo").disabled,"installed word: Play and Redo enabled");
+  click(wi,"ws-btn-play"); ck(wi.__played[wi.__played.length-1]===REAL[instWord.clip],"Play plays the installed clip path");
+  // auto-advance skips installed words
+  wi.WS.showAll=false; wi.wsPickBatch(gk); const startIt=LIST.filter(x=>(x.batch+(x.group?"-"+x.group:""))===gk);
+  const missing=startIt.filter(x=>!REAL[x.clip]);
+  if(missing.length>1){ ck(txt(wi,"ws-word")===missing[0].word,"opens on first missing"); key(wi,' '); await tick(); key(wi,' '); await tick(80); ck(txt(wi,"ws-word")===missing[1].word,"after save + play, advances to the NEXT missing word, skipping installed ones"); }
+  // existing IndexedDB takes still survive and count together with installed
+  ck(!!fakeIDB.store.WRD_at,"existing saved takes untouched");
+  ck(!/[^\n]*\bconst\b[^\n]*/.test(html.slice(html.indexOf("<script>"),html.lastIndexOf("</script>")).replace(/"(?:[^"\\\n]|\\.)*"/g,'""')) ,"no const in studio script");
   console.log("test-word-studio: "+pass+" passed, "+fail+" failed"); process.exit(fail?1:0);
 })();
