@@ -84,6 +84,14 @@ header.app .tag{font-size:13px;color:var(--ink-soft)}
 .teach-tile-icon{font-size:18px;line-height:1;display:inline-flex;color:var(--ink-soft);flex:0 0 auto}
 .teach-tile-icon svg{display:block}
 .teach-tile-label{display:block;font-size:14px}
+/* Recording badges on the Teacher Dashboard (Mick, Dec 21, 2026): a tile that still has clips to record shows
+   "N to record" with a slow, soft glow in the theme color; when every clip is installed in the app it says "All recorded".
+   Quiet Square: theme color only, no red/green. Reduced-motion users get the badge without the glow. */
+.rec-badge{display:block;margin-top:5px;font-size:11.5px;font-weight:700;line-height:1.2;border-radius:10px;padding:2px 7px;width:max-content;max-width:100%;white-space:nowrap}
+.rec-badge.todo{background:var(--accent);color:#fff;animation:recBadgeGlow 2.6s ease-in-out infinite}
+.rec-badge.done{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+@keyframes recBadgeGlow{0%,100%{box-shadow:0 0 0 0 var(--accent)}50%{box-shadow:0 0 10px 2px var(--accent)}}
+@media (prefers-reduced-motion:reduce){.rec-badge.todo{animation:none}}
 .teach-tile:hover,.teach-tile:active,.teach-tile:focus-visible{border-color:var(--accent)}
 .teach-tile:focus-visible,.tn-card:focus-visible,.pill-btn:focus-visible,.teach-theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.teacher-dark .teach-tile:hover,body.teacher-dark .teach-tile:active,body.teacher-dark .teach-tile:focus-visible{border-color:var(--accent)}
@@ -1101,10 +1109,10 @@ html[data-mode="dark"] #slideSay .ss-btn.ss-on{background:#173a24;color:#9be2b0}
         <div class="teach-cat-block">
           <h3 class="teach-cat-title">Recordings</h3>
           <div class="teach-tile-grid">
-            <button class="teach-tile cat-recordings" onclick="go('s-teach')" title="Record each word and its sentence in your voice"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Record Words</span></button>
-            <button class="teach-tile cat-recordings" onclick="go('s-teachC2')" title="Record the 10 vowel-keyword prompts"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Check 2 Prompts</span></button>
-            <button class="teach-tile cat-recordings" onclick="go('s-teachC3')" title="Record the 24 phonemic-awareness prompts"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Check 3 Prompts</span></button>
-            <button class="teach-tile cat-recordings" onclick="go('s-teachDir')" title="Record the Listen-button voice-overs"><span class="teach-tile-icon"><span class="ear-ico ear-tile"></span></span><span class="teach-tile-label">Directions Audio</span></button>
+            <button class="teach-tile cat-recordings" id="tile-rec-words" onclick="go('s-teach')" title="Record each word and its sentence in your voice"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Record Words</span></button>
+            <button class="teach-tile cat-recordings" id="tile-c2-prompts" onclick="go('s-teachC2')" title="Record the 10 vowel-keyword prompts"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Check 2 Prompts</span></button>
+            <button class="teach-tile cat-recordings" id="tile-c3-prompts" onclick="go('s-teachC3')" title="Record the 24 phonemic-awareness prompts"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Check 3 Prompts</span></button>
+            <button class="teach-tile cat-recordings" id="tile-dir-audio" onclick="go('s-teachDir')" title="Record the Listen-button voice-overs"><span class="teach-tile-icon"><span class="ear-ico ear-tile"></span></span><span class="teach-tile-label">Directions Audio</span></button>
             <button class="teach-tile cat-recordings" id="tile-phrase-studio" onclick="window.location.href='recording-studio.html?teacher'" title="Record every Daily Phrase in your voice, then export a ZIP"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Phrase Recording Studio</span></button>
             <button class="teach-tile cat-recordings" id="tile-word-studio" onclick="window.location.href='word-studio.html?teacher'" title="Record every Level 1 word one time (the clip every game and list reuses)"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">Level 1 Words</span></button>
             <button class="teach-tile cat-recordings" id="tile-tall-studio" onclick="window.location.href='tall-studio.html?teacher'" title="Record the 45 TALL sounds and the Grade 1 passages read-aloud, then export ZIPs"><span class="teach-tile-icon"><span class="mic-ico mic-ico-tile"></span></span><span class="teach-tile-label">TALL Recording Studio</span></button>
@@ -3255,7 +3263,8 @@ var AudioStore=(function(){
   function get(id){ return open().then(function(db){ return new Promise(function(res){ var tx=db.transaction(ST,"readonly"); var r=tx.objectStore(ST).get(id); r.onsuccess=function(){ if(r.result){ res(r.result); } else { res(repoBlob(id)); } }; r.onerror=function(){ res(repoBlob(id)); }; }); }, function(){ return repoBlob(id); }); }
   function mergeRepo(arr){ return repoClips().then(function(c){ var have={},out=[],i,k; for(i=0;i<arr.length;i++){ have[arr[i]]=true; out.push(arr[i]); } for(k in c){ if(c.hasOwnProperty(k)&&!have[k]){ out.push(k); } } return out; }); }
   function keys(){ return open().then(function(db){ return new Promise(function(res){ var tx=db.transaction(ST,"readonly"); var r=tx.objectStore(ST).getAllKeys(); r.onsuccess=function(){ res(mergeRepo(mergeBaked(r.result||[]))); }; r.onerror=function(){ res(mergeRepo(mergeBaked([]))); }; }); }, function(){ return mergeRepo(mergeBaked([])); }); }
-  return { put:put, get:get, keys:keys };
+  function repoKeys(){ return mergeRepo(mergeBaked([])); }
+  return { put:put, get:get, keys:keys, repoKeys:repoKeys };
 })();
 
 /* ---------- Progress (localStorage) ---------- */
@@ -4315,6 +4324,7 @@ function go(id){
   if(id==="s-score"){ paintScore(); }
   if(id==="s-board"){ paintBoard(); boardSync(); allStuInit(); }
   if(id==="s-teach"){ enterTeach(); }
+  if(id==="s-home" && isTeacherMode()){ recBadgesPaint(); }
   if(id==="s-settings"){ paintPacerList(); paintTeamList(); paintCodeList(); }
   if(id==="fluencyPassage"){ fluEnter(); }
   if(id==="fluencyRetell"){ retEnter(); }
@@ -12563,6 +12573,74 @@ function ssShowTick(){
 /* ---------- Boot ---------- */
 applyTheme();
 loadTeacherDark();
+/* ===== Recording badges on the Teacher Dashboard (Mick, Dec 21, 2026) =====
+   Each recording tile shows how many clips are still NOT installed in the app ("N to record", soft glow) or "All recorded".
+   Installed = in the repo, never just a take on this computer: clips.js + voice/recordings.json (Record Words, Check 2/3 Prompts,
+   Directions Audio), audio/audio-manifest.json (Phrase studio), tall-word-audio.js (Level 1 Words), tall-audio.js +
+   tall-word-audio.js + tall-g1-audio.js (TALL studio). The Mouth Video Studio has no installed videos yet, so every clip counts.
+   If a list cannot be read (offline, file://), that tile shows no badge instead of a guess. Read-only: nothing is stored. */
+var RB_LOADED={};
+function rbLoad(src, globalName, cb){
+  if(window[globalName]){ cb(true); return; }
+  if(RB_LOADED[src]){ RB_LOADED[src].push(cb); return; }
+  RB_LOADED[src]=[cb];
+  var sc=document.createElement("script"), done=function(ok){ var l=RB_LOADED[src], i; RB_LOADED[src]=null; for(i=0;i<l.length;i++){ l[i](ok && !!window[globalName]); } };
+  sc.src=src; sc.onload=function(){ done(true); }; sc.onerror=function(){ RB_LOADED[src]=RB_LOADED[src]||[]; done(false); delete RB_LOADED[src]; };
+  document.head.appendChild(sc);
+}
+function rbSet(tileId, left){
+  var t=document.getElementById(tileId), lbl, b;
+  if(!t){ return; }
+  lbl=t.querySelector(".teach-tile-label"); if(!lbl){ return; }
+  b=lbl.querySelector(".rec-badge");
+  if(left===null){ if(b){ lbl.removeChild(b); } return; }
+  if(!b){ b=document.createElement("span"); lbl.appendChild(b); }
+  b.className="rec-badge "+(left>0?"todo":"done");
+  b.textContent=left>0 ? left+" to record" : "\u2713 All recorded";
+}
+function rbMissing(ids, have){ var n=0, i; for(i=0;i<ids.length;i++){ if(!have(ids[i])){ n++; } } return n; }
+function recBadgesPaint(){
+  if(document.readyState!=="complete"){ window.addEventListener("load", function once(){ window.removeEventListener("load", once); recBadgesPaint(); }); return; }
+  /* in-app recorders: clips.js + voice/recordings.json */
+  AudioStore.repoKeys().then(function(ks){
+    var have={}, i, w=[], c2=[], c3=[], d=[], h=function(k){ return !!have[k]; };
+    for(i=0;i<ks.length;i++){ have[ks[i]]=true; }
+    for(i=0;i<SENTENCES.length;i++){ w.push(wordId(SENTENCES[i].word)); w.push(sentId(SENTENCES[i].word)); }
+    for(i=0;i<C2_PROMPT_DEFS.length;i++){ c2.push(C2_PROMPT_DEFS[i].promptKey); }
+    for(i=0;i<C3_PROMPT_DEFS.length;i++){ c3.push(C3_PROMPT_DEFS[i].promptKey); }
+    for(i=0;i<DIRECTIONS_DEFS.length;i++){ d.push(DIRECTIONS_DEFS[i].key); }
+    rbSet("tile-rec-words", rbMissing(w,h)); rbSet("tile-c2-prompts", rbMissing(c2,h));
+    rbSet("tile-c3-prompts", rbMissing(c3,h)); rbSet("tile-dir-audio", rbMissing(d,h));
+  }, function(){ rbSet("tile-rec-words",null); rbSet("tile-c2-prompts",null); rbSet("tile-c3-prompts",null); rbSet("tile-dir-audio",null); });
+  /* Phrase studio: recordings-list.js vs audio/audio-manifest.json */
+  rbLoad("recordings-list.js","RECORDINGS_LIST",function(ok){
+    if(!ok || !window.fetch){ rbSet("tile-phrase-studio",null); return; }
+    window.fetch("audio/audio-manifest.json").then(function(r){ if(!r.ok){ throw new Error("http"); } return r.json(); }).then(function(m){
+      var inst={}, ids=[], i, it=(m && m.items)||[];
+      for(i=0;i<it.length;i++){ if(it[i].webm){ inst[it[i].id]=true; } }
+      for(i=0;i<RECORDINGS_LIST.length;i++){ ids.push(RECORDINGS_LIST[i].id); }
+      rbSet("tile-phrase-studio", rbMissing(ids,function(k){ return !!inst[k]; }));
+    }, function(){ rbSet("tile-phrase-studio",null); });
+  });
+  /* Level 1 Words studio: tall-rec-words.js vs tall-word-audio.js (same rule as word-studio.html) */
+  rbLoad("tall-rec-words.js","TALL_REC_WORDS",function(ok){
+    var ids=[], i, A=window.TALL_WORD_AUDIO||{};
+    if(!ok){ rbSet("tile-word-studio",null); return; }
+    for(i=0;i<TALL_REC_WORDS.length;i++){ ids.push(TALL_REC_WORDS[i].clip); }
+    rbSet("tile-word-studio", rbMissing(ids,function(k){ return !!(A.hasOwnProperty(k) && A[k]); }));
+  });
+  /* TALL studio: tall-list.js vs tall-audio.js / tall-word-audio.js / tall-g1-audio.js (same rule as tall-studio.html) */
+  rbLoad("tall-list.js","TALL_LIST",function(ok){
+    if(!ok){ rbSet("tile-tall-studio",null); return; }
+    rbLoad("tall-g1-audio.js","TALL_G1_DONE",function(){
+      var ids=[], i;
+      for(i=0;i<TALL_LIST.length;i++){ ids.push(TALL_LIST[i].id); }
+      rbSet("tile-tall-studio", rbMissing(ids,function(k){ return !!((window.TALL_AUDIO&&window.TALL_AUDIO[k]) || (window.TALL_WORD_AUDIO&&window.TALL_WORD_AUDIO[k]) || (window.TALL_G1_DONE&&window.TALL_G1_DONE[k])); }));
+    });
+  });
+  /* Mouth Video Studio: no videos are installed in the app yet, so every clip still needs recording */
+  rbLoad("video-list.js","VIDEO_LIST",function(ok){ rbSet("tile-video-studio", ok ? VIDEO_LIST.length : null); });
+}
 function isTeacherMode(){ try{ return (window.location.search||"").toLowerCase().indexOf("teacher")>-1; }catch(e){ return false; } }
 function applyTeacherDoors(){
   var on = isTeacherMode() ? "block" : "none";
