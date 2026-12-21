@@ -48,7 +48,7 @@ const shown=(w,id)=>$(w,id).style.display!=="none";
   ck(w2.__downloads.indexOf("Phrase_recordings_all.zip")>-1,"Phrases: Export ZIP name unchanged");
   // ================= Words =================
   w=make("word-studio.html"); await w.wsReady; await tick(); w.wsCheckDone();
-  ck(txt(w,"ws-progress")==="All: 872 of 1121 done","Words: all 872 installed words count as done on a fresh browser; 248 new F/G clips + shack still to record ("+txt(w,"ws-progress")+")");
+  ck(txt(w,"ws-progress")==="All: 872 of 1123 done","Words: all 872 installed words count as done on a fresh browser; 250 new F/G clips + shack still to record ("+txt(w,"ws-progress")+")");
   ck(!shown(w,"ws-banner"),"Words: no banner with no takes");
   w.wsPickBatch("A-G1"); w.WS.showAll=true; w.wsJump(0);
   ck(/In the app/.test(txt(w,"ws-count")) && !w.document.getElementById("ws-btn-play").disabled && !w.document.getElementById("ws-btn-redo").disabled,"Words: installed word shows 'In the app', Play + Redo enabled");

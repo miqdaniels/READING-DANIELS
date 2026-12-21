@@ -22,7 +22,7 @@ ck(by.B===43 && by.C===17 && by.D===27 && by.E===20,"B 43, C 17, D 27, E 20 (cop
 const ids={}; let dup=false; LIST.forEach(x=>{ if(ids[x.clip]) dup=true; ids[x.clip]=1; }); ck(!dup,"every clip id is unique (one clip per spelling)");
 var FG=JSON.parse(require("fs").readFileSync(require("path").join(__dirname,"..","docs","TALL_Recording-List_Level-1_Batch-F-G_2026-12-21_v2.json"),"utf8"));
 ck(LIST.filter(x=>x.batch!=="F"&&x.batch!=="G").every(x=>/^WRD_[A-Za-z-]+$/.test(x.clip)||/^PHR_A\d\d$/.test(x.clip)),"ids are WRD_<word> or PHR_Axx (batches A-E, H)");
-ck(LIST.filter(x=>x.batch==="F").length===140 && LIST.filter(x=>x.batch==="F").every(function(x,i){ return x.clip===FG.sentences[i].clip && x.word===FG.sentences[i].text; }),"Batch F = the 140 decodable sentences, ids and text unchanged from Miquela's list");
+ck(LIST.filter(x=>x.batch==="F").length===142 && LIST.filter(x=>x.batch==="F").every(function(x,i){ return x.clip===FG.sentences[i].clip && x.word===FG.sentences[i].text; }),"Batch F = the 142 decodable sentences, ids and text unchanged from Miquela's list");
 ck(LIST.filter(x=>x.batch==="G").length===108 && LIST.filter(x=>x.batch==="G").every(function(x,i){ return x.clip===FG.tests[i].clip && x.word===FG.tests[i].text; }),"Batch G = the 108 Pre-test/Final clips, ids and text unchanged");
 ck(LIST.filter(x=>x.batch!=="E"&&x.batch!=="F"&&x.batch!=="G").every(x=>x.clip===(x.word==="I"?"WRD_I":"WRD_"+x.word.toLowerCase().replace(/ /g,"-"))),"id = WRD_ + lowercase word, spaces -> hyphens, WRD_I for I");
 const by1={}; LIST.forEach(x=>by1[x.clip]=x);
